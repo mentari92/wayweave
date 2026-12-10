@@ -268,6 +268,21 @@ async function weaveTrip(overrideArgs = null) {
     document.getElementById("ledger-breakdown").textContent = `Stay $${stayTotal} + Tours $${toursTotal} + Visa $${visaTotal}`;
     document.getElementById("ledger-pct").textContent = `${pctSaved}% platform commission eliminated`;
 
+    const psVisa = document.getElementById("ps-visa");
+    if (psVisa) psVisa.innerHTML = visaRes.ok
+      ? `Replied in ${visaMs}ms: <strong>${visaRes.visaStatus}</strong> ($${visaRes.governmentFeeUsd} gov fee).`
+      : "Could not reach VisaDesk.";
+
+    const psStay = document.getElementById("ps-stay");
+    if (psStay) psStay.innerHTML = stayRes.ok
+      ? `Replied in ${stayMs}ms: <strong>$${stayRes.directNegotiatedTotalUsd} direct</strong> (saved $${stayRes.estimatedSavingsVsPlatformUsd} vs OTA).`
+      : "No matching direct stay.";
+
+    const psTours = document.getElementById("ps-tours");
+    if (psTours) psTours.innerHTML = toursRes.ok
+      ? `Replied in ${toursMs}ms: <strong>$${toursRes.directBundleTotalUsd} bundle</strong> (saved $${toursRes.estimatedSavingsVsPlatformUsd}).`
+      : "No matching local bundle.";
+
     const totalPeers = 3 + connectedExternalPeers.length;
     meshStatus.textContent = `${totalPeers}/${totalPeers} Origins Verified · ECDSA Signed`;
     document.getElementById("out-crypto").textContent = "3/3 ECDSA P-256 Verified";
