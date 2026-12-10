@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "visa_desk",
+  "front_man": "visa_desk_assistant",
+  "available": false,
+  "reason": "Static Open Agentic Website bundle."
+}

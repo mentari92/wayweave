@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "local_stay",
+  "front_man": "local_stay_assistant",
+  "available": false,
+  "reason": "Static Open Agentic Website bundle."
+}

@@ -1,0 +1,77 @@
+{
+  "brand": "VisaDesk Entry & Visa Compliance",
+  "networks": [
+    {
+      "name": "visa_desk",
+      "front_man": "visa_desk_assistant",
+      "hocon": "./visa_desk.network.json",
+      "description": "Checks passport-to-destination visa rules, document checklists, lead times, and stay-duration compliance without collecting personal ID numbers.",
+      "tags": [
+        "agentified-website",
+        "travel-compliance",
+        "wayweave-peer"
+      ],
+      "sample_queries": [
+        "I hold an Indonesian passport (ID) and want to visit Japan (JP) for 6 days. What visa and documents do I need?",
+        "Check entry rules for a US passport visiting Bali (ID) for 10 days.",
+        "List all supported passports and destinations."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Public read-only entry compliance site. Safe to be called by any Open Agentic Website."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "visa_desk",
+    "front_man": "visa_desk_assistant",
+    "available": false,
+    "reason": "Static Open Agentic Website bundle."
+  },
+  "theme": {
+    "primary": "#3f6212"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "visa_desk",
+        "front_man": "visa_desk_assistant",
+        "aliases": [
+          "visa_desk",
+          "visa_desk_assistant"
+        ],
+        "url": "visa_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_supported_corridors",
+      "check_visa_readiness"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "local_tours",
+  "front_man": "local_tours_assistant",
+  "available": false,
+  "reason": "Static Open Agentic Website bundle."
+}

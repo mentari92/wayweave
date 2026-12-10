@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "wayweave_coordinator",
+  "front_man": "wayweave_concierge",
+  "available": false,
+  "reason": "Static Open Agentic Website bundle."
+}

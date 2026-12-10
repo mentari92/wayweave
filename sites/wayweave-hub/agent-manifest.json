@@ -1,0 +1,93 @@
+{
+  "brand": "WayWeave Direct Travel Coordinator",
+  "networks": [
+    {
+      "name": "wayweave_coordinator",
+      "front_man": "wayweave_concierge",
+      "hocon": "./wayweave_coordinator.network.json",
+      "description": "Coordinates independent VisaDesk, LocalStay, and LocalTours agentic websites directly in your browser without a central travel platform.",
+      "tags": [
+        "agentified-website",
+        "multi-site-coordinator",
+        "wayweave"
+      ],
+      "sample_queries": [
+        "I hold an Indonesian passport (ID) and want a 6-night trip to Japan (JP) for 2 guests with a $750 stay budget. Check visa rules, negotiate a direct local stay, and quote a local tour + airport transfer bundle.",
+        "Plan a 5-night Bali (ID) trip for 2 US passport holders: check e-VOA rules, negotiate a boutique villa, and bundle airport pickup + cultural tour."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://visadesk.mentarich.com",
+    "https://localstay.mentarich.com",
+    "https://localtours.mentarich.com"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts VisaDesk, LocalStay, and LocalTours peer origins after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "wayweave_coordinator",
+    "front_man": "wayweave_concierge",
+    "available": false,
+    "reason": "Static Open Agentic Website bundle."
+  },
+  "theme": {
+    "primary": "#c2410c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "wayweave_coordinator",
+        "front_man": "wayweave_concierge",
+        "aliases": [
+          "wayweave_coordinator",
+          "wayweave_concierge"
+        ],
+        "url": "wayweave_coordinator"
+      }
+    ],
+    "imports": [
+      {
+        "name": "visa_desk",
+        "url": "https://visadesk.mentarich.com/visa_desk"
+      },
+      {
+        "name": "local_stay",
+        "url": "https://localstay.mentarich.com/local_stay"
+      },
+      {
+        "name": "local_tours",
+        "url": "https://localtours.mentarich.com/local_tours"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_trip_preferences",
+      "list_connected_peers"
+    ]
+  }
+}

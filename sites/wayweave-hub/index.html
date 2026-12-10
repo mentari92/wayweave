@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WayWeave | Direct Travel on the Open Agentic Web</title>
+    <link rel="icon" type="image/png" href="./img/wayweave-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <a class="wordmark" href="./" style="display:inline-flex;align-items:center;gap:10px;">
+          <img src="./img/wayweave-logo.png" alt="WayWeave logo" height="32" style="display:block;width:auto;" />
+          <span>WayWeave</span>
+        </a>
+        <nav class="nav-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="weave" type="button">Direct Trip</button>
+          <button class="tab-btn" data-tab="chat" type="button">BYOK Agent Chat</button>
+          <button class="tab-btn" data-tab="inspector" type="button">Protocol Inspector</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- TAB 1: EDITORIAL DIRECT TRAVEL -->
+      <section id="tab-weave" class="panel active">
+        <section class="hero-split">
+          <div>
+            <div class="eyebrow">Open Agentic Web · Direct Travel</div>
+            <h1 class="hero-h1">Check your visa. Negotiate <em>direct</em>. Travel local.</h1>
+            <p class="hero-lead">
+              Your browser speaks directly to independent visa, boutique stay, and local guide websites. No booking platform commission, and no personal ID data leaves your device.
+            </p>
+
+            <div class="trip-form" role="form" aria-label="Trip Brief">
+              <div class="u-field">
+                <label for="ww-passport">Passport</label>
+                <select id="ww-passport">
+                  <option value="ID" selected>Indonesia (ID)</option>
+                  <option value="US">United States (US)</option>
+                  <option value="GB">United Kingdom (GB)</option>
+                  <option value="SG">Singapore (SG)</option>
+                  <option value="AU">Australia (AU)</option>
+                  <option value="DE">Germany (DE)</option>
+                  <option value="IN">India (IN)</option>
+                </select>
+              </div>
+              <div class="u-field">
+                <label for="ww-destination">Destination</label>
+                <select id="ww-destination">
+                  <option value="JP" selected>Japan (Kyoto &amp; Tokyo)</option>
+                  <option value="ID">Indonesia (Ubud, Bali)</option>
+                  <option value="SG">Singapore</option>
+                  <option value="PT">Portugal (Lisbon)</option>
+                  <option value="KR">South Korea (Seoul)</option>
+                </select>
+              </div>
+              <div class="row-3">
+                <div class="u-field">
+                  <label for="ww-nights">Nights</label>
+                  <input id="ww-nights" type="number" min="1" max="30" value="6" />
+                </div>
+                <div class="u-field">
+                  <label for="ww-guests">Travelers</label>
+                  <input id="ww-guests" type="number" min="1" max="6" value="2" />
+                </div>
+                <div class="u-field">
+                  <label for="ww-budget">Stay Budget ($)</label>
+                  <input id="ww-budget" type="number" min="50" max="10000" value="720" />
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button id="weave-btn" class="primary-btn" type="button">Plan Direct Trip</button>
+              <span id="mesh-status" class="live-note">Connecting to 3 peer sites...</span>
+            </div>
+          </div>
+
+          <figure class="hero-photo">
+            <img src="./img/kyoto-hero.jpg" alt="Quiet Kyoto wooden machiya street at golden hour" />
+            <figcaption>
+              <span id="hero-location">KYOTO &amp; TOKYO, JAPAN</span>
+              <span id="webmcp-status">WWAW MVP 0.3</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- SPREAD 1: ENTRY & VISA READINESS -->
+        <section class="spread spread-visa">
+          <div>
+            <span class="section-label wood">01 / Entry &amp; Visa Readiness · visadesk.mentarich.com</span>
+            <h2 id="visa-title" class="editorial-h2">Checking entry requirements...</h2>
+            <p id="visa-meta" class="quiet-meta">Zero personal identity fields leave your browser.</p>
+            <span id="visa-stamp" class="stamp-inline">CHECKING</span>
+          </div>
+          <div>
+            <ul id="visa-docs" class="doc-list"></ul>
+          </div>
+        </section>
+
+        <!-- SPREAD 2: DIRECT BOUTIQUE STAY -->
+        <section class="spread spread-feature">
+          <div class="feature-media">
+            <img src="./img/kyoto-ryokan.jpg" alt="Sunlit Kyoto boutique ryokan interior" />
+          </div>
+          <div id="stay-body">
+            <span class="section-label earth">02 / Direct Boutique Stay · localstay.mentarich.com</span>
+            <h2 class="editorial-h2">Negotiating direct rate...</h2>
+          </div>
+        </section>
+
+        <!-- SPREAD 3: LOCAL GUIDES & TRANSFERS (REVERSED RHYTHM) -->
+        <section class="spread spread-feature reverse">
+          <div id="tours-body">
+            <span class="section-label ruby">03 / Local Guides &amp; Transfers · localtours.mentarich.com</span>
+            <h2 class="editorial-h2">Quoting local bundle...</h2>
+          </div>
+          <div class="feature-media">
+            <img src="./img/kyoto-walk.jpg" alt="Morning light through Kyoto vermilion torii gates" />
+          </div>
+        </section>
+
+        <!-- SPREAD 4: QUIET LEDGER & TRIP SCHEDULE -->
+        <section class="spread">
+          <div class="ledger-grid">
+            <div class="ledger-item">
+              <span class="section-label">Total Direct Trip</span>
+              <div id="sum-total" class="ledger-fig">$0</div>
+              <div id="ledger-breakdown" class="quiet-meta" style="margin:0;">Stay, local bundle, and visa fee</div>
+            </div>
+            <div class="ledger-item">
+              <span class="section-label fire">Platform Fees Saved</span>
+              <div id="sum-savings" class="ledger-fig fire">$0</div>
+              <div id="ledger-pct" class="quiet-meta" style="margin:0;">Compared to typical booking sites</div>
+            </div>
+            <div class="ledger-item">
+              <span class="section-label">Visa Dossier</span>
+              <p class="quiet-meta" style="margin:6px 0 14px;">Print or save your verified entry checklist and direct hold codes as a clean PDF.</p>
+              <button id="print-btn" class="outline-btn" type="button">Print or Save PDF</button>
+            </div>
+          </div>
+
+          <div id="timeline-card" class="schedule-row" hidden>
+            <div id="timeline-list" style="display:contents;"></div>
+          </div>
+        </section>
+
+        <!-- COLLAPSIBLE TECHNICAL PROTOCOL DRAWER FOR JUDGES -->
+        <details class="protocol-drawer">
+          <summary>
+            <span>UNDER THE HOOD: LIVE PEER CONSTELLATION, NEGOTIATION LOG &amp; ECDSA PROOFS</span>
+            <span class="toggle-hint">Inspect Protocol +</span>
+          </summary>
+
+          <div class="drawer-body">
+            <svg class="const-svg" viewBox="0 0 1100 170" aria-label="Cross-origin agent constellation">
+              <path id="path-visa" class="mesh-path" d="M 210 85 C 330 85, 340 34, 470 34" />
+              <path id="path-stay" class="mesh-path" d="M 210 85 C 340 85, 340 85, 470 85" />
+              <path id="path-tours" class="mesh-path" d="M 210 85 C 330 85, 340 136, 470 136" />
+              <path id="path-out1" class="mesh-path" d="M 730 34 C 810 34, 815 85, 885 85" />
+              <path id="path-out2" class="mesh-path" d="M 730 85 L 885 85" />
+              <path id="path-out3" class="mesh-path" d="M 730 136 C 810 136, 815 85, 885 85" />
+
+              <circle id="pulse-visa" class="pulse-dot" r="4.5" fill="#bef264">
+                <animateMotion dur="1.2s" repeatCount="indefinite" path="M 210 85 C 330 85, 340 34, 470 34" />
+              </circle>
+              <circle id="pulse-stay" class="pulse-dot" r="4.5" fill="#fcd34d">
+                <animateMotion dur="1.1s" repeatCount="indefinite" path="M 210 85 C 340 85, 340 85, 470 85" />
+              </circle>
+              <circle id="pulse-tours" class="pulse-dot" r="4.5" fill="#fda4af">
+                <animateMotion dur="1.3s" repeatCount="indefinite" path="M 210 85 C 330 85, 340 136, 470 136" />
+              </circle>
+
+              <g>
+                <rect x="18" y="48" width="192" height="74" rx="4" fill="#2d1b12" stroke="#fb923c" stroke-width="1.5" />
+                <text x="34" y="75" fill="#fffdf8" font-family="Newsreader, serif" font-size="16">WayWeave Hub</text>
+                <text x="34" y="95" fill="#fdba74" font-family="JetBrains Mono, monospace" font-size="10">wayweave.mentarich.com</text>
+                <text x="34" y="110" fill="#a8907e" font-family="JetBrains Mono, monospace" font-size="9.5">sly_data: 0 PII</text>
+              </g>
+              <g>
+                <rect id="box-visa" x="470" y="12" width="260" height="44" rx="4" fill="#261810" stroke="#4e3426" stroke-width="1.5" />
+                <text x="484" y="31" fill="#bef264" font-family="JetBrains Mono, monospace" font-size="11">01 visadesk.mentarich.com</text>
+                <text id="lat-visa" x="484" y="46" fill="#c7b6a6" font-family="JetBrains Mono, monospace" font-size="10">Waiting...</text>
+              </g>
+              <g>
+                <rect id="box-stay" x="470" y="63" width="260" height="44" rx="4" fill="#261810" stroke="#4e3426" stroke-width="1.5" />
+                <text x="484" y="82" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="11">02 localstay.mentarich.com</text>
+                <text id="lat-stay" x="484" y="97" fill="#c7b6a6" font-family="JetBrains Mono, monospace" font-size="10">Waiting...</text>
+              </g>
+              <g>
+                <rect id="box-tours" x="470" y="114" width="260" height="44" rx="4" fill="#261810" stroke="#4e3426" stroke-width="1.5" />
+                <text x="484" y="133" fill="#fda4af" font-family="JetBrains Mono, monospace" font-size="11">03 localtours.mentarich.com</text>
+                <text id="lat-tours" x="484" y="148" fill="#c7b6a6" font-family="JetBrains Mono, monospace" font-size="10">Waiting...</text>
+              </g>
+              <g>
+                <rect id="box-out" x="885" y="46" width="196" height="78" rx="4" fill="#2b1910" stroke="#c2410c" stroke-width="1.5" />
+                <text x="901" y="72" fill="#fffdf8" font-family="Newsreader, serif" font-size="15">Verified Dossier</text>
+                <text id="out-crypto" x="901" y="92" fill="#bef264" font-family="JetBrains Mono, monospace" font-size="10">ECDSA P-256</text>
+                <text id="out-ext" x="901" y="109" fill="#c7b6a6" font-family="JetBrains Mono, monospace" font-size="9.5">3 Peers Connected</text>
+              </g>
+            </svg>
+
+            <div class="tech-split">
+              <div id="neg-card">
+                <span class="section-label fire">3-Round Live Negotiation Log</span>
+                <div class="neg-rounds" id="neg-rounds"></div>
+              </div>
+              <div class="trace-box" id="trace-box">
+                <div class="t-head">CROSS-ORIGIN WIRE TRACE (MVP 0.3)</div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- TAB 2: OFFICIAL BYOK AGENT CHAT -->
+      <section id="tab-chat" class="panel tab-section">
+        <span class="section-label fire">Official Cognizant WWAW MVP 0.3 Runtime</span>
+        <h2 class="editorial-h2">Live BYOK Agent Chat</h2>
+        <p class="quiet-meta" style="max-width:680px;">
+          Connect OpenRouter (free Gemma model, $0), Mozilla Otari, or your own API key. The coordinator loads peer networks from
+          <code>visadesk.mentarich.com</code>, <code>localstay.mentarich.com</code>, and <code>localtours.mentarich.com</code> directly in your browser.
+        </p>
+        <div id="assistant-status" style="font-family:var(--mono);font-size:12px;color:var(--fire);margin-bottom:16px;">
+          Loading official runtime...
+        </div>
+        <div id="agent-app"></div>
+      </section>
+
+      <!-- TAB 3: PROTOCOL INSPECTOR -->
+      <section id="tab-inspector" class="panel tab-section">
+        <span class="section-label wood">Community Building Block · packages/wayweave-validator</span>
+        <h2 class="editorial-h2">Protocol Inspector &amp; External Peer Audit</h2>
+        <p class="quiet-meta" style="max-width:680px;">
+          Audit any public Open Agentic Website URL against WWAW MVP Profile 0.3 (manifest, resolved Neuro SAN network, CORS headers, runtime, and action bridge).
+        </p>
+
+        <div class="preset-row">
+          <button class="preset-btn" data-url="https://wayweave.mentarich.com/" type="button">wayweave.mentarich.com</button>
+          <button class="preset-btn" data-url="https://visadesk.mentarich.com/" type="button">visadesk.mentarich.com</button>
+          <button class="preset-btn" data-url="https://localstay.mentarich.com/" type="button">localstay.mentarich.com</button>
+          <button class="preset-btn" data-url="https://localtours.mentarich.com/" type="button">localtours.mentarich.com</button>
+        </div>
+
+        <div class="inspector-row">
+          <input id="inspect-url" type="url" value="https://visadesk.mentarich.com/" placeholder="https://any-agentic-site.example/" />
+          <button id="inspect-btn" class="primary-btn" type="button">Run MVP 0.3 Audit</button>
+        </div>
+
+        <div id="inspect-summary" style="font-size:14px;font-weight:600;"></div>
+        <ul id="inspect-checks" class="check-list"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>WayWeave. Static browser travel on the Open Agentic Web.</span>
+        <div class="footer-links">
+          <a href="./agent-manifest.json" target="_blank">agent-manifest.json</a>
+          <a href="./wayweave_coordinator.network.json" target="_blank">network.json</a>
+          <a href="./links.json" target="_blank">links.json</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./site.js"></script>
+  </body>
+</html>

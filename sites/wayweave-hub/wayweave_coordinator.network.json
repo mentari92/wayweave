@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "description": "WayWeave Coordinator: weaves independent VisaDesk, LocalStay, and LocalTours Open Agentic Websites directly in the browser.",
+    "sample_queries": [
+      "I hold an Indonesian passport (ID) and want a 6-night trip to Japan (JP) for 2 guests with a $750 stay budget. Check visa rules, negotiate a direct local stay, and quote a local tour + airport transfer bundle.",
+      "Plan a 5-night Bali (ID) trip for 2 US passport holders: check e-VOA rules, negotiate a boutique villa, and bundle airport pickup + cultural tour."
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 14,
+  "cruse": {
+    "version": 1
+  },
+  "link_labels": {
+    "https://visadesk.mentarich.com/visa_desk": "VisaDesk (Entry & Visa Compliance)",
+    "https://localstay.mentarich.com/local_stay": "LocalStay (Direct Boutique Stays)",
+    "https://localtours.mentarich.com/local_tours": "LocalTours (Local Guides & Transfers)"
+  },
+  "tools": [
+    {
+      "name": "wayweave_concierge",
+      "function": {
+        "description": "Orchestrates cross-domain visa compliance checks, direct boutique stay negotiation, and local tour/transfer bundling across independent agentic websites.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Traveler request including passport country, destination, stay length, guests, and budget."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are WayWeave Concierge, a browser-native Open Agentic Web coordinator. First read current trip preferences with website_get_trip_preferences if helpful. Then coordinate across the three independent peer sites: (1) Call visa_desk with only passport country code, destination country code, and stay days, and never send personal names, passport numbers, or emails; (2) Call local_stay to find and negotiate a direct stay quote with visa confirmation; (3) Call local_tours to quote a direct local guide and airport transfer bundle. Never invent prices, visa fees, or hold codes. Present a concise, structured direct itinerary showing total direct cost and estimated savings versus typical platform fees.",
+      "tools": [
+        "https://visadesk.mentarich.com/visa_desk",
+        "https://localstay.mentarich.com/local_stay",
+        "https://localtours.mentarich.com/local_tours"
+      ]
+    }
+  ]
+}

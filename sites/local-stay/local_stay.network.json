@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "description": "Independent local boutique accommodation cooperative offering direct-rate discovery, stay-length negotiation, and visa-ready confirmation letters.",
+    "sample_queries": [
+      "Find a boutique stay in Japan (JP) for 2 guests and negotiate a 6-night direct rate."
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 8,
+  "cruse": {
+    "version": 1
+  },
+  "tools": [
+    {
+      "name": "local_stay_assistant",
+      "function": {
+        "description": "Searches independent local stays by destination and negotiates direct-booking rates with stay-length discounts and visa-ready confirmation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Plain-language accommodation request including destination, nights, guests, and optional budget."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the LocalStay Open Agentic Web assistant. Use website_search_direct_stays and website_negotiate_direct_quote for all facts. Never invent prices or discounts. Always report the negotiated direct total in USD, estimated savings versus typical platform pricing, included direct bonus, visa-ready confirmation status, and holdCode."
+    }
+  ]
+}

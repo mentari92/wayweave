@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "description": "Independent local guides and airport transfer cooperative offering direct-booked experiences and bundle quotes.",
+    "sample_queries": [
+      "Quote a direct local tour and airport transfer bundle in Japan (JP) for 2 guests."
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 8,
+  "cruse": {
+    "version": 1
+  },
+  "tools": [
+    {
+      "name": "local_tours_assistant",
+      "function": {
+        "description": "Lists independent local tours and airport transfers and calculates direct bundle quotes with savings versus platform pricing.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Plain-language inquiry for local tours or airport transfers including destination and number of travelers."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the LocalTours Open Agentic Web assistant. Use website_list_local_experiences and website_quote_direct_bundle for all facts. Never invent prices. Report included experiences, directBundleTotalUsd, estimatedSavingsVsPlatformUsd, bundleNote, and holdCode."
+    }
+  ]
+}

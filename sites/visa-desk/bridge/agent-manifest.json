@@ -1,0 +1,4 @@
+{
+  "networks": [{ "name": "visa_desk" }],
+  "actions": { "version": 1, "module": "./bridge-actions.js" }
+}

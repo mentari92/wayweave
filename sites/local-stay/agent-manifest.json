@@ -1,0 +1,76 @@
+{
+  "brand": "LocalStay Direct Boutique Stays",
+  "networks": [
+    {
+      "name": "local_stay",
+      "front_man": "local_stay_assistant",
+      "hocon": "./local_stay.network.json",
+      "description": "Searches independent local stays, negotiates direct length-of-stay discounts without platform commission, and provides visa-ready booking quotes.",
+      "tags": [
+        "agentified-website",
+        "direct-hospitality",
+        "wayweave-peer"
+      ],
+      "sample_queries": [
+        "Find a boutique stay in Japan (JP) for 2 guests and negotiate a 6-night direct rate.",
+        "Quote Sawah Teak Garden Villas in Bali for 5 nights with a $380 target budget."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "note": "Public direct-hospitality peer. Open for discovery and direct quotes by any Open Agentic Website."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "local_stay",
+    "front_man": "local_stay_assistant",
+    "available": false,
+    "reason": "Static Open Agentic Website bundle."
+  },
+  "theme": {
+    "primary": "#b45309"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "local_stay",
+        "front_man": "local_stay_assistant",
+        "aliases": [
+          "local_stay",
+          "local_stay_assistant"
+        ],
+        "url": "local_stay"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "search_direct_stays",
+      "negotiate_direct_quote"
+    ]
+  }
+}

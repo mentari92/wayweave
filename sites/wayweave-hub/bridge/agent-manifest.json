@@ -1,0 +1,4 @@
+{
+  "networks": [{ "name": "wayweave_coordinator" }],
+  "actions": { "version": 1 }
+}

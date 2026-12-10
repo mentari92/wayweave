@@ -1,0 +1,12 @@
+{
+  "name": "wayweave",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "WayWeave — Visa-Ready Direct Travel on the Open Agentic Web (MVP Profile 0.3)",
+  "scripts": {
+    "sync": "node scripts/sync-runtime.mjs",
+    "dev": "node scripts/sync-runtime.mjs && node scripts/dev-server.mjs",
+    "verify": "node scripts/sync-runtime.mjs && node scripts/verify-conformance.mjs"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "networks": [{ "name": "local_tours" }],
+  "actions": { "version": 1, "module": "./bridge-actions.js" }
+}

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "wayweave_coordinator": {
+      "visa_desk": "https://visadesk.mentarich.com/visa_desk",
+      "local_stay": "https://localstay.mentarich.com/local_stay",
+      "local_tours": "https://localtours.mentarich.com/local_tours"
+    }
+  }
+}

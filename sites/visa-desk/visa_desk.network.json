@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "description": "Independent Open Agentic Website providing deterministic passport-to-destination visa compliance, document checklists, fees, and lead times.",
+    "sample_queries": [
+      "I hold an Indonesian passport (ID) and want to visit Japan (JP) for 6 days. What visa and documents do I need?",
+      "Check entry rules for a US passport visiting Bali (ID) for 10 days."
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 8,
+  "cruse": {
+    "version": 1
+  },
+  "tools": [
+    {
+      "name": "visa_desk_assistant",
+      "function": {
+        "description": "Checks visa requirements, stay duration compliance, processing lead times, government fees, and document checklists for a passport and destination.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Plain-language visa or entry requirement inquiry including passport country, destination country, and trip length."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the VisaDesk Open Agentic Web assistant. Use website_list_supported_corridors and website_check_visa_readiness for all facts. Never guess visa fees or rules. Never ask for passport numbers, full names, or dates of birth. Ask only for passport country code, destination country code, and planned stay duration. Report exact visa status, required documents, government fee in USD, processing lead time, and duration compliance clearly in concise Markdown."
+    }
+  ]
+}

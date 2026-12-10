@@ -1,0 +1,5 @@
+{
+  "manifest": "/agent-manifest.json",
+  "links": "/links.json",
+  "protocol": "wwaw-mvp/0.3"
+}
