@@ -183,11 +183,19 @@ async function weaveTrip(overrideArgs = null) {
     // Render VisaDesk Banner + Stamp
     const stampEl = document.getElementById("visa-stamp");
     const upperStatus = (visaRes.visaStatus || "").toUpperCase();
-    stampEl.textContent = upperStatus.includes("WAIVER") || upperStatus.includes("FREE") || upperStatus.includes("DOMESTIC")
-      ? "ENTRY CLEARED"
-      : upperStatus.includes("VOA")
-        ? "e-VOA READY"
-        : "VISA REQUIRED";
+    if (visaRes.durationCompliant === false) {
+      stampEl.textContent = "STAY EXCEEDS LIMIT";
+      stampEl.style.color = "#c2410c";
+      stampEl.style.borderColor = "#c2410c";
+    } else {
+      stampEl.style.color = "";
+      stampEl.style.borderColor = "";
+      stampEl.textContent = upperStatus.includes("WAIVER") || upperStatus.includes("FREE") || upperStatus.includes("DOMESTIC")
+        ? "ENTRY CLEARED"
+        : upperStatus.includes("VOA")
+          ? "eVOA READY"
+          : "VISA REQUIRED";
+    }
     document.getElementById("visa-title").textContent = `${visaRes.visaStatus} (${visaRes.passport} to ${visaRes.destination})`;
     document.getElementById("visa-meta").textContent = `Max stay: ${visaRes.maxStayDays}d · Lead time: ${visaRes.estimatedProcessingDays}d · Gov fee: $${visaRes.governmentFeeUsd}/pax · ${visaRes.leadTimeWarning} · ECDSA ${visaSig.fingerprint}`;
     document.getElementById("visa-docs").innerHTML = (visaRes.requiredDocuments || [])
@@ -299,7 +307,10 @@ async function weaveTrip(overrideArgs = null) {
   }
 }
 
-document.getElementById("weave-btn").addEventListener("click", () => weaveTrip());
+document.getElementById("weave-btn").addEventListener("click", async () => {
+  await weaveTrip();
+  document.querySelector(".peer-strip")?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 document.getElementById("print-btn").addEventListener("click", () => window.print());
 
 // Protocol Inspector & Dynamic 4th Peer Plug-in (Tab 3)
