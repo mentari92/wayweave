@@ -38,7 +38,10 @@ function renderCheck() {
   `;
 }
 
-document.getElementById("check-btn").addEventListener("click", renderCheck);
+document.getElementById("check-btn").addEventListener("click", () => {
+  renderCheck();
+  document.getElementById("visa-out")?.scrollIntoView({ behavior: "smooth", block: "center" });
+});
 renderCheck();
 
 async function bootRuntime() {

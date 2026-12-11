@@ -291,6 +291,15 @@ async function weaveTrip(overrideArgs = null) {
       ? `Replied in ${toursMs}ms: <strong>$${toursRes.directBundleTotalUsd} bundle</strong> (saved $${toursRes.estimatedSavingsVsPlatformUsd}).`
       : "No matching local bundle.";
 
+    const printRoute = document.getElementById("print-route");
+    const printMeta = document.getElementById("print-meta");
+    if (printRoute && visaRes.ok) {
+      printRoute.textContent = `${visaRes.passport} (${passportCode}) to ${visaRes.destination} · ${nights} Nights · ${guests} Travelers`;
+    }
+    if (printMeta) {
+      printMeta.textContent = `Generated ${new Date().toLocaleDateString()} · Direct Total $${totalDirect.toLocaleString()} (Saved $${totalSavings.toLocaleString()})`;
+    }
+
     const totalPeers = 3 + connectedExternalPeers.length;
     meshStatus.textContent = `${totalPeers}/${totalPeers} Origins Verified · ECDSA Signed`;
     document.getElementById("out-crypto").textContent = "3/3 ECDSA P-256 Verified";
