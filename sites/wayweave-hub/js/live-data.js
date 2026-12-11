@@ -1,9 +1,10 @@
 // language: JavaScript (ES Module), file: sites/wayweave-hub/js/live-data.js, runtime: Browser
 // Free, zero-key, CORS-enabled live public APIs:
-// 1. REST Countries (real capital, currency, language, coordinates)
-// 2. open.er-api.com (live USD exchange rates)
-// 3. Open-Meteo (live current weather at destination capital)
+// 1. World Countries dataset via jsDelivr CDN (CORS *, real capital, currency, language, coordinates)
+// 2. open.er-api.com (CORS *, live USD exchange rates)
+// 3. Open-Meteo (CORS *, live current weather at destination)
 
+let allCountriesPromise = null;
 const countryCache = new Map();
 let fxCache = null;
 
@@ -48,6 +49,36 @@ async function getUsdRates() {
   return fxCache;
 }
 
+async function getCountryMap() {
+  if (countryCache.size > 0) return countryCache;
+  if (!allCountriesPromise) {
+    allCountriesPromise = fetchJson("https://cdn.jsdelivr.net/npm/world-countries@5.0.0/countries.json", 7000)
+      .then((list) => {
+        if (!Array.isArray(list)) return countryCache;
+        for (const item of list) {
+          const code = String(item?.cca2 || "").toUpperCase();
+          if (!code) continue;
+          const currKey = item?.currencies ? Object.keys(item.currencies)[0] : "USD";
+          const currObj = item?.currencies?.[currKey] || { symbol: "$", name: "US Dollar" };
+          const coords = Array.isArray(item?.latlng) && item.latlng.length === 2 ? item.latlng : null;
+          const langs = item?.languages ? Object.values(item.languages).slice(0, 2).join(", ") : "";
+          countryCache.set(code, {
+            code,
+            commonName: item?.name?.common || code,
+            capital: item?.capital?.[0] || item?.name?.common || code,
+            currencyCode: currKey,
+            currencySymbol: currObj.symbol || currKey,
+            languages: langs,
+            lat: coords ? coords[0] : null,
+            lng: coords ? coords[1] : null,
+          });
+        }
+        return countryCache;
+      });
+  }
+  return allCountriesPromise;
+}
+
 /**
  * Fetch live real-world country profile, live exchange rate, and live capital weather.
  * @param {string} iso2
@@ -56,31 +87,8 @@ export async function fetchLiveDestinationContext(iso2) {
   const code = String(iso2 || "").toUpperCase();
   if (!code) return null;
 
-  let country = countryCache.get(code);
-  const [rawCountry, rates] = await Promise.all([
-    country ? Promise.resolve(null) : fetchJson(`https://restcountries.com/v3.1/alpha/${code}?fields=name,capital,currencies,languages,capitalInfo,latlng`),
-    getUsdRates(),
-  ]);
-
-  if (!country && rawCountry) {
-    const item = Array.isArray(rawCountry) ? rawCountry[0] : rawCountry;
-    const currKey = item?.currencies ? Object.keys(item.currencies)[0] : "USD";
-    const currObj = item?.currencies?.[currKey] || { symbol: "$", name: "US Dollar" };
-    const coords = item?.capitalInfo?.latlng?.length === 2 ? item.capitalInfo.latlng : (item?.latlng || null);
-    const langs = item?.languages ? Object.values(item.languages).slice(0, 2).join(", ") : "";
-    country = {
-      code,
-      commonName: item?.name?.common || code,
-      capital: item?.capital?.[0] || item?.name?.common || code,
-      currencyCode: currKey,
-      currencySymbol: currObj.symbol || currKey,
-      languages: langs,
-      lat: coords ? coords[0] : null,
-      lng: coords ? coords[1] : null,
-    };
-    countryCache.set(code, country);
-  }
-
+  const [map, rates] = await Promise.all([getCountryMap(), getUsdRates()]);
+  const country = map.get(code);
   if (!country) return null;
 
   let weather = null;

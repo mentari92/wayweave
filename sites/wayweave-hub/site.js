@@ -3,7 +3,7 @@ import { auditAgenticSite } from "./js/validator.js";
 import { PEER_ORIGINS } from "./js/config.js";
 import { signAndVerifyOffer } from "./js/crypto-trust.js";
 import { registerWebMcpTools } from "./js/webmcp.js";
-import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js";
+import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js?v=20261212d";
 
 const PEERS = { ...PEER_ORIGINS };
 const connectedExternalPeers = [];
