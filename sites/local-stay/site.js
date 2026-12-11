@@ -1,29 +1,39 @@
 // language: JavaScript (ES Module), file: sites/local-stay/site.js, runtime: Browser
 import { STAYS, searchDirectStays, negotiateDirectQuote } from "./js/stay-data.js?v=20261212";
+import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js?v=20261212e";
 
 const destSel = document.getElementById("stay-dest");
 const list = document.getElementById("stay-list");
 const quoteOut = document.getElementById("quote-out");
 
-function renderCatalog(filterCode = "") {
-  const items = filterCode ? searchDirectStays({ destinationCode: filterCode, guests: 1 }).stays : STAYS;
-  list.innerHTML = items.map((s) => `
+function renderCatalog(filterCode = "", liveCtx = null) {
+  const items = (filterCode ? searchDirectStays({ destinationCode: filterCode, guests: 1 }).stays : STAYS).map((s) => {
+    if (liveCtx?.capital && String(s.id || "").startsWith("coop-")) {
+      return { ...s, city: liveCtx.capital, name: `${liveCtx.capital} Heritage Guesthouse` };
+    }
+    return s;
+  });
+  list.innerHTML = items.map((s) => {
+    const localNight = liveCtx ? formatLocalPrice(s.baseNightlyUsd, liveCtx) : "";
+    return `
     <div class="stay-item">
       <strong>${s.name}</strong> <span style="font-size:12px;color:#6e5844">(${s.city})</span><br/>
-      <span class="price">$${s.baseNightlyUsd}/night direct</span>
+      <span class="price">$${s.baseNightlyUsd}/night direct${localNight ? ` (${localNight})` : ""}</span>
       <span class="strike">$${s.otaTypicalNightlyUsd} typical platform</span><br/>
       <span style="font-size:13px;color:#6e5844">${s.perks.join(" · ")}</span>
     </div>
-  `).join("");
+  `;
+  }).join("");
 }
 
-function runDirectNegotiation() {
+async function runDirectNegotiation() {
   const destCode = destSel?.value || "JP";
   const nights = Math.max(1, Number(document.getElementById("stay-nights")?.value) || 6);
   const guests = Math.max(1, Number(document.getElementById("stay-guests")?.value) || 2);
   const targetBudgetUsd = Math.max(0, Number(document.getElementById("stay-budget")?.value) || 0);
 
-  renderCatalog(destSel?.value || "");
+  const liveCtx = destCode ? await fetchLiveDestinationContext(destCode) : null;
+  renderCatalog(destSel?.value || "", liveCtx);
   const matches = searchDirectStays({ destinationCode: destCode || "JP", guests }).stays;
   const pick = matches[0];
   if (!pick) {
@@ -32,10 +42,17 @@ function runDirectNegotiation() {
     return;
   }
   const q = negotiateDirectQuote({ stayId: pick.id, nights, guests, targetBudgetUsd });
+  if (q.ok && liveCtx?.capital && String(q.stayId || "").startsWith("coop-")) {
+    q.city = liveCtx.capital;
+    q.stayName = `${liveCtx.capital} Heritage Guesthouse`;
+  }
+  const localTotal = q.ok ? formatLocalPrice(q.directNegotiatedTotalUsd, liveCtx) : "";
+  const weatherNote = liveCtx?.weather ? ` · ${liveCtx.capital} now: ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition}` : "";
   quoteOut.hidden = false;
   quoteOut.innerHTML = q.ok
-    ? `<strong>${q.stayName} (${q.city})</strong>: <span style="color:#c2410c;font-weight:700;">$${q.directNegotiatedTotalUsd} direct</span> for ${q.nights} nights (Save $${q.estimatedSavingsVsPlatformUsd} vs OTA)<br/>
-       <span style="color:#6e5844;">${q.negotiationNote} Bonus: ${q.includedBonus}. Hold: <code>${q.holdCode}</code></span>`
+    ? `<strong>${q.stayName} (${q.city})</strong>: <span style="color:#c2410c;font-weight:700;">$${q.directNegotiatedTotalUsd} direct</span>${localTotal ? ` (${localTotal})` : ""} for ${q.nights} nights (Save $${q.estimatedSavingsVsPlatformUsd} vs OTA)<br/>
+       <span style="color:#6e5844;">${q.negotiationNote} Bonus: ${q.includedBonus}. Hold: <code>${q.holdCode}</code></span><br/>
+       <span style="font-size:11px;color:#786452;">Source: Direct Cooperative Simulation · Live FX open.er-api.com · World Countries CDN${weatherNote}</span>`
     : q.reason;
 }
 

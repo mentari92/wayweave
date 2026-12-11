@@ -8,13 +8,14 @@ WayWeave is a browser-native, multi-origin **Open Agentic Web (WWAW MVP Profile 
 
 | Site | Live HTTPS URL | Role |
 |---|---|---|
-| **WayWeave Hub** | https://wayweave.mentarich.com/ | Main Coordinator UI (40 passports, 18 destinations), Live Parallel Weave, Official MVP 0.3 BYOK Runtime, and Built-in Protocol Inspector |
-| **Peer 1: VisaDesk** | https://visadesk.mentarich.com/ | Independent Entry & Visa Compliance Peer (`sly_data` zero PII boundary) |
-| **Peer 2: LocalStay** | https://localstay.mentarich.com/ | Independent Boutique Stay Cooperative (19 stays, 3 round direct rate negotiation, visa booking letters) |
-| **Peer 3: LocalTours** | https://localtours.mentarich.com/ | Independent Local Guides & Airport Transfers Peer (24 experiences, direct bundle pricing) |
+| **WayWeave Hub** | https://wayweave.mentarich.com/ | Main Coordinator UI (197 passports, 197 destinations), Live Parallel Weave, Live Public APIs (FX, Weather, Capitals), Official MVP 0.3 BYOK Runtime, and Protocol Inspector |
+| **Peer 1: VisaDesk** | https://visadesk.mentarich.com/ | Independent Entry & Visa Compliance Peer across 197 countries (`sly_data` zero PII boundary) |
+| **Peer 2: LocalStay** | https://localstay.mentarich.com/ | Independent Boutique Stay Cooperative (flagship curated stays + global cooperative quotes, 3 round direct negotiation, live FX, visa booking letters) |
+| **Peer 3: LocalTours** | https://localtours.mentarich.com/ | Independent Local Guides & Airport Transfers Peer (flagship curated tours + global cooperative bundles, live FX, direct pricing) |
 
 ## Key Technical Highlights
 - **100% WWAW MVP Profile 0.3 Compliant:** All 4 origins publish `agent-manifest.json`, resolved Neuro SAN `<network>.network.json`, `links.json`, `.well-known/nsdeploy*.json`, Cognizant's official `runtime/`, `site-actions.js`, `bridge/action-bridge.html`, and open CORS headers (`_headers`).
+- **Live Zero Key Public APIs:** Real capital cities and currencies via `world-countries` (jsDelivr CDN), live USD to local currency FX rates via `open.er-api.com`, and live destination weather via `Open-Meteo`.
 - **Browser Native Cryptography:** Quotes and compliance verdicts are signed and verified in the browser with **Web Crypto API (ECDSA P-256 / SHA-256)**.
 - **Dual Standard Interoperability:** Registers coordination tools with **W3C WebMCP (`navigator.modelContext`)** alongside WWAW MVP 0.3.
 - **Reusable Community Building Block:** [`packages/wayweave-validator`](./packages/wayweave-validator) is a zero dependency ES module (Browser + Node 18+) for auditing any public Open Agentic Website URL.

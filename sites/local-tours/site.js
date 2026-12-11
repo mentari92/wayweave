@@ -1,38 +1,53 @@
 // language: JavaScript (ES Module), file: sites/local-tours/site.js, runtime: Browser
 import { EXPERIENCES, quoteDirectBundle } from "./js/tours-data.js?v=20261212";
+import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js?v=20261212e";
 
 const destSel = document.getElementById("tour-dest");
 const list = document.getElementById("tour-list");
 const bundleOut = document.getElementById("bundle-out");
 
-function renderCatalog(filterCode = "") {
+function renderCatalog(filterCode = "", liveCtx = null) {
   let items = filterCode ? EXPERIENCES.filter((e) => e.destinationCode === filterCode) : EXPERIENCES;
+  const place = liveCtx?.capital || filterCode;
   if (filterCode && items.length === 0) {
     items = [
-      { title: `Independent ${filterCode} Heritage Walk & Local Kitchen`, city: filterCode, kind: "tour", durationHours: 4, pricePerPersonUsd: 48, otaTypicalUsd: 66 },
-      { title: `Direct Private Airport Arrival Transfer (${filterCode})`, city: filterCode, kind: "transfer", durationHours: 1.5, pricePerPersonUsd: 26, otaTypicalUsd: 38 },
+      { title: `Independent ${place} Heritage Walk & Local Kitchen`, city: place, kind: "tour", durationHours: 4, pricePerPersonUsd: 48, otaTypicalUsd: 66 },
+      { title: `Direct Private Airport Arrival Transfer (${place})`, city: place, kind: "transfer", durationHours: 1.5, pricePerPersonUsd: 26, otaTypicalUsd: 38 },
     ];
   }
-  list.innerHTML = items.map((e) => `
+  list.innerHTML = items.map((e) => {
+    const localPax = liveCtx ? formatLocalPrice(e.pricePerPersonUsd, liveCtx) : "";
+    return `
     <div class="exp-item">
       <strong>${e.title}</strong> <span style="font-size:12px;color:#744850">(${e.city} · ${e.kind})</span><br/>
-      <span class="price">$${e.pricePerPersonUsd}/person direct</span>
+      <span class="price">$${e.pricePerPersonUsd}/person direct${localPax ? ` (${localPax})` : ""}</span>
       <span class="strike">$${e.otaTypicalUsd} typical platform</span>
       <span style="font-size:12px;color:#744850"> · ${e.durationHours}h</span>
     </div>
-  `).join("");
+  `;
+  }).join("");
 }
 
-function runBundleQuote() {
+async function runBundleQuote() {
   const destCode = destSel?.value || "JP";
   const guests = Math.max(1, Number(document.getElementById("tour-guests")?.value) || 2);
-  renderCatalog(destSel?.value || "");
+  const liveCtx = destCode ? await fetchLiveDestinationContext(destCode) : null;
+  renderCatalog(destSel?.value || "", liveCtx);
 
   const b = quoteDirectBundle({ destinationCode: destCode || "JP", guests, includeTransfer: true });
+  if (b.ok && liveCtx?.capital && Array.isArray(b.selectedItems)) {
+    b.selectedItems = b.selectedItems.map((i) => ({
+      ...i,
+      title: i.title.replace(`Independent ${destCode} `, `Independent ${liveCtx.capital} `).replace(`(${destCode})`, `(${liveCtx.capital})`),
+    }));
+  }
+  const localTotal = b.ok ? formatLocalPrice(b.directBundleTotalUsd, liveCtx) : "";
+  const weatherNote = liveCtx?.weather ? ` · ${liveCtx.capital} now: ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition}` : "";
   bundleOut.hidden = false;
   bundleOut.innerHTML = b.ok
-    ? `<strong>Direct Bundle (${b.guests} travelers)</strong>: <span style="color:#9f1239;font-weight:700;">$${b.directBundleTotalUsd} total</span> (Save $${b.estimatedSavingsVsPlatformUsd} vs OTA)<br/>
-       <span style="color:#744850;">${b.bundleNote} Includes: ${b.selectedItems.map((i) => i.title).join(" + ")}. Hold: <code>${b.holdCode}</code></span>`
+    ? `<strong>Direct Bundle (${b.guests} travelers)</strong>: <span style="color:#9f1239;font-weight:700;">$${b.directBundleTotalUsd} total</span>${localTotal ? ` (${localTotal})` : ""} (Save $${b.estimatedSavingsVsPlatformUsd} vs OTA)<br/>
+       <span style="color:#744850;">${b.bundleNote} Includes: ${b.selectedItems.map((i) => i.title).join(" + ")}. Hold: <code>${b.holdCode}</code></span><br/>
+       <span style="font-size:11px;color:#744850;">Source: Direct Guide Cooperative Simulation · Live FX open.er-api.com · World Countries CDN${weatherNote}</span>`
     : b.reason;
 }
 

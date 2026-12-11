@@ -201,7 +201,7 @@ async function weaveTrip(overrideArgs = null) {
           : "VISA REQUIRED";
     }
     document.getElementById("visa-title").textContent = `${visaRes.visaStatus} (${visaRes.passport} to ${visaRes.destination})`;
-    document.getElementById("visa-meta").textContent = `Max stay: ${visaRes.maxStayDays}d · Lead time: ${visaRes.estimatedProcessingDays}d · Gov fee: $${visaRes.governmentFeeUsd}/pax · ${visaRes.leadTimeWarning} · ECDSA ${visaSig.fingerprint}`;
+    document.getElementById("visa-meta").textContent = `Max stay: ${visaRes.maxStayDays}d · Lead time: ${visaRes.estimatedProcessingDays}d · Gov fee: $${visaRes.governmentFeeUsd}/pax · ${visaRes.leadTimeWarning} · Source: Reference Visa Rules (Verify with Embassy) · ECDSA ${visaSig.fingerprint}`;
     document.getElementById("visa-docs").innerHTML = (visaRes.requiredDocuments || [])
       .map((d, idx) => `<li><span class="doc-num">0${idx + 1}</span><span>${d}</span></li>`)
       .join("");
@@ -234,6 +234,7 @@ async function weaveTrip(overrideArgs = null) {
           <span>HOLD ${stayRes.holdCode}</span>
           <span>ECDSA ${staySig.fingerprint}</span>
         </div>
+        <div class="provenance-note">Source: Direct Cooperative Simulation${stayLocal ? " · Live FX open.er-api.com" : ""}${liveCtx?.capital ? " · World Countries CDN" : ""}</div>
       `
       : `<span class="section-label earth">02 / Direct Boutique Stay</span><p>${stayRes.reason}</p>`;
 
@@ -253,6 +254,7 @@ async function weaveTrip(overrideArgs = null) {
           <span>HOLD ${toursRes.holdCode}</span>
           <span>ECDSA ${toursSig.fingerprint}</span>
         </div>
+        <div class="provenance-note">Source: Direct Guide Simulation${tourLocal ? " · Live FX open.er-api.com" : ""}${liveCtx?.capital ? " · World Countries CDN" : ""}</div>
       `
       : `<span class="section-label ruby">03 / Local Guides &amp; Transfers</span><p>${toursRes.reason}</p>`;
 
@@ -293,7 +295,7 @@ async function weaveTrip(overrideArgs = null) {
     document.getElementById("sum-total").textContent = `$${totalDirect.toLocaleString()}`;
     document.getElementById("sum-savings").textContent = `-$${totalSavings.toLocaleString()}`;
     document.getElementById("ledger-breakdown").textContent = `Stay $${stayTotal} + Tours $${toursTotal} + Visa $${visaTotal}${totalLocal ? ` (${totalLocal})` : ""}`;
-    document.getElementById("ledger-pct").textContent = `${pctSaved}% platform commission eliminated${liveCtx?.weather ? ` · ${liveCtx.capital} now: ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition}` : ""}`;
+    document.getElementById("ledger-pct").textContent = `${pctSaved}% platform commission eliminated${liveCtx?.weather ? ` · ${liveCtx.capital} now: ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition} (Live Open-Meteo)` : ""}`;
 
     const psVisa = document.getElementById("ps-visa");
     if (psVisa) psVisa.innerHTML = visaRes.ok
@@ -425,6 +427,23 @@ async function hydrateGlobalCorridors() {
   } catch (err) {
     console.warn("Could not hydrate global corridors from VisaDesk peer:", err);
   }
+}
+
+for (const tbtn of document.querySelectorAll(".trip-preset-btn")) {
+  tbtn.addEventListener("click", async () => {
+    const pSel = document.getElementById("ww-passport");
+    const dSel = document.getElementById("ww-destination");
+    const nInp = document.getElementById("ww-nights");
+    const gInp = document.getElementById("ww-guests");
+    const bInp = document.getElementById("ww-budget");
+    if (pSel) pSel.value = tbtn.dataset.p;
+    if (dSel) dSel.value = tbtn.dataset.d;
+    if (nInp) nInp.value = tbtn.dataset.n;
+    if (gInp) gInp.value = tbtn.dataset.g;
+    if (bInp) bInp.value = tbtn.dataset.b;
+    await weaveTrip();
+    document.querySelector(".peer-strip")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 }
 
 bootOfficialRuntime();

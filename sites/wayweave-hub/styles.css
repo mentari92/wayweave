@@ -369,6 +369,41 @@ body {
   gap: 12px;
   flex-wrap: wrap;
 }
+.provenance-note {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+.quick-presets {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.preset-label {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.trip-preset-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  padding: 2px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.trip-preset-btn:hover {
+  color: var(--fire);
+  border-bottom-color: var(--fire);
+}
 
 /* QUIET LEDGER & TIMELINE */
 .ledger-grid {
