@@ -1,1 +1,2605 @@
-{"version":"2.6","children":[]}
+{
+  "version": "2.21",
+  "children": [
+    {
+      "type": "frame",
+      "id": "Ok95x",
+      "x": 0,
+      "y": 0,
+      "name": "01 — WayWeave Hub (:8090)",
+      "clip": true,
+      "width": 1440,
+      "height": 1280,
+      "fill": "#F7F2E8",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "XTbIZ",
+          "name": "Editorial Hero",
+          "clip": true,
+          "width": "fill_container",
+          "height": 470,
+          "fill": "#2B1911",
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "PSpwS",
+              "x": 0,
+              "y": 0,
+              "name": "Hero Kyoto Photo",
+              "width": 1440,
+              "height": 470,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "assets/images/kyoto-hero.jpg",
+                "mode": "cover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "aqTBl",
+              "x": 0,
+              "y": 0,
+              "name": "Hero Scrim",
+              "width": 1440,
+              "height": 470,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 180,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#1C100A88",
+                    "position": 0
+                  },
+                  {
+                    "color": "#1C100A66",
+                    "position": 0.45
+                  },
+                  {
+                    "color": "#1C100AE6",
+                    "position": 1
+                  }
+                ]
+              }
+            },
+            {
+              "type": "frame",
+              "id": "wMr0s",
+              "x": 0,
+              "y": 0,
+              "name": "Hero Masthead",
+              "width": 1440,
+              "height": 80,
+              "padding": [
+                0,
+                64
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "W9mtf6",
+                  "name": "Brand",
+                  "gap": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "k0dr7T",
+                      "name": "Wordmark",
+                      "fill": "#FFFDF8",
+                      "content": "WayWeave",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Newsreader",
+                      "fontSize": 30,
+                      "fontWeight": "700",
+                      "letterSpacing": -0.5
+                    },
+                    {
+                      "type": "text",
+                      "id": "MLyYK",
+                      "name": "Sub",
+                      "fill": "#FDBA74",
+                      "content": "OPEN AGENTIC WEB · MVP 0.3",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 10,
+                      "fontWeight": "600",
+                      "letterSpacing": 1.2
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "JWXrO",
+                  "name": "Nav Links",
+                  "gap": 28,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "CZ7hF",
+                      "name": "Nav 01 Weave",
+                      "stroke": "#FB923C",
+                      "strokeWidth": {
+                        "bottom": 2
+                      },
+                      "strokeAlignment": "inner",
+                      "layout": "vertical",
+                      "padding": [
+                        6,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "OkMmN",
+                          "name": "Txt 01 Weave",
+                          "fill": "#FFFDF8",
+                          "content": "01 Weave",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "XbKSa",
+                      "name": "Nav 02 BYOK Agent",
+                      "layout": "vertical",
+                      "padding": [
+                        6,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "gjNYb",
+                          "name": "Txt 02 BYOK Agent",
+                          "fill": "#E7D5C3",
+                          "content": "02 BYOK Agent",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ZAoSW",
+                      "name": "Nav 03 Inspector",
+                      "layout": "vertical",
+                      "padding": [
+                        6,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "KxC07",
+                          "name": "Txt 03 Inspector",
+                          "fill": "#E7D5C3",
+                          "content": "03 Inspector",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "c5eI8",
+                      "name": "Manifest Pill",
+                      "fill": "#FFFDF81F",
+                      "cornerRadius": 999,
+                      "stroke": "#FFFDF840",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "padding": [
+                        7,
+                        14
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Sh5OT",
+                          "name": "Man Txt",
+                          "fill": "#FFFDF8",
+                          "content": "agent-manifest.json ↗",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 11
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "dSOHL",
+              "x": 64,
+              "y": 124,
+              "name": "Hero Headline Block",
+              "width": 820,
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "pqZLx",
+                  "name": "Hero Kicker",
+                  "fill": "#FDBA74",
+                  "content": "FOUR INDEPENDENT WEBSITES · ZERO MIDDLEMEN · ZERO PII",
+                  "lineHeight": 1.35,
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 11,
+                  "fontWeight": "700",
+                  "letterSpacing": 1.4
+                },
+                {
+                  "type": "text",
+                  "id": "RqaEN",
+                  "name": "Hero H1",
+                  "fill": "#FFFDF8",
+                  "textGrowth": "fixed-width",
+                  "width": 780,
+                  "content": "Visa-ready travel, woven directly in your browser.",
+                  "lineHeight": 1.08,
+                  "fontFamily": "Newsreader",
+                  "fontSize": 52,
+                  "fontWeight": "600",
+                  "letterSpacing": -0.8
+                },
+                {
+                  "type": "text",
+                  "id": "qMArC",
+                  "name": "Hero Lead",
+                  "fill": "#F3E5D7",
+                  "textGrowth": "fixed-width",
+                  "width": 640,
+                  "content": "Your browser discovers independent visa, boutique stay, and local guide sites — negotiating direct rates without central travel platforms.",
+                  "lineHeight": 1.5,
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 15
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "RzWDF",
+              "x": 64,
+              "y": 356,
+              "name": "Floating Boarding Search Bar",
+              "width": 1312,
+              "height": 84,
+              "fill": "#FFFDF8",
+              "cornerRadius": 12,
+              "effect": {
+                "type": "shadow",
+                "shadowType": "outer",
+                "color": "#1C100A40",
+                "offset": {
+                  "x": 0,
+                  "y": 14
+                },
+                "blur": 32
+              },
+              "gap": 16,
+              "padding": [
+                12,
+                16,
+                12,
+                22
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "zMn0G",
+                  "name": "SB PASSPORT",
+                  "width": 180,
+                  "layout": "vertical",
+                  "gap": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "l8GGMj",
+                      "name": "SBK PASSPORT",
+                      "fill": "#6B584B",
+                      "content": "PASSPORT",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 10,
+                      "fontWeight": "700",
+                      "letterSpacing": 0.8
+                    },
+                    {
+                      "type": "text",
+                      "id": "gxWwd",
+                      "name": "SBV PASSPORT",
+                      "fill": "#1F1611",
+                      "content": "Indonesia (ID)",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 15,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "XTjZZ",
+                  "name": "SBD1",
+                  "width": 1,
+                  "height": 38,
+                  "fill": "#DDD2C0"
+                },
+                {
+                  "type": "frame",
+                  "id": "TJcVl",
+                  "name": "SB DESTINATION",
+                  "width": 260,
+                  "layout": "vertical",
+                  "gap": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "RGMP2",
+                      "name": "SBK DESTINATION",
+                      "fill": "#6B584B",
+                      "content": "DESTINATION",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 10,
+                      "fontWeight": "700",
+                      "letterSpacing": 0.8
+                    },
+                    {
+                      "type": "text",
+                      "id": "otrGf",
+                      "name": "SBV DESTINATION",
+                      "fill": "#1F1611",
+                      "content": "Japan — Kyoto & Tokyo (JP)",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 15,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BK9yM",
+                  "name": "SBD2",
+                  "width": 1,
+                  "height": 38,
+                  "fill": "#DDD2C0"
+                },
+                {
+                  "type": "frame",
+                  "id": "tbF8t",
+                  "name": "SB STAY & PAX",
+                  "width": 190,
+                  "layout": "vertical",
+                  "gap": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "zhEpE",
+                      "name": "SBK STAY & PAX",
+                      "fill": "#6B584B",
+                      "content": "STAY & PAX",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 10,
+                      "fontWeight": "700",
+                      "letterSpacing": 0.8
+                    },
+                    {
+                      "type": "text",
+                      "id": "wfYIL",
+                      "name": "SBV STAY & PAX",
+                      "fill": "#1F1611",
+                      "content": "6 Nights · 2 Travelers",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 15,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zOZgP",
+                  "name": "SBD3",
+                  "width": 1,
+                  "height": 38,
+                  "fill": "#DDD2C0"
+                },
+                {
+                  "type": "frame",
+                  "id": "Px2Qk",
+                  "name": "SB TARGET STAY BUDGET",
+                  "width": 160,
+                  "layout": "vertical",
+                  "gap": 3,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "s3OTd",
+                      "name": "SBK TARGET STAY BUDGET",
+                      "fill": "#6B584B",
+                      "content": "TARGET STAY BUDGET",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 10,
+                      "fontWeight": "700",
+                      "letterSpacing": 0.8
+                    },
+                    {
+                      "type": "text",
+                      "id": "D6JNj",
+                      "name": "SBV TARGET STAY BUDGET",
+                      "fill": "#1F1611",
+                      "content": "$720 USD",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 15,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "mbCHT",
+                  "name": "Hero Weave CTA",
+                  "width": 260,
+                  "height": 56,
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 135,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "#C2410C",
+                        "position": 0
+                      },
+                      {
+                        "color": "#EA580C",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "cornerRadius": 9,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "IRNZL",
+                      "name": "CTA Text",
+                      "fill": "#FFFFFF",
+                      "content": "Weave 3 Peer Sites  →",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 15,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "aXLsv",
+          "name": "Hub Body",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 22,
+          "padding": [
+            26,
+            64,
+            32,
+            64
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "XFfqH",
+              "name": "Cross-Origin Route Strip",
+              "width": "fill_container",
+              "height": 56,
+              "fill": "#FFFDF8",
+              "cornerRadius": 10,
+              "stroke": "#DDD2C0",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "padding": [
+                0,
+                20
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "b1BEpG",
+                  "name": "Topo Left",
+                  "gap": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "oRvZP",
+                      "name": "Dot WayWeave Hub :8090",
+                      "gap": 7,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "IxUIP",
+                          "name": "El WayWeave Hub :8090",
+                          "fill": "#C2410C",
+                          "width": 9,
+                          "height": 9
+                        },
+                        {
+                          "type": "text",
+                          "id": "FfqVR",
+                          "name": "T WayWeave Hub :8090",
+                          "fill": "#1F1611",
+                          "content": "WayWeave Hub :8090",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "tm1l1",
+                      "name": "Arr",
+                      "fill": "#6B584B",
+                      "content": "──▶",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jd3Hm",
+                      "name": "Dot VisaDesk :8091",
+                      "gap": 7,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "r5C8v8",
+                          "name": "El VisaDesk :8091",
+                          "fill": "#3F6212",
+                          "width": 9,
+                          "height": 9
+                        },
+                        {
+                          "type": "text",
+                          "id": "bNA3I",
+                          "name": "T VisaDesk :8091",
+                          "fill": "#1F1611",
+                          "content": "VisaDesk :8091",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "OMBs7",
+                      "name": "SepA",
+                      "fill": "#DDD2C0",
+                      "content": "·",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ZmOqm",
+                      "name": "Dot LocalStay :8092",
+                      "gap": 7,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "kqoxS",
+                          "name": "El LocalStay :8092",
+                          "fill": "#B45309",
+                          "width": 9,
+                          "height": 9
+                        },
+                        {
+                          "type": "text",
+                          "id": "SuqYR",
+                          "name": "T LocalStay :8092",
+                          "fill": "#1F1611",
+                          "content": "LocalStay :8092",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "zBafz",
+                      "name": "SepB",
+                      "fill": "#DDD2C0",
+                      "content": "·",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ekw48",
+                      "name": "Dot LocalTours :8093",
+                      "gap": 7,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "FShDx",
+                          "name": "El LocalTours :8093",
+                          "fill": "#BE123C",
+                          "width": 9,
+                          "height": 9
+                        },
+                        {
+                          "type": "text",
+                          "id": "gqQ1b",
+                          "name": "T LocalTours :8093",
+                          "fill": "#1F1611",
+                          "content": "LocalTours :8093",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "nsZnm",
+                  "name": "Topo Right",
+                  "fill": "#3F6212",
+                  "content": "3/3 ORIGINS VERIFIED · CORS * · MVP 0.3 PASS",
+                  "lineHeight": 1.35,
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 11,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "CWSeh",
+              "name": "Main Editorial Split",
+              "width": "fill_container",
+              "height": "fill_container",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "kd0CR",
+                  "name": "Visual Dossier Left",
+                  "width": 860,
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "tDvPz",
+                      "name": "VisaDesk Compliance Banner",
+                      "width": "fill_container",
+                      "fill": "#F2F6EA",
+                      "cornerRadius": 12,
+                      "stroke": "#C7D8A8",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "padding": [
+                        18,
+                        22
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "LtAbD",
+                          "name": "VHead",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "TGoUa",
+                              "name": "VKicker",
+                              "fill": "#3F6212",
+                              "content": "PEER 01 · VISADESK (:8091) · ENTRY COMPLIANCE CLEARED",
+                              "lineHeight": 1.35,
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 11,
+                              "fontWeight": "700",
+                              "letterSpacing": 0.8
+                            },
+                            {
+                              "type": "text",
+                              "id": "zzJZd",
+                              "name": "VFee",
+                              "fill": "#3F6212",
+                              "content": "GOV FEE $0  ·  MAX 15 DAYS  ·  3D LEAD",
+                              "lineHeight": 1.35,
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "zQdmk",
+                          "name": "VTitle",
+                          "fill": "#1F1611",
+                          "content": "e-Passport Visa Waiver via JAVES — Register 5 business days before departure.",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Newsreader",
+                          "fontSize": 18,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Tv5qw",
+                          "name": "VDocs",
+                          "width": "fill_container",
+                          "gap": 18,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Hg8oD",
+                              "name": "VD ✓ JAVES e-Passport",
+                              "fill": "#365314",
+                              "content": "✓ JAVES e-Passport",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Plus Jakarta Sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "sZp8S",
+                              "name": "VD ✓ Return Flight Proof",
+                              "fill": "#365314",
+                              "content": "✓ Return Flight Proof",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Plus Jakarta Sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Au08f",
+                              "name": "VD ✓ LocalStay Visa Letter",
+                              "fill": "#365314",
+                              "content": "✓ LocalStay Visa Letter",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Plus Jakarta Sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "l6lzRd",
+                              "name": "VD ✓ Visit Japan Web QR",
+                              "fill": "#365314",
+                              "content": "✓ Visit Japan Web QR",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Plus Jakarta Sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JG9bI",
+                      "name": "Photo Peer Cards Row",
+                      "width": "fill_container",
+                      "gap": 18,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "AKQJl",
+                          "name": "LocalStay Visual Card",
+                          "clip": true,
+                          "width": "fill_container",
+                          "fill": "#FFFDF8",
+                          "cornerRadius": 12,
+                          "stroke": "#DDD2C0",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "f5Jovf",
+                              "name": "Stay Photo",
+                              "width": "fill_container",
+                              "height": 190,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/images/kyoto-ryokan.jpg",
+                                "mode": "cover"
+                              }
+                            },
+                            {
+                              "type": "frame",
+                              "id": "bKw66",
+                              "name": "Stay Body",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 7,
+                              "padding": [
+                                16,
+                                18,
+                                18,
+                                18
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "PHNNl",
+                                  "name": "SKick",
+                                  "fill": "#B45309",
+                                  "content": "PEER 02 · LOCALSTAY (:8092) · DIRECT RATE",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "JetBrains Mono",
+                                  "fontSize": 10,
+                                  "fontWeight": "700",
+                                  "letterSpacing": 0.8
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ffAxm",
+                                  "name": "SName",
+                                  "fill": "#1F1611",
+                                  "content": "Kamo River Machiya & Ryokan",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "Newsreader",
+                                  "fontSize": 21,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "QqwWV",
+                                  "name": "SPriceRow",
+                                  "width": "fill_container",
+                                  "justifyContent": "space_between",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "hy56I",
+                                      "name": "SPrice",
+                                      "fill": "#1F1611",
+                                      "content": "$708  / 6 nights",
+                                      "lineHeight": 1.35,
+                                      "fontFamily": "Plus Jakarta Sans",
+                                      "fontSize": 16,
+                                      "fontWeight": "800"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "WnOZz",
+                                      "name": "SSaveTag",
+                                      "fill": "#FFF3EB",
+                                      "cornerRadius": 6,
+                                      "padding": [
+                                        4,
+                                        9
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "wUORk",
+                                          "name": "SSaveTxt",
+                                          "fill": "#C2410C",
+                                          "content": "Save $172 vs OTA",
+                                          "lineHeight": 1.35,
+                                          "fontFamily": "JetBrains Mono",
+                                          "fontSize": 11,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "bTIng",
+                                  "name": "SDesc",
+                                  "fill": "#6B584B",
+                                  "textGrowth": "fixed-width",
+                                  "width": 380,
+                                  "content": "Negotiated to your $720 floor. Includes complimentary Kyoto Station luggage forwarding & visa letter.",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "Plus Jakarta Sans",
+                                  "fontSize": 12
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Ilgm4",
+                                  "name": "SHold",
+                                  "fill": "#6B584B",
+                                  "content": "HOLD: WW-STAY-JP-06X  ·  DIRECT BOOKING",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "JetBrains Mono",
+                                  "fontSize": 11
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "GEwU0",
+                          "name": "LocalTours Visual Card",
+                          "clip": true,
+                          "width": "fill_container",
+                          "fill": "#FFFDF8",
+                          "cornerRadius": 12,
+                          "stroke": "#DDD2C0",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "haXnL",
+                              "name": "Tour Photo",
+                              "width": "fill_container",
+                              "height": 190,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/images/kyoto-walk.jpg",
+                                "mode": "cover"
+                              }
+                            },
+                            {
+                              "type": "frame",
+                              "id": "kkZTa",
+                              "name": "Tour Body",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 7,
+                              "padding": [
+                                16,
+                                18,
+                                18,
+                                18
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "jE0zM",
+                                  "name": "TKick",
+                                  "fill": "#BE123C",
+                                  "content": "PEER 03 · LOCALTOURS (:8093) · BUNDLE",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "JetBrains Mono",
+                                  "fontSize": 10,
+                                  "fontWeight": "700",
+                                  "letterSpacing": 0.8
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "idMiP",
+                                  "name": "TName",
+                                  "fill": "#1F1611",
+                                  "content": "Fushimi Dawn Walk & KIX Transfer",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "Newsreader",
+                                  "fontSize": 21,
+                                  "fontWeight": "700"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "BjKVR",
+                                  "name": "TPriceRow",
+                                  "width": "fill_container",
+                                  "justifyContent": "space_between",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "o5JsRF",
+                                      "name": "TPrice",
+                                      "fill": "#1F1611",
+                                      "content": "$184  / 2 travelers",
+                                      "lineHeight": 1.35,
+                                      "fontFamily": "Plus Jakarta Sans",
+                                      "fontSize": 16,
+                                      "fontWeight": "800"
+                                    },
+                                    {
+                                      "type": "frame",
+                                      "id": "s0wOgk",
+                                      "name": "TSaveTag",
+                                      "fill": "#FFF1F4",
+                                      "cornerRadius": 6,
+                                      "padding": [
+                                        4,
+                                        9
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "n9Eqp",
+                                          "name": "TSaveTxt",
+                                          "fill": "#BE123C",
+                                          "content": "Save $46 (12% Bundle)",
+                                          "lineHeight": 1.35,
+                                          "fontFamily": "JetBrains Mono",
+                                          "fontSize": 11,
+                                          "fontWeight": "700"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "otuy4",
+                                  "name": "TDesc",
+                                  "fill": "#6B584B",
+                                  "textGrowth": "fixed-width",
+                                  "width": 380,
+                                  "content": "Independent Kyoto tea master dawn walk (4h) paired with direct private KIX airport pickup.",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "Plus Jakarta Sans",
+                                  "fontSize": 12
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "xc9VD",
+                                  "name": "THold",
+                                  "fill": "#6B584B",
+                                  "content": "HOLD: WW-TOUR-JP-2P  ·  LOCAL CO-OP",
+                                  "lineHeight": 1.35,
+                                  "fontFamily": "JetBrains Mono",
+                                  "fontSize": 11
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "i3DVuN",
+                  "name": "Editorial Ledger & Trace Right",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "dYHua",
+                      "name": "Trip Summary Ledger",
+                      "width": "fill_container",
+                      "fill": "#FFFDF8",
+                      "cornerRadius": 12,
+                      "stroke": "#DDD2C0",
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "layout": "vertical",
+                      "gap": 14,
+                      "padding": 22,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Z8kYwx",
+                          "name": "SumKicker",
+                          "fill": "#6B584B",
+                          "content": "DIRECT ITINERARY SUMMARY",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 11,
+                          "fontWeight": "700",
+                          "letterSpacing": 0.8
+                        },
+                        {
+                          "type": "frame",
+                          "id": "U9PgWo",
+                          "name": "SumRow1",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "fK9nX",
+                              "name": "SR1L",
+                              "fill": "#6B584B",
+                              "content": "Total Direct Trip Cost",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Plus Jakarta Sans",
+                              "fontSize": 14
+                            },
+                            {
+                              "type": "text",
+                              "id": "R5I1ly",
+                              "name": "SR1V",
+                              "fill": "#1F1611",
+                              "content": "$892",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Newsreader",
+                              "fontSize": 34,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "j2Iuj",
+                          "name": "SumRule",
+                          "width": "fill_container",
+                          "height": 1,
+                          "fill": "#DDD2C0"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "D99qtV",
+                          "name": "SumRow2",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "gSD29",
+                              "name": "SR2L",
+                              "fill": "#C2410C",
+                              "content": "Eliminated Platform Fees",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Plus Jakarta Sans",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "m2Nzr5",
+                              "name": "SR2V",
+                              "fill": "#C2410C",
+                              "content": "-$218",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Newsreader",
+                              "fontSize": 28,
+                              "fontWeight": "700"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "y8lynu",
+                          "name": "Privacy Seal",
+                          "width": "fill_container",
+                          "fill": "#FFF3EB",
+                          "cornerRadius": 8,
+                          "stroke": "#F4CBB2",
+                          "strokeWidth": 1,
+                          "strokeAlignment": "inner",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "padding": [
+                            12,
+                            14
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "dWQPV",
+                              "name": "SealH",
+                              "fill": "#9A3412",
+                              "content": "sly_data Privacy Boundary Active",
+                              "lineHeight": 1.35,
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 11,
+                              "fontWeight": "700"
+                            },
+                            {
+                              "type": "text",
+                              "id": "QRkBU",
+                              "name": "SealP",
+                              "fill": "#7C2D12",
+                              "textGrowth": "fixed-width",
+                              "width": 350,
+                              "content": "Zero passport numbers, names, or emails left your browser across all 3 cross-origin calls.",
+                              "lineHeight": 1.35,
+                              "fontFamily": "Plus Jakarta Sans",
+                              "fontSize": 12
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ktqMT",
+                      "name": "Protocol Wire Trace",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#1D130E",
+                      "cornerRadius": 12,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "padding": 18,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Drej9",
+                          "name": "TrHead",
+                          "fill": "#FDBA74",
+                          "content": "LIVE WIRE TRACE · MVP PROFILE 0.3",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 10,
+                          "fontWeight": "700",
+                          "letterSpacing": 1
+                        },
+                        {
+                          "type": "text",
+                          "id": "h9Fa4g",
+                          "name": "TrL1",
+                          "fill": "#BEF264",
+                          "textGrowth": "fixed-width",
+                          "width": 380,
+                          "content": "GET :8091/agent-manifest.json  200 CORS *",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 11
+                        },
+                        {
+                          "type": "text",
+                          "id": "j0dVo",
+                          "name": "TrL2",
+                          "fill": "#EADBC9",
+                          "textGrowth": "fixed-width",
+                          "width": 380,
+                          "content": "AUDIT VisaDesk -> 17/17 PASS (0 PII)",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 11
+                        },
+                        {
+                          "type": "text",
+                          "id": "ZSVUO",
+                          "name": "TrL3",
+                          "fill": "#BEF264",
+                          "textGrowth": "fixed-width",
+                          "width": 380,
+                          "content": "GET :8092/agent-manifest.json  200 CORS *",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 11
+                        },
+                        {
+                          "type": "text",
+                          "id": "bVGfS",
+                          "name": "TrL4",
+                          "fill": "#EADBC9",
+                          "textGrowth": "fixed-width",
+                          "width": 380,
+                          "content": "NEGOTIATE Kamo Machiya -> $708 (-$172)",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 11
+                        },
+                        {
+                          "type": "text",
+                          "id": "ddo8h",
+                          "name": "TrL5",
+                          "fill": "#BEF264",
+                          "textGrowth": "fixed-width",
+                          "width": 380,
+                          "content": "GET :8093/agent-manifest.json  200 CORS *",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 11
+                        },
+                        {
+                          "type": "text",
+                          "id": "AydmU",
+                          "name": "TrL6",
+                          "fill": "#EADBC9",
+                          "textGrowth": "fixed-width",
+                          "width": 380,
+                          "content": "BUNDLE Kyoto Walk + KIX -> $184 (-$46)",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 11
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "q9b9C",
+      "x": 1520,
+      "y": 0,
+      "name": "02 — Peer 1: VisaDesk (:8091)",
+      "clip": true,
+      "width": 1080,
+      "height": 920,
+      "fill": "#F5F7EF",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "GY6NX",
+          "name": "Visa Hero",
+          "clip": true,
+          "width": "fill_container",
+          "height": 290,
+          "fill": "#24360B",
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "y2FUfS",
+              "x": 0,
+              "y": 0,
+              "name": "Visa Hero Img",
+              "width": 1080,
+              "height": 290,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "assets/images/visa-desk-hero.jpg",
+                "mode": "cover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "hBOEb",
+              "x": 0,
+              "y": 0,
+              "name": "Visa Scrim",
+              "width": 1080,
+              "height": 290,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 180,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#1A2608B3",
+                    "position": 0
+                  },
+                  {
+                    "color": "#1A2608EB",
+                    "position": 1
+                  }
+                ]
+              }
+            },
+            {
+              "type": "frame",
+              "id": "EwSmW",
+              "x": 48,
+              "y": 42,
+              "name": "Visa Hero Copy",
+              "width": 980,
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "HXM3m",
+                  "name": "VK",
+                  "fill": "#BEF264",
+                  "content": "PEER 01 · VISADESK (:8091) · ZERO-PII ENTRY COMPLIANCE",
+                  "lineHeight": 1.35,
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 11,
+                  "fontWeight": "700",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "lSyel",
+                  "name": "VH1",
+                  "fill": "#FFFDF8",
+                  "textGrowth": "fixed-width",
+                  "width": 760,
+                  "content": "Verify visa rules without surrendering your passport number.",
+                  "lineHeight": 1.12,
+                  "fontFamily": "Newsreader",
+                  "fontSize": 38,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "eP5XJ",
+                  "name": "VP",
+                  "fill": "#DCE7C8",
+                  "textGrowth": "fixed-width",
+                  "width": 640,
+                  "content": "Public read-only Open Agentic Web node. Deterministic corridor rules callable by any browser agent.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "SDj5S",
+          "name": "Visa Body",
+          "width": "fill_container",
+          "height": "fill_container",
+          "gap": 24,
+          "padding": [
+            28,
+            48
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "Tsmqr",
+              "name": "Visa Checker Card",
+              "width": 560,
+              "fill": "#FFFDF8",
+              "cornerRadius": 12,
+              "stroke": "#D6E0C3",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "pV57e",
+                  "name": "VCL",
+                  "fill": "#3F6212",
+                  "content": "CORRIDOR CHECK: INDONESIA (ID)  →  JAPAN (JP)",
+                  "lineHeight": 1.35,
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 11,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.8
+                },
+                {
+                  "type": "frame",
+                  "id": "d0kHMZ",
+                  "name": "Visa Stamp Box",
+                  "width": "fill_container",
+                  "fill": "#F2F6EA",
+                  "cornerRadius": 10,
+                  "stroke": "#3F6212",
+                  "strokeWidth": 1.5,
+                  "strokeAlignment": "inner",
+                  "layout": "vertical",
+                  "gap": 6,
+                  "padding": [
+                    18,
+                    20
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Swy8S",
+                      "name": "VS1",
+                      "fill": "#3F6212",
+                      "content": "APPROVED ROUTE · VISA WAIVER (JAVES e-PASSPORT)",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Ah5qD",
+                      "name": "VS2",
+                      "fill": "#1F1611",
+                      "content": "Up to 15 Days · $0 Gov Fee · 3-Day Lead",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Newsreader",
+                      "fontSize": 22,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "BRhFq",
+                      "name": "VS3",
+                      "fill": "#365314",
+                      "textGrowth": "fixed-width",
+                      "width": 470,
+                      "content": "Register e-Passport online via JAVES at least 5 business days before departure.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 13
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "BdEUz",
+                  "name": "VDH",
+                  "fill": "#6B584B",
+                  "content": "REQUIRED ENTRY DOCUMENTS",
+                  "lineHeight": 1.35,
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 10,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.8
+                },
+                {
+                  "type": "text",
+                  "id": "ZXXGI",
+                  "name": "VDoc 01",
+                  "fill": "#1F1611",
+                  "textGrowth": "fixed-width",
+                  "width": 500,
+                  "content": "01  Indonesian e-Passport registered via JAVES (valid 3 years)",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 13
+                },
+                {
+                  "type": "text",
+                  "id": "P5vgb",
+                  "name": "VDoc 02",
+                  "fill": "#1F1611",
+                  "textGrowth": "fixed-width",
+                  "width": 500,
+                  "content": "02  Confirmed return or onward flight itinerary",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 13
+                },
+                {
+                  "type": "text",
+                  "id": "jtxvR",
+                  "name": "VDoc 03",
+                  "fill": "#1F1611",
+                  "textGrowth": "fixed-width",
+                  "width": 500,
+                  "content": "03  Confirmed local stay letter (supplied by LocalStay peer)",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 13
+                },
+                {
+                  "type": "text",
+                  "id": "E6XlS",
+                  "name": "VDoc 04",
+                  "fill": "#1F1611",
+                  "textGrowth": "fixed-width",
+                  "width": 500,
+                  "content": "04  Visit Japan Web QR code (immigration & customs)",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 13
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "F9men",
+              "name": "Visa Runtime Panel",
+              "width": "fill_container",
+              "fill": "#FFFDF8",
+              "cornerRadius": 12,
+              "stroke": "#D6E0C3",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "layout": "vertical",
+              "gap": 14,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Ygsor",
+                  "name": "VRK",
+                  "fill": "#3F6212",
+                  "content": "IN-BROWSER AGENT RUNTIME · MVP 0.3",
+                  "lineHeight": 1.35,
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 10,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.8
+                },
+                {
+                  "type": "text",
+                  "id": "OiLNh",
+                  "name": "VRT",
+                  "fill": "#1F1611",
+                  "content": "Action Bridge & Tools",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Newsreader",
+                  "fontSize": 20,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "H18Av",
+                  "name": "Tool website_list_supported_corridors",
+                  "width": "fill_container",
+                  "fill": "#F2F6EA",
+                  "cornerRadius": 7,
+                  "padding": [
+                    10,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jrUKu",
+                      "name": "TT website_list_supported_corridors",
+                      "fill": "#3F6212",
+                      "content": "website_list_supported_corridors",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "DG5CJ",
+                  "name": "Tool website_check_visa_readiness",
+                  "width": "fill_container",
+                  "fill": "#F2F6EA",
+                  "cornerRadius": 7,
+                  "padding": [
+                    10,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "w8LwNO",
+                      "name": "TT website_check_visa_readiness",
+                      "fill": "#3F6212",
+                      "content": "website_check_visa_readiness",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "eoME6",
+                  "name": "VRN",
+                  "fill": "#6B584B",
+                  "textGrowth": "fixed-width",
+                  "width": 340,
+                  "content": "Cross-origin bridge open (callerOrigins: ['*']). Zero personal names, DOB, or passport numbers ever cross the boundary.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 12
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "b65VZA",
+      "x": 2680,
+      "y": 0,
+      "name": "03 — Peer 2: LocalStay (:8092)",
+      "clip": true,
+      "width": 1080,
+      "height": 920,
+      "fill": "#FAF5EC",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "K7O70",
+          "name": "Stay Hero",
+          "clip": true,
+          "width": "fill_container",
+          "height": 320,
+          "fill": "#381F0A",
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "CVsvY",
+              "x": 0,
+              "y": 0,
+              "name": "Stay Hero Img",
+              "width": 1080,
+              "height": 320,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "assets/images/kyoto-ryokan.jpg",
+                "mode": "cover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "rOzie",
+              "x": 0,
+              "y": 0,
+              "name": "Stay Scrim",
+              "width": 1080,
+              "height": 320,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 180,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#26150899",
+                    "position": 0
+                  },
+                  {
+                    "color": "#261508EB",
+                    "position": 1
+                  }
+                ]
+              }
+            },
+            {
+              "type": "frame",
+              "id": "cRmA3",
+              "x": 48,
+              "y": 54,
+              "name": "Stay Hero Copy",
+              "width": 980,
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "x4us5",
+                  "name": "SK",
+                  "fill": "#FDE68A",
+                  "content": "PEER 02 · LOCALSTAY (:8092) · DIRECT BOUTIQUE COOPERATIVE",
+                  "lineHeight": 1.35,
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 11,
+                  "fontWeight": "700",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "N79CYb",
+                  "name": "SH1",
+                  "fill": "#FFFDF8",
+                  "textGrowth": "fixed-width",
+                  "width": 760,
+                  "content": "Book boutique stays directly — keep the 20% platform fee.",
+                  "lineHeight": 1.12,
+                  "fontFamily": "Newsreader",
+                  "fontSize": 38,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "alPCA",
+                  "name": "SP",
+                  "fill": "#F3E2CE",
+                  "textGrowth": "fixed-width",
+                  "width": 650,
+                  "content": "Independent machiya, villas, and heritage lofts exposing live stay-length negotiation to browser agents.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "T7c0ze",
+          "name": "Stay Body",
+          "width": "fill_container",
+          "height": "fill_container",
+          "gap": 24,
+          "padding": [
+            28,
+            48
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "OhSSY",
+              "name": "Stay Catalog",
+              "width": 580,
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "hkjxt",
+                  "name": "Stay Kamo River Machiya & Ryokan",
+                  "width": "fill_container",
+                  "fill": "#FFFDF8",
+                  "cornerRadius": 10,
+                  "stroke": "#DDD2C0",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "layout": "vertical",
+                  "gap": 5,
+                  "padding": [
+                    16,
+                    18
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Zcjmf",
+                      "name": "ST Kamo River Machiya & Ryokan",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "jzW4Y",
+                          "name": "SN Kamo River Machiya & Ryokan",
+                          "fill": "#1F1611",
+                          "content": "Kamo River Machiya & Ryokan",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Newsreader",
+                          "fontSize": 17,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ZaUj6",
+                          "name": "SC Kamo River Machiya & Ryokan",
+                          "fill": "#B45309",
+                          "content": "Kyoto, JP",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "T1kgt",
+                      "name": "SP Kamo River Machiya & Ryokan",
+                      "fill": "#C2410C",
+                      "content": "$138/nt direct   (typical platform: $172 OTA)",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "LWpvP",
+                      "name": "SPk Kamo River Machiya & Ryokan",
+                      "fill": "#6B584B",
+                      "content": "Free breakfast · Luggage forwarding · Visa letter",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ICUpc",
+                  "name": "Stay Sawah Teak Garden Villas",
+                  "width": "fill_container",
+                  "fill": "#FFFDF8",
+                  "cornerRadius": 10,
+                  "stroke": "#DDD2C0",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "layout": "vertical",
+                  "gap": 5,
+                  "padding": [
+                    16,
+                    18
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "P3LwW",
+                      "name": "ST Sawah Teak Garden Villas",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "APFIG",
+                          "name": "SN Sawah Teak Garden Villas",
+                          "fill": "#1F1611",
+                          "content": "Sawah Teak Garden Villas",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Newsreader",
+                          "fontSize": 17,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "yWlLN",
+                          "name": "SC Sawah Teak Garden Villas",
+                          "fill": "#B45309",
+                          "content": "Ubud, Bali",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "HcHOD",
+                      "name": "SP Sawah Teak Garden Villas",
+                      "fill": "#C2410C",
+                      "content": "$88/nt direct   (typical platform: $112 OTA)",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "I10hX",
+                      "name": "SPk Sawah Teak Garden Villas",
+                      "fill": "#6B584B",
+                      "content": "Private plunge pool · Welcome dinner for 2",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "OVvJt",
+                  "name": "Stay Alfama Sun Terrace Suites",
+                  "width": "fill_container",
+                  "fill": "#FFFDF8",
+                  "cornerRadius": 10,
+                  "stroke": "#DDD2C0",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "layout": "vertical",
+                  "gap": 5,
+                  "padding": [
+                    16,
+                    18
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "fUGa7",
+                      "name": "ST Alfama Sun Terrace Suites",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Sj7Jh",
+                          "name": "SN Alfama Sun Terrace Suites",
+                          "fill": "#1F1611",
+                          "content": "Alfama Sun Terrace Suites",
+                          "lineHeight": 1.35,
+                          "fontFamily": "Newsreader",
+                          "fontSize": 17,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "XV74u",
+                          "name": "SC Alfama Sun Terrace Suites",
+                          "fill": "#B45309",
+                          "content": "Lisbon, PT",
+                          "lineHeight": 1.35,
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 11,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "ygokh",
+                      "name": "SP Alfama Sun Terrace Suites",
+                      "fill": "#C2410C",
+                      "content": "$124/nt direct   (typical platform: $156 OTA)",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "MluCZ",
+                      "name": "SPk Alfama Sun Terrace Suites",
+                      "fill": "#6B584B",
+                      "content": "Schengen visa confirmation · River terrace",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "qtq4q",
+              "name": "Direct Negotiation Panel",
+              "width": "fill_container",
+              "fill": "#FFFDF8",
+              "cornerRadius": 12,
+              "stroke": "#E7CFA9",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "tOAME",
+                  "name": "SNK",
+                  "fill": "#B45309",
+                  "content": "LIVE AGENT NEGOTIATION ENGINE",
+                  "lineHeight": 1.35,
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 10,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.8
+                },
+                {
+                  "type": "text",
+                  "id": "A5LWz",
+                  "name": "SNH",
+                  "fill": "#1F1611",
+                  "content": "Direct Counter-Offer",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Newsreader",
+                  "fontSize": 22,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "A483YE",
+                  "name": "SNP",
+                  "fill": "#6B584B",
+                  "content": "6 nights · 2 guests · Target $720",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 13
+                },
+                {
+                  "type": "frame",
+                  "id": "K08vJc",
+                  "name": "Offer Box",
+                  "width": "fill_container",
+                  "fill": "#FEF7EB",
+                  "cornerRadius": 9,
+                  "stroke": "#F3C98B",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    14,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "M9jPF",
+                      "name": "SO1",
+                      "fill": "#C2410C",
+                      "content": "MATCHED DIRECT RATE: $708",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Tjlxz",
+                      "name": "SO2",
+                      "fill": "#1F1611",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Saves $172 vs OTA · 14% stay-length discount + free Kyoto Station bag drop.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "EaKXH",
+                  "name": "SNHold",
+                  "fill": "#B45309",
+                  "content": "HOLD CODE: WW-STAY-JP-06X",
+                  "lineHeight": 1.35,
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "zyPr0",
+      "x": 3840,
+      "y": 0,
+      "name": "04 — Peer 3: LocalTours (:8093)",
+      "clip": true,
+      "width": 1080,
+      "height": 920,
+      "fill": "#FDF6F5",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "wNN6t",
+          "name": "Tours Hero",
+          "clip": true,
+          "width": "fill_container",
+          "height": 320,
+          "fill": "#3B0D18",
+          "layout": "none",
+          "children": [
+            {
+              "type": "frame",
+              "id": "fLEdY",
+              "x": 0,
+              "y": 0,
+              "name": "Tours Hero Img",
+              "width": 1080,
+              "height": 320,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "assets/images/kyoto-walk.jpg",
+                "mode": "cover"
+              }
+            },
+            {
+              "type": "frame",
+              "id": "dYQrd",
+              "x": 0,
+              "y": 0,
+              "name": "Tours Scrim",
+              "width": 1080,
+              "height": 320,
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 180,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#2D0A1299",
+                    "position": 0
+                  },
+                  {
+                    "color": "#2D0A12EB",
+                    "position": 1
+                  }
+                ]
+              }
+            },
+            {
+              "type": "frame",
+              "id": "z8qhBg",
+              "x": 48,
+              "y": 54,
+              "name": "Tours Hero Copy",
+              "width": 980,
+              "layout": "vertical",
+              "gap": 10,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "p6g5S",
+                  "name": "TK",
+                  "fill": "#FDA4AF",
+                  "content": "PEER 03 · LOCALTOURS (:8093) · INDEPENDENT GUIDES & TRANSFERS",
+                  "lineHeight": 1.35,
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 11,
+                  "fontWeight": "700",
+                  "letterSpacing": 1.2
+                },
+                {
+                  "type": "text",
+                  "id": "u2BM2",
+                  "name": "TH1",
+                  "fill": "#FFFDF8",
+                  "textGrowth": "fixed-width",
+                  "width": 780,
+                  "content": "Local guides & airport transfers — bundled directly with zero markup.",
+                  "lineHeight": 1.12,
+                  "fontFamily": "Newsreader",
+                  "fontSize": 38,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "mZzPp",
+                  "name": "TP",
+                  "fill": "#FBD5DC",
+                  "textGrowth": "fixed-width",
+                  "width": 650,
+                  "content": "Independent local operators publishing real-time experience & transfer bundles over Open Agentic Web.",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "NtJFj",
+          "name": "Tours Body",
+          "width": "fill_container",
+          "height": "fill_container",
+          "gap": 24,
+          "padding": [
+            28,
+            48
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "ApGrc",
+              "name": "Experience List",
+              "width": 580,
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "EVUS8",
+                  "name": "Tour Fushimi & Gi",
+                  "width": "fill_container",
+                  "fill": "#FFFDF8",
+                  "cornerRadius": 10,
+                  "stroke": "#EED6DA",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "layout": "vertical",
+                  "gap": 5,
+                  "padding": [
+                    16,
+                    18
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "CCa5w",
+                      "name": "TM Fushimi & ",
+                      "fill": "#BE123C",
+                      "content": "Kyoto · 4h Tour",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "EEsCZ",
+                      "name": "TT Fushimi & ",
+                      "fill": "#1F1611",
+                      "content": "Fushimi & Gion Dawn Walk + Tea Master",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Newsreader",
+                      "fontSize": 17,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "UZcmr",
+                      "name": "TP Fushimi & ",
+                      "fill": "#C2410C",
+                      "content": "$64/pax direct   (typical platform: $85 OTA)",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZRvjk",
+                  "name": "Tour KIX / HND Di",
+                  "width": "fill_container",
+                  "fill": "#FFFDF8",
+                  "cornerRadius": 10,
+                  "stroke": "#EED6DA",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "layout": "vertical",
+                  "gap": 5,
+                  "padding": [
+                    16,
+                    18
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nGQv0",
+                      "name": "TM KIX / HND ",
+                      "fill": "#BE123C",
+                      "content": "Osaka / Kyoto · 1.5h",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "a5WQc6",
+                      "name": "TT KIX / HND ",
+                      "fill": "#1F1611",
+                      "content": "KIX / HND Direct Private Airport Transfer",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Newsreader",
+                      "fontSize": 17,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Y6b150",
+                      "name": "TP KIX / HND ",
+                      "fill": "#C2410C",
+                      "content": "$42/pax direct   (typical platform: $58 OTA)",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qGE1m",
+                  "name": "Tour Ubud Morning",
+                  "width": "fill_container",
+                  "fill": "#FFFDF8",
+                  "cornerRadius": 10,
+                  "stroke": "#EED6DA",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "layout": "vertical",
+                  "gap": 5,
+                  "padding": [
+                    16,
+                    18
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "RJyfG",
+                      "name": "TM Ubud Morni",
+                      "fill": "#BE123C",
+                      "content": "Bali · 5h Tour",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 11,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "f5jxxQ",
+                      "name": "TT Ubud Morni",
+                      "fill": "#1F1611",
+                      "content": "Ubud Morning Market & Family Kitchen",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Newsreader",
+                      "fontSize": 17,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "P2MhJn",
+                      "name": "TP Ubud Morni",
+                      "fill": "#C2410C",
+                      "content": "$45/pax direct   (typical platform: $65 OTA)",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 13,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Vl9Gu",
+              "name": "Direct Bundle Panel",
+              "width": "fill_container",
+              "fill": "#FFFDF8",
+              "cornerRadius": 12,
+              "stroke": "#EED6DA",
+              "strokeWidth": 1,
+              "strokeAlignment": "inner",
+              "layout": "vertical",
+              "gap": 12,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "cAUPF",
+                  "name": "TBK",
+                  "fill": "#BE123C",
+                  "content": "DIRECT CO-OP BUNDLE QUOTE",
+                  "lineHeight": 1.35,
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 10,
+                  "fontWeight": "700",
+                  "letterSpacing": 0.8
+                },
+                {
+                  "type": "text",
+                  "id": "wwpGu",
+                  "name": "TBH",
+                  "fill": "#1F1611",
+                  "content": "Kyoto Arrival Bundle",
+                  "lineHeight": 1.35,
+                  "fontFamily": "Newsreader",
+                  "fontSize": 22,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "FLiwx",
+                  "name": "TBox",
+                  "width": "fill_container",
+                  "fill": "#FFF1F4",
+                  "cornerRadius": 9,
+                  "stroke": "#F9B4C2",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": [
+                    14,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "I8q2cB",
+                      "name": "TB1",
+                      "fill": "#BE123C",
+                      "content": "BUNDLE TOTAL: $184 (2 TRAVELERS)",
+                      "lineHeight": 1.35,
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "SNGOf",
+                      "name": "TB2",
+                      "fill": "#1F1611",
+                      "textGrowth": "fixed-width",
+                      "width": 320,
+                      "content": "Applied 12% direct local guide + airport transfer bundle discount. Save $46 vs platform.",
+                      "lineHeight": 1.35,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 12
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "qyyBP",
+                  "name": "TBHold",
+                  "fill": "#BE123C",
+                  "content": "HOLD CODE: WW-TOUR-JP-2P",
+                  "lineHeight": 1.35,
+                  "fontFamily": "JetBrains Mono",
+                  "fontSize": 12,
+                  "fontWeight": "700"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileToken": "d96e6920-5ccf-470f-9a83-45200e0ec1aa"
+}

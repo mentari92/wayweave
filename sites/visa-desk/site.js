@@ -1,5 +1,5 @@
 // language: JavaScript (ES Module), file: sites/visa-desk/site.js, runtime: Browser
-import { PASSPORTS, DESTINATIONS, checkVisaReadiness } from "./js/visa-data.js";
+import { PASSPORTS, DESTINATIONS, checkVisaReadiness } from "./js/visa-data.js?v=20261212";
 
 const pSel = document.getElementById("passport");
 const dSel = document.getElementById("destination");

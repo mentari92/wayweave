@@ -1,19 +1,12 @@
 // language: JavaScript (ES Module), file: sites/local-stay/site.js, runtime: Browser
-import { STAYS, searchDirectStays, negotiateDirectQuote } from "./js/stay-data.js";
+import { STAYS, searchDirectStays, negotiateDirectQuote } from "./js/stay-data.js?v=20261212";
 
 const destSel = document.getElementById("stay-dest");
 const list = document.getElementById("stay-list");
 const quoteOut = document.getElementById("quote-out");
 
-const uniqueDests = Array.from(new Map(STAYS.map((s) => [s.destinationCode, `${s.city} (${s.destinationCode})`])).entries());
-if (destSel) {
-  destSel.innerHTML = `<option value="">All 18 Destinations</option>` +
-    uniqueDests.map(([code, label]) => `<option value="${code}">${label}</option>`).join("");
-  destSel.value = "JP";
-}
-
 function renderCatalog(filterCode = "") {
-  const items = filterCode ? STAYS.filter((s) => s.destinationCode === filterCode) : STAYS;
+  const items = filterCode ? searchDirectStays({ destinationCode: filterCode, guests: 1 }).stays : STAYS;
   list.innerHTML = items.map((s) => `
     <div class="stay-item">
       <strong>${s.name}</strong> <span style="font-size:12px;color:#6e5844">(${s.city})</span><br/>
@@ -46,10 +39,32 @@ function runDirectNegotiation() {
     : q.reason;
 }
 
+async function initDestinations() {
+  if (!destSel) return;
+  try {
+    const visaMod = await import("https://visadesk.mentarich.com/js/visa-data.js?v=20261212");
+    if (Array.isArray(visaMod.DESTINATIONS)) {
+      destSel.innerHTML = `<option value="">Featured Flagship Stays (19)</option>` +
+        visaMod.DESTINATIONS.map((d) => `<option value="${d.code}">${d.name} (${d.code})</option>`).join("");
+      destSel.value = "JP";
+      return;
+    }
+  } catch (err) {
+    console.warn("Using local destination fallback:", err);
+  }
+  const uniqueDests = Array.from(new Map(STAYS.map((s) => [s.destinationCode, `${s.city} (${s.destinationCode})`])).entries());
+  destSel.innerHTML = `<option value="">All Featured Stays</option>` +
+    uniqueDests.map(([code, label]) => `<option value="${code}">${label}</option>`).join("");
+  destSel.value = "JP";
+}
+
 document.getElementById("quote-btn")?.addEventListener("click", runDirectNegotiation);
-destSel?.addEventListener("change", () => renderCatalog(destSel.value));
-renderCatalog("JP");
-runDirectNegotiation();
+destSel?.addEventListener("change", runDirectNegotiation);
+
+initDestinations().then(() => {
+  renderCatalog("JP");
+  runDirectNegotiation();
+});
 
 async function bootRuntime() {
   const status = document.getElementById("assistant-status");

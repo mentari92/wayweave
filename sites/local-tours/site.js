@@ -1,19 +1,18 @@
 // language: JavaScript (ES Module), file: sites/local-tours/site.js, runtime: Browser
-import { EXPERIENCES, quoteDirectBundle } from "./js/tours-data.js";
+import { EXPERIENCES, quoteDirectBundle } from "./js/tours-data.js?v=20261212";
 
 const destSel = document.getElementById("tour-dest");
 const list = document.getElementById("tour-list");
 const bundleOut = document.getElementById("bundle-out");
 
-const uniqueDests = Array.from(new Map(EXPERIENCES.map((e) => [e.destinationCode, `${e.city} (${e.destinationCode})`])).entries());
-if (destSel) {
-  destSel.innerHTML = `<option value="">All 18 Destinations</option>` +
-    uniqueDests.map(([code, label]) => `<option value="${code}">${label}</option>`).join("");
-  destSel.value = "JP";
-}
-
 function renderCatalog(filterCode = "") {
-  const items = filterCode ? EXPERIENCES.filter((e) => e.destinationCode === filterCode) : EXPERIENCES;
+  let items = filterCode ? EXPERIENCES.filter((e) => e.destinationCode === filterCode) : EXPERIENCES;
+  if (filterCode && items.length === 0) {
+    items = [
+      { title: `Independent ${filterCode} Heritage Walk & Local Kitchen`, city: filterCode, kind: "tour", durationHours: 4, pricePerPersonUsd: 48, otaTypicalUsd: 66 },
+      { title: `Direct Private Airport Arrival Transfer (${filterCode})`, city: filterCode, kind: "transfer", durationHours: 1.5, pricePerPersonUsd: 26, otaTypicalUsd: 38 },
+    ];
+  }
   list.innerHTML = items.map((e) => `
     <div class="exp-item">
       <strong>${e.title}</strong> <span style="font-size:12px;color:#744850">(${e.city} · ${e.kind})</span><br/>
@@ -37,10 +36,32 @@ function runBundleQuote() {
     : b.reason;
 }
 
+async function initDestinations() {
+  if (!destSel) return;
+  try {
+    const visaMod = await import("https://visadesk.mentarich.com/js/visa-data.js?v=20261212");
+    if (Array.isArray(visaMod.DESTINATIONS)) {
+      destSel.innerHTML = `<option value="">Featured Flagship Experiences (24)</option>` +
+        visaMod.DESTINATIONS.map((d) => `<option value="${d.code}">${d.name} (${d.code})</option>`).join("");
+      destSel.value = "JP";
+      return;
+    }
+  } catch (err) {
+    console.warn("Using local destination fallback:", err);
+  }
+  const uniqueDests = Array.from(new Map(EXPERIENCES.map((e) => [e.destinationCode, `${e.city} (${e.destinationCode})`])).entries());
+  destSel.innerHTML = `<option value="">All Featured Experiences</option>` +
+    uniqueDests.map(([code, label]) => `<option value="${code}">${label}</option>`).join("");
+  destSel.value = "JP";
+}
+
 document.getElementById("bundle-btn")?.addEventListener("click", runBundleQuote);
-destSel?.addEventListener("change", () => renderCatalog(destSel.value));
-renderCatalog("JP");
-runBundleQuote();
+destSel?.addEventListener("change", runBundleQuote);
+
+initDestinations().then(() => {
+  renderCatalog("JP");
+  runBundleQuote();
+});
 
 async function bootRuntime() {
   const status = document.getElementById("assistant-status");
