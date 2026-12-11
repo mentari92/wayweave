@@ -18,6 +18,8 @@ for (const d of DESTINATIONS) {
   opt.textContent = `${d.name} (${d.code})`;
   dSel.appendChild(opt);
 }
+pSel.value = "ID";
+dSel.value = "JP";
 
 function renderCheck() {
   const r = checkVisaReadiness({

@@ -77,7 +77,7 @@ async function weaveTrip(overrideArgs = null) {
         const t = performance.now();
         const [audit, mod] = await Promise.all([
           auditAgenticSite(PEERS.visa),
-          import(`${PEERS.visa}js/visa-data.js`),
+          import(`${PEERS.visa}js/visa-data.js?v=20261212`),
         ]);
         return { audit, mod, ms: Math.max(1, Math.round(performance.now() - t)) };
       })(),
@@ -85,7 +85,7 @@ async function weaveTrip(overrideArgs = null) {
         const t = performance.now();
         const [audit, mod] = await Promise.all([
           auditAgenticSite(PEERS.stay),
-          import(`${PEERS.stay}js/stay-data.js`),
+          import(`${PEERS.stay}js/stay-data.js?v=20261212`),
         ]);
         return { audit, mod, ms: Math.max(1, Math.round(performance.now() - t)) };
       })(),
@@ -93,7 +93,7 @@ async function weaveTrip(overrideArgs = null) {
         const t = performance.now();
         const [audit, mod] = await Promise.all([
           auditAgenticSite(PEERS.tours),
-          import(`${PEERS.tours}js/tours-data.js`),
+          import(`${PEERS.tours}js/tours-data.js?v=20261212`),
         ]);
         return { audit, mod, ms: Math.max(1, Math.round(performance.now() - t)) };
       })(),
@@ -390,7 +390,7 @@ async function bootOfficialRuntime() {
 
 async function hydrateGlobalCorridors() {
   try {
-    const visaMod = await import(`${PEERS.visa}js/visa-data.js`);
+    const visaMod = await import(`${PEERS.visa}js/visa-data.js?v=20261212`);
     const pSel = document.getElementById("ww-passport");
     const dSel = document.getElementById("ww-destination");
     if (pSel && Array.isArray(visaMod.PASSPORTS)) {
