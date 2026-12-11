@@ -3,6 +3,7 @@ import { auditAgenticSite } from "./js/validator.js";
 import { PEER_ORIGINS } from "./js/config.js";
 import { signAndVerifyOffer } from "./js/crypto-trust.js";
 import { registerWebMcpTools } from "./js/webmcp.js";
+import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js";
 
 const PEERS = { ...PEER_ORIGINS };
 const connectedExternalPeers = [];
@@ -71,8 +72,8 @@ async function weaveTrip(overrideArgs = null) {
   logTrace(`Initiating cross-origin weave: ${passportCode} -> ${destinationCode} (${nights}n, ${guests} pax, budget $${targetBudgetUsd}) [sly_data: 0 PII]`);
 
   try {
-    // Run all 3 cross-origin audits & module loads in parallel for sub-second response
-    const [visaPack, stayPack, toursPack] = await Promise.all([
+    // Run all 3 cross-origin audits & module loads + live public APIs in parallel
+    const [visaPack, stayPack, toursPack, liveCtx] = await Promise.all([
       (async () => {
         const t = performance.now();
         const [audit, mod] = await Promise.all([
@@ -97,6 +98,7 @@ async function weaveTrip(overrideArgs = null) {
         ]);
         return { audit, mod, ms: Math.max(1, Math.round(performance.now() - t)) };
       })(),
+      fetchLiveDestinationContext(destinationCode),
     ]);
 
     const { audit: visaAudit, mod: visaMod, ms: visaMs } = visaPack;
@@ -125,7 +127,9 @@ async function weaveTrip(overrideArgs = null) {
     const visaRes = visaMod.checkVisaReadiness({ passportCode, destinationCode, stayDays: nights });
     const heroLoc = document.getElementById("hero-location");
     if (heroLoc && visaRes.ok) {
-      heroLoc.textContent = visaRes.destination.toUpperCase();
+      const weatherStr = liveCtx?.weather ? ` · ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition}` : "";
+      const cityLabel = liveCtx?.capital ? `${liveCtx.capital}, ${visaRes.destination}` : visaRes.destination;
+      heroLoc.textContent = `${cityLabel.toUpperCase()}${weatherStr}`;
     }
 
     const staySearch = stayMod.searchDirectStays({ destinationCode, guests });
@@ -202,14 +206,27 @@ async function weaveTrip(overrideArgs = null) {
       .map((d, idx) => `<li><span class="doc-num">0${idx + 1}</span><span>${d}</span></li>`)
       .join("");
 
+    // Enrich generic cooperative fallback names with live capital city from REST Countries
+    if (stayRes.ok && liveCtx?.capital && String(stayRes.stayId || "").startsWith("coop-")) {
+      stayRes.city = liveCtx.capital;
+      stayRes.stayName = `${liveCtx.capital} Heritage Guesthouse`;
+    }
+    if (toursRes.ok && liveCtx?.capital && Array.isArray(toursRes.selectedItems)) {
+      toursRes.selectedItems = toursRes.selectedItems.map((item) => ({
+        ...item,
+        title: item.title.replace(`Independent ${destinationCode} `, `Independent ${liveCtx.capital} `).replace(`(${destinationCode})`, `(${liveCtx.capital})`),
+      }));
+    }
+
     // Render LocalStay Editorial Spread
+    const stayLocal = formatLocalPrice(stayRes.directNegotiatedTotalUsd, liveCtx);
     document.getElementById("stay-body").innerHTML = stayRes.ok
       ? `
         <span class="section-label earth">02 / Direct Boutique Stay · localstay.mentarich.com</span>
         <h2 class="editorial-h2">${stayRes.stayName}, ${stayRes.city}</h2>
         <div class="price-editorial">
           <span class="price-big">$${stayRes.directNegotiatedTotalUsd}</span>
-          <span class="quiet-meta" style="margin:0;">for ${stayRes.nights} nights</span>
+          <span class="quiet-meta" style="margin:0;">for ${stayRes.nights} nights ${stayLocal ? `(${stayLocal})` : ""}</span>
           <span class="savings-note">Save $${stayRes.estimatedSavingsVsPlatformUsd} vs OTA</span>
         </div>
         <p class="quiet-meta">${stayRes.negotiationNote} Direct bonus: ${stayRes.includedBonus}. Official visa booking letter included.</p>
@@ -221,13 +238,14 @@ async function weaveTrip(overrideArgs = null) {
       : `<span class="section-label earth">02 / Direct Boutique Stay</span><p>${stayRes.reason}</p>`;
 
     // Render LocalTours Editorial Spread
+    const tourLocal = formatLocalPrice(toursRes.directBundleTotalUsd, liveCtx);
     document.getElementById("tours-body").innerHTML = toursRes.ok
       ? `
         <span class="section-label ruby">03 / Local Guides &amp; Transfers · localtours.mentarich.com</span>
         <h2 class="editorial-h2">${toursRes.selectedItems[0]?.title || "Local Experience Bundle"}</h2>
         <div class="price-editorial">
           <span class="price-big">$${toursRes.directBundleTotalUsd}</span>
-          <span class="quiet-meta" style="margin:0;">for ${toursRes.guests} travelers</span>
+          <span class="quiet-meta" style="margin:0;">for ${toursRes.guests} travelers ${tourLocal ? `(${tourLocal})` : ""}</span>
           <span class="savings-note">Save $${toursRes.estimatedSavingsVsPlatformUsd} bundle</span>
         </div>
         <p class="quiet-meta">${toursRes.bundleNote} Includes: ${toursRes.selectedItems.map((i) => i.title).join(" and ")}.</p>
@@ -271,10 +289,11 @@ async function weaveTrip(overrideArgs = null) {
     const otaBaseline = totalDirect + totalSavings;
     const pctSaved = otaBaseline > 0 ? Math.round((totalSavings / otaBaseline) * 100) : 0;
 
+    const totalLocal = formatLocalPrice(totalDirect, liveCtx);
     document.getElementById("sum-total").textContent = `$${totalDirect.toLocaleString()}`;
     document.getElementById("sum-savings").textContent = `-$${totalSavings.toLocaleString()}`;
-    document.getElementById("ledger-breakdown").textContent = `Stay $${stayTotal} + Tours $${toursTotal} + Visa $${visaTotal}`;
-    document.getElementById("ledger-pct").textContent = `${pctSaved}% platform commission eliminated`;
+    document.getElementById("ledger-breakdown").textContent = `Stay $${stayTotal} + Tours $${toursTotal} + Visa $${visaTotal}${totalLocal ? ` (${totalLocal})` : ""}`;
+    document.getElementById("ledger-pct").textContent = `${pctSaved}% platform commission eliminated${liveCtx?.weather ? ` · ${liveCtx.capital} now: ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition}` : ""}`;
 
     const psVisa = document.getElementById("ps-visa");
     if (psVisa) psVisa.innerHTML = visaRes.ok
