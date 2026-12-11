@@ -18,8 +18,8 @@ export function registerActions(actions) {
       type: "object",
       required: ["passportCode", "destinationCode"],
       properties: {
-        passportCode: { type: "string", enum: PASSPORTS.map((p) => p.code), description: "ISO-2 passport country code." },
-        destinationCode: { type: "string", enum: DESTINATIONS.map((d) => d.code), description: "ISO-2 destination country code." },
+        passportCode: { type: "string", minLength: 2, maxLength: 2, description: "ISO-2 passport country code (e.g. ID, US, GB, JP)." },
+        destinationCode: { type: "string", minLength: 2, maxLength: 2, description: "ISO-2 destination country code (e.g. JP, TH, FR, PT)." },
         stayDays: { type: "integer", minimum: 1, maximum: 180, description: "Planned stay duration in days." },
       },
       additionalProperties: false,

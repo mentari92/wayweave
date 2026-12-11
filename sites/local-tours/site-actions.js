@@ -9,7 +9,7 @@ export function registerActions(actions) {
     inputSchema: {
       type: "object",
       properties: {
-        destinationCode: { type: "string", enum: ["JP", "ID", "SG", "TH", "VN", "MY", "KR", "PT", "FR", "IT", "ES", "CH", "GB", "AU", "NZ", "AE", "TR", "US"] },
+        destinationCode: { type: "string", minLength: 2, maxLength: 2, description: "ISO-2 destination country code (e.g. JP, ID, TH, FR)." },
       },
       additionalProperties: false,
     },
@@ -24,7 +24,7 @@ export function registerActions(actions) {
       type: "object",
       required: ["destinationCode"],
       properties: {
-        destinationCode: { type: "string", enum: ["JP", "ID", "SG", "TH", "VN", "MY", "KR", "PT", "FR", "IT", "ES", "CH", "GB", "AU", "NZ", "AE", "TR", "US"] },
+        destinationCode: { type: "string", minLength: 2, maxLength: 2, description: "ISO-2 destination country code (e.g. JP, ID, TH, FR)." },
         guests: { type: "integer", minimum: 1, maximum: 12 },
         includeTransfer: { type: "boolean" },
       },
