@@ -17,10 +17,10 @@ WayWeave was built to prove the thesis of the **Open Agentic Web (WWAW MVP Profi
 ## What It Does
 WayWeave is a **4 origin Open Agentic Web ecosystem** running completely in the browser:
 
-1. **WayWeave Hub (`wayweave.mentarich.com`):** The traveler's coordinator. Pick from **40 global passports** and **18 destinations**, set nights, travelers, and stay budget, and watch your browser orchestrate three independent websites in parallel.
-2. **VisaDesk (`visadesk.mentarich.com`):** Public entry compliance peer. Evaluates visa status, maximum stay limits, lead times, government fees, and document checklists using only ISO 2 country codes (`sly_data` zero PII boundary).
-3. **LocalStay (`localstay.mentarich.com`):** Independent boutique stay cooperative (19 properties across 18 destinations). Runs a visible 3 round direct rate negotiation eliminating platform commissions and includes a visa booking confirmation letter.
-4. **LocalTours (`localtours.mentarich.com`):** Independent local guides and private airport transfer cooperative (24 experiences across 18 destinations) offering direct bundle pricing.
+1. **WayWeave Hub (`wayweave.mentarich.com`):** The traveler's coordinator. Pick from **197 world passports and 197 destinations**, set nights, travelers, and stay budget, and watch your browser orchestrate three independent websites in parallel alongside live public APIs (real capital city metadata, live USD to local currency FX rates via `open.er-api.com`, and live capital weather via Open-Meteo).
+2. **VisaDesk (`visadesk.mentarich.com`):** Public entry compliance peer. Evaluates visa status, maximum stay limits, lead times, government fees, and document checklists across 197 countries using only ISO 2 country codes (`sly_data` zero PII boundary).
+3. **LocalStay (`localstay.mentarich.com`):** Independent boutique stay cooperative covering flagship curated stays plus dynamic direct cooperative quotes worldwide. Runs a visible 3 round direct rate negotiation eliminating platform commissions and includes a visa booking confirmation letter.
+4. **LocalTours (`localtours.mentarich.com`):** Independent local guides and private airport transfer cooperative offering direct bundle pricing worldwide.
 5. **Reusable Building Block (`packages/wayweave-validator`):** A zero dependency ES module (Node and browser) that audits any public URL against WWAW MVP Profile 0.3, CORS, Neuro SAN network definitions, runtime availability, and action bridges. Available live in the **Protocol Inspector** tab.
 
 ## How We Built It
