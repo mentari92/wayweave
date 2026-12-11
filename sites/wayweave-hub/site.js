@@ -8,6 +8,15 @@ import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js
 const PEERS = { ...PEER_ORIGINS };
 const connectedExternalPeers = [];
 
+function esc(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
 window.__WAYWEAVE_PEERS__ = [
   { role: "Visa & Entry-Docs", url: PEERS.visa },
   { role: "Direct Local Stay", url: PEERS.stay },
@@ -223,40 +232,40 @@ async function weaveTrip(overrideArgs = null) {
     document.getElementById("stay-body").innerHTML = stayRes.ok
       ? `
         <span class="section-label earth">02 / Direct Boutique Stay · localstay.mentarich.com</span>
-        <h2 class="editorial-h2">${stayRes.stayName}, ${stayRes.city}</h2>
+        <h2 class="editorial-h2">${esc(stayRes.stayName)}, ${esc(stayRes.city)}</h2>
         <div class="price-editorial">
-          <span class="price-big">$${stayRes.directNegotiatedTotalUsd}</span>
-          <span class="quiet-meta" style="margin:0;">for ${stayRes.nights} nights ${stayLocal ? `(${stayLocal})` : ""}</span>
-          <span class="savings-note">Save $${stayRes.estimatedSavingsVsPlatformUsd} vs OTA</span>
+          <span class="price-big">$${Number(stayRes.directNegotiatedTotalUsd)}</span>
+          <span class="quiet-meta" style="margin:0;">for ${Number(stayRes.nights)} nights ${stayLocal ? `(${esc(stayLocal)})` : ""}</span>
+          <span class="savings-note">Save $${Number(stayRes.estimatedSavingsVsPlatformUsd)} vs OTA</span>
         </div>
-        <p class="quiet-meta">${stayRes.negotiationNote} Direct bonus: ${stayRes.includedBonus}. Official visa booking letter included.</p>
+        <p class="quiet-meta">${esc(stayRes.negotiationNote)} Direct bonus: ${esc(stayRes.includedBonus)}. Official visa booking letter included.</p>
         <div class="hold-line">
-          <span>HOLD ${stayRes.holdCode}</span>
-          <span>ECDSA ${staySig.fingerprint}</span>
+          <span>HOLD ${esc(stayRes.holdCode)}</span>
+          <span>ECDSA ${esc(staySig.fingerprint)}</span>
         </div>
         <div class="provenance-note">Source: Direct Cooperative Simulation${stayLocal ? " · Live FX open.er-api.com" : ""}${liveCtx?.capital ? " · World Countries CDN" : ""}</div>
       `
-      : `<span class="section-label earth">02 / Direct Boutique Stay</span><p>${stayRes.reason}</p>`;
+      : `<span class="section-label earth">02 / Direct Boutique Stay</span><p>${esc(stayRes.reason)}</p>`;
 
     // Render LocalTours Editorial Spread
     const tourLocal = formatLocalPrice(toursRes.directBundleTotalUsd, liveCtx);
     document.getElementById("tours-body").innerHTML = toursRes.ok
       ? `
         <span class="section-label ruby">03 / Local Guides &amp; Transfers · localtours.mentarich.com</span>
-        <h2 class="editorial-h2">${toursRes.selectedItems[0]?.title || "Local Experience Bundle"}</h2>
+        <h2 class="editorial-h2">${esc(toursRes.selectedItems[0]?.title || "Local Experience Bundle")}</h2>
         <div class="price-editorial">
-          <span class="price-big">$${toursRes.directBundleTotalUsd}</span>
-          <span class="quiet-meta" style="margin:0;">for ${toursRes.guests} travelers ${tourLocal ? `(${tourLocal})` : ""}</span>
-          <span class="savings-note">Save $${toursRes.estimatedSavingsVsPlatformUsd} bundle</span>
+          <span class="price-big">$${Number(toursRes.directBundleTotalUsd)}</span>
+          <span class="quiet-meta" style="margin:0;">for ${Number(toursRes.guests)} travelers ${tourLocal ? `(${esc(tourLocal)})` : ""}</span>
+          <span class="savings-note">Save $${Number(toursRes.estimatedSavingsVsPlatformUsd)} bundle</span>
         </div>
-        <p class="quiet-meta">${toursRes.bundleNote} Includes: ${toursRes.selectedItems.map((i) => i.title).join(" and ")}.</p>
+        <p class="quiet-meta">${esc(toursRes.bundleNote)} Includes: ${toursRes.selectedItems.map((i) => esc(i.title)).join(" and ")}.</p>
         <div class="hold-line">
-          <span>HOLD ${toursRes.holdCode}</span>
-          <span>ECDSA ${toursSig.fingerprint}</span>
+          <span>HOLD ${esc(toursRes.holdCode)}</span>
+          <span>ECDSA ${esc(toursSig.fingerprint)}</span>
         </div>
         <div class="provenance-note">Source: Direct Guide Simulation${tourLocal ? " · Live FX open.er-api.com" : ""}${liveCtx?.capital ? " · World Countries CDN" : ""}</div>
       `
-      : `<span class="section-label ruby">03 / Local Guides &amp; Transfers</span><p>${toursRes.reason}</p>`;
+      : `<span class="section-label ruby">03 / Local Guides &amp; Transfers</span><p>${esc(toursRes.reason)}</p>`;
 
     // Render Editorial Trip Schedule
     const timelineCard = document.getElementById("timeline-card");
@@ -368,7 +377,7 @@ async function runInspector(targetUrl) {
   }
 
   list.innerHTML = report.checks
-    .map((c) => `<li><span class="badge-${c.status}">[${c.status.toUpperCase()}]</span> <span><strong>${c.id}</strong>: ${c.message}</span></li>`)
+    .map((c) => `<li><span class="badge-${esc(c.status)}">[${esc(String(c.status || "").toUpperCase())}]</span> <span><strong>${esc(c.id)}</strong>: ${esc(c.message)}</span></li>`)
     .join("");
   return report;
 }
