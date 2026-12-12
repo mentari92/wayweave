@@ -628,27 +628,46 @@ footer {
 
 .print-header { display: none; }
 
+@page {
+  size: A4 portrait;
+  margin: 12mm 14mm;
+}
+
 @media print {
-  .masthead, .hero-split, .peer-strip, .protocol-drawer, .outline-btn, .feature-media, footer { display: none !important; }
-  body { background: #ffffff !important; color: #111111 !important; font-size: 11pt; line-height: 1.45; }
+  .masthead, .hero-split, .peer-strip, .protocol-drawer, .outline-btn, .feature-media, footer, .ledger-item:last-child {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 9.5pt;
+    line-height: 1.38;
+  }
   .wrap { max-width: 100%; padding: 0; }
   .print-header {
     display: flex !important;
     justify-content: space-between;
     align-items: flex-end;
     border-bottom: 2px solid #1e1610;
-    padding-bottom: 12px;
-    margin-bottom: 18px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
   }
-  .print-header h1 { font-family: var(--serif); font-size: 22pt; margin: 0 0 4px; font-weight: 500; }
-  .print-meta { font-family: var(--mono); font-size: 9pt; color: #444; text-align: right; }
-  .spread { padding: 14px 0; border-bottom: 1px solid #ccc; break-inside: avoid; }
-  .spread-visa, .spread-feature, .spread-feature.reverse, .ledger-grid, .schedule-row {
-    display: block !important;
-  }
-  .editorial-h2 { font-size: 15pt; margin: 4px 0 6px; }
-  .price-big, .ledger-fig { font-size: 18pt; }
-  .ledger-item { border: none !important; padding: 6px 0 !important; }
-  .doc-list li { padding: 4px 0; font-size: 10pt; }
-  .schedule-step { margin-bottom: 8px; }
+  .print-header h1 { font-family: var(--serif); font-size: 18pt; margin: 0 0 2px; font-weight: 500; }
+  .print-meta { font-family: var(--mono); font-size: 8.5pt; color: #444; text-align: right; }
+  .spread { padding: 9px 0; border-bottom: 1px solid #d4ccc0; break-inside: avoid; }
+  .spread-visa { display: grid !important; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .spread-feature, .spread-feature.reverse { display: block !important; }
+  .ledger-grid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .schedule-row { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .section-label { font-size: 8pt; margin-bottom: 3px; }
+  .editorial-h2 { font-size: 12.5pt; margin: 2px 0 4px; }
+  .quiet-meta { font-size: 8.8pt; margin: 0 0 5px; }
+  .price-editorial { margin: 4px 0; gap: 10px; }
+  .price-big, .ledger-fig { font-size: 16pt; }
+  .hold-line { margin-top: 6px; padding-top: 6px; font-size: 8pt; }
+  .provenance-note { margin-top: 3px; font-size: 7.5pt; }
+  .ledger-item { border: none !important; padding: 0 !important; }
+  .doc-list li { padding: 3px 0; font-size: 8.8pt; }
+  .schedule-step { margin-bottom: 0; font-size: 8.8pt; }
+  .stamp-inline { font-size: 8pt; padding: 2px 6px; }
 }
