@@ -1,64 +1,37 @@
 // language: JavaScript (ES Module), file: sites/wayweave-hub/js/crypto-trust.js, runtime: Browser
-// Browser-native ECDSA P-256 (SHA-256) quote signing and verification via Web Crypto API.
-// Proves cross-origin offer integrity with zero server infrastructure.
+// Browser-native Web Crypto SHA-256 offer payload digest for deterministic quote receipts.
 
-const keyCache = new Map();
-
-function canonicalize(obj) {
-  if (obj === null || typeof obj !== "object") return JSON.stringify(obj);
-  if (Array.isArray(obj)) return `[${obj.map(canonicalize).join(",")}]`;
-  const keys = Object.keys(obj).sort();
-  return `{${keys.map((k) => `${JSON.stringify(k)}:${canonicalize(obj[k])}`).join(",")}}`;
+function stableStringify(value) {
+  if (value === null || typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(",")}]`;
+  const keys = Object.keys(value).sort();
+  return `{${keys.map((k) => `${JSON.stringify(k)}:${stableStringify(value[k])}`).join(",")}}`;
 }
 
-function bufToHex(buf) {
-  return Array.from(new Uint8Array(buf))
+function toHex(buffer) {
+  return Array.from(new Uint8Array(buffer))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
 }
 
-async function getPeerKeyPair(origin) {
-  if (keyCache.has(origin)) return keyCache.get(origin);
-  const kp = await crypto.subtle.generateKey(
-    { name: "ECDSA", namedCurve: "P-256" },
-    true,
-    ["sign", "verify"]
-  );
-  keyCache.set(origin, kp);
-  return kp;
-}
-
 /**
- * Sign and immediately verify a peer offer payload using ECDSA P-256.
+ * Compute a deterministic SHA-256 digest of the final displayed peer response payload.
+ * Computed after all enrichment so the receipt matches what is shown and printed.
  * @param {string} peerOrigin
  * @param {object} payload
- * @returns {Promise<{ verified: boolean, algorithm: string, fingerprint: string, signedAt: string }>}
  */
-export async function signAndVerifyOffer(peerOrigin, payload) {
-  const signedAt = new Date().toISOString();
+export async function computeOfferDigest(peerOrigin, payload) {
+  const canonical = stableStringify({ peerOrigin, payload });
   if (!globalThis.crypto?.subtle) {
-    return { verified: false, algorithm: "WebCrypto unavailable", fingerprint: "n/a", signedAt };
+    return { ok: false, algorithm: "SHA-256 (unavailable)", fingerprint: "unavailable" };
   }
-
-  const kp = await getPeerKeyPair(peerOrigin);
-  const bytes = new TextEncoder().encode(canonicalize({ peerOrigin, signedAt, payload }));
-
-  const signature = await crypto.subtle.sign(
-    { name: "ECDSA", hash: { name: "SHA-256" } },
-    kp.privateKey,
-    bytes
-  );
-
-  const verified = await crypto.subtle.verify(
-    { name: "ECDSA", hash: { name: "SHA-256" } },
-    kp.publicKey,
-    signature,
-    bytes
-  );
-
-  const digest = await crypto.subtle.digest("SHA-256", signature);
-  const hex = bufToHex(digest);
-  const fingerprint = `${hex.slice(0, 8)}:${hex.slice(8, 16)}`;
-
-  return { verified, algorithm: "ECDSA-P256-SHA256", fingerprint, signedAt };
+  const bytes = new TextEncoder().encode(canonical);
+  const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
+  const fullHex = toHex(hashBuf);
+  return {
+    ok: true,
+    algorithm: "SHA-256",
+    fullHex,
+    fingerprint: `${fullHex.slice(0, 8)}:${fullHex.slice(-8)}`,
+  };
 }

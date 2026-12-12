@@ -146,33 +146,61 @@ export function validateNetworkObject(network, expectedFrontMan = "") {
  * @param {string} siteUrl
  * @param {typeof fetch} [fetchImpl]
  */
-export async function auditAgenticSite(siteUrl, fetchImpl = globalThis.fetch) {
-  const normalized = siteUrl.endsWith("/") ? siteUrl : `${siteUrl}/`;
+export async function auditAgenticSite(siteUrl, fetchImpl = globalThis.fetch, { timeoutMs = 6000 } = {}) {
   const checks = [];
   const push = (id, status, message) => checks.push({ id, status, message });
+
+  const rawInput = String(siteUrl || "").trim();
+  const withScheme = /^https?:\/\//i.test(rawInput) ? rawInput : `https://${rawInput}`;
+  let normalized = "";
+  let manifestUrl = "";
+  try {
+    const parsed = new URL(withScheme);
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+      throw new Error("Only http and https URLs are supported.");
+    }
+    normalized = parsed.href.endsWith("/") ? parsed.href : `${parsed.href}/`;
+    manifestUrl = new URL("agent-manifest.json", normalized).href;
+  } catch (err) {
+    push("url.invalid", "fail", `Invalid site URL "${rawInput}": ${err.message}`);
+    return { ok: false, siteUrl: rawInput, checks, manifest: null, network: null, externalPeers: [] };
+  }
+
+  const timedFetch = (url) => {
+    const init = typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+      ? { signal: AbortSignal.timeout(timeoutMs) }
+      : {};
+    return fetchImpl(url, init);
+  };
 
   let manifest = null;
   let network = null;
   let externalPeers = [];
 
   // 1. Fetch agent-manifest.json
-  const manifestUrl = new URL("agent-manifest.json", normalized).href;
   try {
-    const res = await fetchImpl(manifestUrl);
+    const res = await timedFetch(manifestUrl);
     if (!res.ok) {
       push("http.manifest", "fail", `GET ${manifestUrl} returned HTTP ${res.status}.`);
       return { ok: false, siteUrl: normalized, checks, manifest: null, network: null, externalPeers: [] };
     }
     const acao = res.headers.get("access-control-allow-origin");
-    const isCrossOriginBrowser = typeof globalThis.location !== "undefined" && new URL(manifestUrl).origin !== globalThis.location.origin;
+    const isBrowser = typeof globalThis.location !== "undefined";
+    const isCrossOriginBrowser = isBrowser && new URL(manifestUrl).origin !== globalThis.location.origin;
     if (acao) {
       push("cors.manifest", "pass", `CORS enabled on manifest (Access-Control-Allow-Origin: ${acao}).`);
     } else if (isCrossOriginBrowser) {
       push("cors.manifest", "pass", "Cross-origin browser fetch succeeded (CORS permitted by peer origin).");
+    } else if (!isBrowser) {
+      push("cors.manifest", "fail", "Missing Access-Control-Allow-Origin header on manifest.");
     } else {
-      push("cors.manifest", "pass", "Same-origin manifest reachable (verify cross-origin CORS header from external origin).");
+      push("cors.manifest", "warn", "Same-origin browser fetch hides CORS header; verify Access-Control-Allow-Origin from another origin.");
     }
     manifest = await res.json();
+    if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) {
+      push("manifest.object", "fail", "agent-manifest.json did not return a JSON object.");
+      return { ok: false, siteUrl: normalized, checks, manifest: null, network: null, externalPeers: [] };
+    }
     const mRes = validateManifestObject(manifest);
     checks.push(...mRes.checks);
   } catch (err) {
@@ -185,14 +213,18 @@ export async function auditAgenticSite(siteUrl, fetchImpl = globalThis.fetch) {
   if (primary?.hocon) {
     const netUrl = new URL(primary.hocon, normalized).href;
     try {
-      const res = await fetchImpl(netUrl);
+      const res = await timedFetch(netUrl);
       if (!res.ok) {
         push("http.network", "fail", `GET ${netUrl} returned HTTP ${res.status}.`);
       } else {
         network = await res.json();
-        const nRes = validateNetworkObject(network, primary.front_man);
-        checks.push(...nRes.checks);
-        externalPeers = nRes.externalPeers || [];
+        if (!network || typeof network !== "object" || Array.isArray(network)) {
+          push("network.object", "fail", `${primary.hocon} did not return a JSON object.`);
+        } else {
+          const nRes = validateNetworkObject(network, primary.front_man);
+          checks.push(...nRes.checks);
+          externalPeers = nRes.externalPeers || [];
+        }
       }
     } catch (err) {
       push("http.network", "fail", `Failed to fetch/parse ${netUrl}: ${err.message}`);
@@ -213,7 +245,7 @@ export async function auditAgenticSite(siteUrl, fetchImpl = globalThis.fetch) {
     probeFiles.map(async (probe) => {
       const url = new URL(probe.path, normalized).href;
       try {
-        const res = await fetchImpl(url);
+        const res = await timedFetch(url);
         if (res.ok) {
           return { id: probe.id, status: "pass", message: `Reachable: ${probe.path}` };
         }

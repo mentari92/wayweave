@@ -52,9 +52,12 @@ async function getUsdRates() {
 async function getCountryMap() {
   if (countryCache.size > 0) return countryCache;
   if (!allCountriesPromise) {
-    allCountriesPromise = fetchJson("https://cdn.jsdelivr.net/npm/world-countries@5.0.0/countries.json", 7000)
+    allCountriesPromise = fetchJson("https://cdn.jsdelivr.net/npm/world-countries@5.0.0/countries.json", 5000)
       .then((list) => {
-        if (!Array.isArray(list)) return countryCache;
+        if (!Array.isArray(list)) {
+          allCountriesPromise = null;
+          return countryCache;
+        }
         for (const item of list) {
           const code = String(item?.cca2 || "").toUpperCase();
           if (!code) continue;
