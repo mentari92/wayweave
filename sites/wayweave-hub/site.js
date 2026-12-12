@@ -142,7 +142,22 @@ async function weaveTrip(overrideArgs = null) {
     }
 
     const staySearch = stayMod.searchDirectStays({ destinationCode, guests });
-    const chosenStay = staySearch.stays[0];
+    const candidates = staySearch.stays || [];
+    let chosenStay = candidates[0];
+    if (candidates.length > 1 && targetBudgetUsd > 0) {
+      const scored = candidates.map((s) => ({
+        stay: s,
+        quote: stayMod.negotiateDirectQuote({ stayId: s.id, nights, guests, targetBudgetUsd }),
+      })).filter((x) => x.quote?.ok);
+      const withinBudget = scored.filter((x) => x.quote.directNegotiatedTotalUsd <= targetBudgetUsd);
+      if (withinBudget.length > 0) {
+        withinBudget.sort((a, b) => b.quote.directNegotiatedTotalUsd - a.quote.directNegotiatedTotalUsd);
+        chosenStay = withinBudget[0].stay;
+      } else if (scored.length > 0) {
+        scored.sort((a, b) => a.quote.directNegotiatedTotalUsd - b.quote.directNegotiatedTotalUsd);
+        chosenStay = scored[0].stay;
+      }
+    }
 
     const negCard = document.getElementById("neg-card");
     const negRounds = document.getElementById("neg-rounds");

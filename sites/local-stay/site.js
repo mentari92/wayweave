@@ -35,7 +35,21 @@ async function runDirectNegotiation() {
   const liveCtx = destCode ? await fetchLiveDestinationContext(destCode) : null;
   renderCatalog(destSel?.value || "", liveCtx);
   const matches = searchDirectStays({ destinationCode: destCode || "JP", guests }).stays;
-  const pick = matches[0];
+  let pick = matches[0];
+  if (matches.length > 1 && targetBudgetUsd > 0) {
+    const scored = matches.map((s) => ({
+      stay: s,
+      quote: negotiateDirectQuote({ stayId: s.id, nights, guests, targetBudgetUsd }),
+    })).filter((x) => x.quote?.ok);
+    const withinBudget = scored.filter((x) => x.quote.directNegotiatedTotalUsd <= targetBudgetUsd);
+    if (withinBudget.length > 0) {
+      withinBudget.sort((a, b) => b.quote.directNegotiatedTotalUsd - a.quote.directNegotiatedTotalUsd);
+      pick = withinBudget[0].stay;
+    } else if (scored.length > 0) {
+      scored.sort((a, b) => a.quote.directNegotiatedTotalUsd - b.quote.directNegotiatedTotalUsd);
+      pick = scored[0].stay;
+    }
+  }
   if (!pick) {
     quoteOut.hidden = false;
     quoteOut.textContent = "No matching boutique stay for that guest count.";
