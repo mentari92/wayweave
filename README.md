@@ -1,9 +1,10 @@
 <div align="center">
   <img src="./assets/images/wayweave-logo.png" alt="WayWeave Logo" width="84" />
   <h1>WayWeave</h1>
-  <p><strong>Check your visa. Negotiate direct. Travel local on the Open Agentic Web.</strong></p>
+  <p><strong>Verify entry rules directly. Zero middlemen. Zero PII.</strong></p>
   <p>
     <a href="https://wayweave.mentarich.com/"><strong>Live Hub Demo</strong></a> &nbsp;·&nbsp;
+    <a href="https://wayweave.mentarich.com/verify.html"><strong>Receipt Verifier</strong></a> &nbsp;·&nbsp;
     <a href="https://youtu.be/UZK8r5_tzf8"><strong>Watch 1:50 Demo Video</strong></a> &nbsp;·&nbsp;
     <a href="https://visadesk.mentarich.com/">VisaDesk</a> &nbsp;·&nbsp;
     <a href="https://localstay.mentarich.com/">LocalStay</a> &nbsp;·&nbsp;
@@ -13,7 +14,7 @@
     <img src="https://img.shields.io/badge/WWAW_MVP_Profile-0.3-3F6212?style=flat-square" alt="WWAW MVP Profile 0.3" />
     <img src="https://img.shields.io/badge/Origins-4_Isolated_HTTPS-C2410C?style=flat-square" alt="4 Isolated HTTPS Origins" />
     <img src="https://img.shields.io/badge/Coverage-197_Countries-9A4A0A?style=flat-square" alt="197 Countries" />
-    <img src="https://img.shields.io/badge/Validator-4%2F4_PASS-3F6212?style=flat-square" alt="4/4 PASS" />
+    <img src="https://img.shields.io/badge/Consent_Gate-Section_8_MUST-3F6212?style=flat-square" alt="Consent Before Contact" />
     <img src="https://img.shields.io/badge/License-MIT-1E1610?style=flat-square" alt="MIT License" />
   </p>
 </div>
@@ -22,13 +23,16 @@
 
 <p align="center">
   <a href="https://wayweave.mentarich.com/">
-    <img src="./devpost-screenshots/01-hero-direct-trip.png" alt="WayWeave Direct Trip Hero" width="100%" />
+    <img src="./devpost-screenshots/01-hero-direct-trip.png" alt="WayWeave Sovereign Entry Compliance Hub" width="100%" />
   </a>
 </p>
 
 **WayWeave** is a browser-native, four-origin **Open Agentic Web (WWAW MVP Profile 0.3 + WebMCP W3C Community Group draft)** ecosystem built for the **Cognizant Open Agentic Web Challenge**, running completely in the browser with **zero central server**.
 
-In **Direct Trip** mode, zero personal identity data (PII) leaves the visitor's browser (only ISO-2 country codes are exchanged). In **BYOK Agent Chat** mode, prompts go directly from the browser to the visitor's chosen LLM provider (Mozilla Otari, OpenRouter free tier, OpenAI, Anthropic, or local Ollama).
+### Why Entry Compliance Demands the Open Agentic Web
+Travel entry and visa rules are published independently by **197 sovereign authorities**, change frequently, and carry real legal consequences (denied boarding or refused entry). Centralized aggregators go stale and ask travelers for sensitive passport details. WayWeave proves that a traveler's own browser should query each independent origin directly **after explicit user consent**, exchanging only ISO-2 country codes (`0 PII`), and assemble a **verifiable 64-hex SHA-256 Visa Dossier PDF** alongside sample direct local stay and guide providers plugged into the same open protocol.
+
+In **Direct Trip** mode, zero third-party manifests or iframes load before user consent, and zero personal identity data leaves the browser. In **BYOK Agent Chat** mode, prompts go directly from the browser to the visitor's chosen LLM provider (Mozilla Otari, OpenRouter free tier, OpenAI, Anthropic, or local Ollama).
 
 ---
 
@@ -36,18 +40,18 @@ In **Direct Trip** mode, zero personal identity data (PII) leaves the visitor's 
 
 ```mermaid
 flowchart LR
-    U["Visitor Browser<br/>wayweave.mentarich.com"] -->|action-bridge.html<br/>MessageChannel| V["VisaDesk<br/>visadesk.mentarich.com<br/>197-Country Entry Rules"]
-    U -->|action-bridge.html<br/>MessageChannel| S["LocalStay<br/>localstay.mentarich.com<br/>Budget-Aware Stay Simulation"]
-    U -->|action-bridge.html<br/>MessageChannel| T["LocalTours<br/>localtours.mentarich.com<br/>Local Guide & Transfer Bundles"]
+    U["Visitor Browser<br/>wayweave.mentarich.com<br/>(Consent-Before-Contact Gate)"] -->|action-bridge.html<br/>MessageChannel| V["VisaDesk (Core Authority Peer)<br/>visadesk.mentarich.com<br/>197-Country Entry Rules & Max-Stay Checks"]
+    U -->|action-bridge.html<br/>MessageChannel| S["LocalStay (Sample Local Provider)<br/>localstay.mentarich.com<br/>Simulated Direct Stay Inventory"]
+    U -->|action-bridge.html<br/>MessageChannel| T["LocalTours (Sample Local Provider)<br/>localtours.mentarich.com<br/>Simulated Local Guide & Transfer Bundles"]
     U -->|Zero-Key CORS Fetch| API["Live Public APIs ($0)<br/>World Countries · open.er-api.com · Open-Meteo"]
 ```
 
 | Site | Live HTTPS URL | Role |
 |---|---|---|
-| **WayWeave Hub** | https://wayweave.mentarich.com/ | Main Coordinator UI (197 passports, 197 destinations), Cross-Origin Action-Bridge Weave, Live Public APIs (FX, Weather, Capitals), Official MVP 0.3 BYOK Runtime, and Protocol Inspector |
-| **Peer 1: VisaDesk** | https://visadesk.mentarich.com/ | Independent Entry & Visa Reference Peer across 197 countries (`sly_data` zero PII boundary; indicative rules, verify with embassy) |
-| **Peer 2: LocalStay** | https://localstay.mentarich.com/ | Simulated Independent Boutique Stay Cooperative (flagship curated stays + global cooperative quotes, budget-aware direct rate negotiation, live FX) |
-| **Peer 3: LocalTours** | https://localtours.mentarich.com/ | Simulated Independent Local Guides & Airport Transfers Cooperative (flagship curated tours + global cooperative bundles, live FX) |
+| **WayWeave Hub** | https://wayweave.mentarich.com/ | Main Coordinator UI (197 passports, 197 destinations), WWAW §8 Consent-Before-Contact Gate, Cross-Origin Action-Bridge Weave, Verifiable SHA-256 Receipts (`verify.html`), Live Public APIs, Official MVP 0.3 BYOK Runtime, and Protocol Inspector |
+| **Peer 1: VisaDesk (Core)** | https://visadesk.mentarich.com/ | Independent Entry & Visa Compliance Reference Peer across 197 countries (`sly_data` zero PII boundary, max-stay duration arithmetic flagging `STAY EXCEEDS LIMIT`, lead times, fees, document checklists; verify with embassy) |
+| **Peer 2: LocalStay (Sample Provider)** | https://localstay.mentarich.com/ | Sample Independent Boutique Stay Cooperative demonstrating how local accommodation providers plug into the same open agentic protocol (simulated inventory, budget-aware rate lookup, live FX) |
+| **Peer 3: LocalTours (Sample Provider)** | https://localtours.mentarich.com/ | Sample Independent Local Guides & Airport Transfers Cooperative demonstrating direct local bundle quotes over the same protocol (simulated inventory, live FX) |
 
 ---
 
@@ -56,11 +60,11 @@ flowchart LR
 <table>
   <tr>
     <td width="50%">
-      <strong>Budget-Aware Direct Stay &amp; Live FX</strong><br />
-      <img src="./devpost-screenshots/02-visa-stay-direct.png" alt="Budget-aware direct stay and live FX" width="100%" />
+      <strong>Entry Compliance &amp; Sample Local Stay + Live FX</strong><br />
+      <img src="./devpost-screenshots/02-visa-stay-direct.png" alt="Entry compliance and sample local stay with live FX" width="100%" />
     </td>
     <td width="50%">
-      <strong>3-Origin Constellation &amp; SHA-256 Digests</strong><br />
+      <strong>3-Origin Constellation &amp; Verifiable SHA-256 Receipts</strong><br />
       <img src="./devpost-screenshots/03-protocol-drawer-constellation.png" alt="Live 3-origin constellation and wire trace" width="100%" />
     </td>
   </tr>
@@ -70,8 +74,8 @@ flowchart LR
       <img src="./devpost-screenshots/04-protocol-inspector-pass.png" alt="Protocol Inspector 4/4 PASS" width="100%" />
     </td>
     <td width="50%">
-      <strong>Editorial Direct Trip Hub &amp; 1-Page A4 PDF</strong><br />
-      <img src="./devpost-screenshots/01-hero-direct-trip.png" alt="WayWeave Direct Trip Hero" width="100%" />
+      <strong>Editorial Entry Hub &amp; 1-Page A4 Visa Dossier PDF</strong><br />
+      <img src="./devpost-screenshots/01-hero-direct-trip.png" alt="WayWeave Hub Hero" width="100%" />
     </td>
   </tr>
 </table>
@@ -80,11 +84,11 @@ flowchart LR
 
 ## Key Technical Highlights
 
-- **True Cross-Origin Execution Isolation:** WayWeave Hub never imports executable JavaScript from peer origins. Every peer query runs inside the peer's own HTTPS origin via `bridge/action-bridge.html` (`ActionBridgeClient` sandboxed iframe + `MessageChannel`), keeping Hub storage and BYOK API keys isolated under `script-src 'self'` CSP headers.
-- **Passes `wayweave-validator` (WWAW MVP Profile 0.3):** All 4 origins publish `agent-manifest.json`, resolved Neuro SAN `<network>.network.json`, `links.json`, `.well-known/nsdeploy*.json`, Cognizant's official `runtime/`, `site-actions.js`, `bridge/action-bridge.html`, and hardened Cloudflare Pages `_headers` (`HSTS`, `CSP`, `X-Frame-Options`, `Permissions-Policy`, `nosniff`, and open CORS `*`).
-- **Live Zero-Key Public APIs ($0):** Real capital cities and currencies via `world-countries` (jsDelivr CDN), live USD to local currency FX rates via `open.er-api.com`, and live weather at the destination capital via `Open-Meteo` (capital geocoded with Open-Meteo Geocoding; labelled "country centre" if geocoding fails).
-- **Browser-Native Payload Integrity:** Each peer's response is hashed exactly as received over its action bridge, before any display enrichment, with **Web Crypto API (`SHA-256`)**. The same peer answer always yields the same digest, shown on screen and in the 1-page printable A4 Visa Dossier PDF. Digests are unsigned: they show what the Hub received, not who produced it.
-- **WebMCP (W3C CG Draft) Readiness:** Registers coordination tools with `navigator.modelContext` alongside WWAW MVP 0.3.
+- **WWAW MVP 0.3 §8 Consent-Before-Contact Gate:** Zero peer manifests or bridge iframes load on page load. Before any third-party origin is contacted, visitors see an explicit consent card naming each origin, exact action names, and the zero-PII ISO-2 boundary, with per-origin toggles and session revocation. Consent approvals are logged in the wire trace and printable PDF.
+- **True Cross-Origin Execution Isolation:** WayWeave Hub never imports executable JavaScript from peer origins. Every peer query runs inside the peer's own HTTPS origin via `bridge/action-bridge.html` (`ActionBridgeClient` sandboxed iframe + `MessageChannel`), keeping Hub storage and BYOK API keys isolated under `script-src 'self'` CSP headers across all 4 origins.
+- **Verifiable 64-Hex SHA-256 Receipts (`verify.html`):** Each raw peer bridge JSON response is hashed in the browser with Web Crypto `SHA-256` before any hub display enrichment. Full 64-character hashes are shown on screen and in the 1-page A4 PDF, exportable via **Copy Receipt JSON**, and independently recomputable bit-for-bit at `https://wayweave.mentarich.com/verify.html`.
+- **Passes `wayweave-validator` (WWAW MVP Profile 0.3):** All 4 origins publish `agent-manifest.json`, resolved Neuro SAN `<network>.network.json`, `links.json`, `.well-known/nsdeploy*.json`, Cognizant's official unmodified `runtime/`, `site-actions.js`, `bridge/action-bridge.html`, and hardened Cloudflare Pages `_headers`.
+- **Live Zero-Key Public APIs ($0):** Real capital cities and currencies via `world-countries` (jsDelivr CDN), live USD to local currency FX rates via `open.er-api.com`, and live capital weather via Open-Meteo geocoding + forecast API (falling back to labelled country centre if geocoding fails).
 - **Reusable Community Building Block:** [`packages/wayweave-validator`](./packages/wayweave-validator) is an MIT-licensed, zero-dependency ES module (Browser + Node 18+) for auditing any public Open Agentic Website URL.
 
 ## Documentation
