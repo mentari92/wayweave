@@ -16,6 +16,10 @@
   X-Frame-Options: DENY
   Content-Security-Policy: base-uri 'self'; object-src 'none'; script-src 'self'; frame-ancestors 'none'
 
+/verify.html
+  X-Frame-Options: DENY
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; script-src 'self'; frame-ancestors 'none'
+
 /bridge/*
   Content-Security-Policy: base-uri 'self'; object-src 'none'; script-src 'self'; frame-ancestors *
 

@@ -1,14 +1,18 @@
 // language: JavaScript (ES Module), file: sites/wayweave-hub/site.js, runtime: Browser
 import { auditAgenticSite } from "./js/validator.js?v=20261212i";
 import { PEER_ORIGINS } from "./js/config.js";
-import { computeOfferDigest } from "./js/crypto-trust.js?v=20261213a";
+import { computeOfferDigest } from "./js/crypto-trust.js?v=20261214a";
 import { registerWebMcpTools } from "./js/webmcp.js";
 import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js?v=20261213a";
+import { PASSPORTS, DESTINATIONS } from "./js/countries-iso.js";
 import { ActionBridgeClient } from "./runtime/action-transport.js";
 
 const PEERS = { ...PEER_ORIGINS };
+const CONSENT_STORAGE_KEY = "wayweave_consent_v1";
+const RECEIPT_STORAGE_KEY = "wayweave_last_receipt";
 const connectedExternalPeers = [];
 let weaveRunId = 0;
+let lastReceiptJson = "";
 
 function esc(str) {
   return String(str ?? "")
@@ -19,8 +23,63 @@ function esc(str) {
     .replaceAll("'", "&#39;");
 }
 
+// Consent-Before-Contact state (WWAW MVP 0.3 Section 8 MUST)
+function getConsent() {
+  try {
+    const raw = sessionStorage.getItem(CONSENT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed?.approvedAt || !parsed?.origins) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function saveConsent(origins) {
+  const state = {
+    approvedAt: new Date().toISOString(),
+    origins,
+    approvedOrigins: Object.entries(origins)
+      .filter(([, allowed]) => Boolean(allowed))
+      .map(([k]) => PEERS[k]),
+  };
+  sessionStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(state));
+  syncConsentUi(state);
+  return state;
+}
+
+function revokeConsent() {
+  sessionStorage.removeItem(CONSENT_STORAGE_KEY);
+  for (const [, entry] of bridgeClients.entries()) {
+    try { entry.client.dispose(); } catch {}
+  }
+  bridgeClients.clear();
+  bridgeQueues.clear();
+  syncConsentUi(null);
+  const meshStatus = document.getElementById("mesh-status");
+  if (meshStatus) meshStatus.textContent = "Consent revoked · 0 active peer bridges";
+}
+
+function syncConsentUi(state) {
+  const gate = document.getElementById("consent-gate");
+  const bar = document.getElementById("consent-bar");
+  const barText = document.getElementById("consent-bar-text");
+  if (!gate || !bar) return;
+  if (state && state.approvedOrigins?.length > 0) {
+    gate.hidden = true;
+    bar.hidden = false;
+    if (barText) {
+      barText.textContent = `Consent approved (${state.approvedOrigins.length}/3 origins) at ${new Date(state.approvedAt).toLocaleTimeString([], { hour12: false })} · Zero PII`;
+    }
+  } else {
+    gate.hidden = false;
+    bar.hidden = true;
+  }
+}
+
 // Persistent cross-origin ActionBridgeClient pool (iframe + MessageChannel per peer origin).
-// Zero peer JavaScript executes in the Hub origin.
+// Zero peer JavaScript executes in the Hub origin, and zero iframes load before user consent.
 const bridgeClients = new Map();
 const bridgeQueues = new Map();
 
@@ -47,7 +106,6 @@ function callPeerAction(peerBase, brand, actionName, args = {}) {
     try {
       return await client.request("execute", { name: actionName, args, requestId });
     } catch (err) {
-      // Reset broken bridge once on transport error
       bridgeClients.delete(peerBase);
       client.dispose();
       throw err;
@@ -106,11 +164,23 @@ function resetConstellation() {
   for (const [boxId, latId] of [["box-visa", "lat-visa"], ["box-stay", "lat-stay"], ["box-tours", "lat-tours"]]) {
     document.getElementById(boxId)?.setAttribute("stroke", "#4e3426");
     const el = document.getElementById(latId);
-    if (el) el.textContent = "Connecting via action-bridge...";
+    if (el) el.textContent = "Awaiting consent...";
   }
 }
 
 async function weaveTrip(overrideArgs = null) {
+  const consent = getConsent();
+  if (!consent || !consent.approvedOrigins?.length) {
+    const gate = document.getElementById("consent-gate");
+    if (gate) {
+      gate.hidden = false;
+      gate.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    const meshStatus = document.getElementById("mesh-status");
+    if (meshStatus) meshStatus.textContent = "Approve consent below before contacting peer origins";
+    return { ok: false, consentRequired: true };
+  }
+
   const runId = ++weaveRunId;
   const meshStatus = document.getElementById("mesh-status");
 
@@ -124,50 +194,55 @@ async function weaveTrip(overrideArgs = null) {
   traceBox.innerHTML = `<div class="t-head">LIVE CROSS-ORIGIN ACTION-BRIDGE TRACE (WWAW MVP 0.3)</div>`;
   resetConstellation();
   setPulse(true);
-  meshStatus.textContent = "Connecting 3 isolated origins...";
+  meshStatus.textContent = `Contacting ${consent.approvedOrigins.length} approved origin(s)...`;
 
-  logTrace(`Initiating cross-origin weave: ${passportCode} -> ${destinationCode} (${nights}n, ${guests} pax, target $${targetBudgetUsd}) [sly_data: 0 PII]`);
+  logTrace(`Consent verified (${consent.approvedAt}): ${consent.approvedOrigins.join(", ")}`);
+  logTrace(`Initiating weave: ${passportCode} -> ${destinationCode} (${nights}n, ${guests} pax, target $${targetBudgetUsd}) [sly_data: 0 PII]`);
 
   try {
-    // 1. Audit manifests + execute read actions inside each peer's own origin via action-bridge.html
-    // Race live public APIs against 2200ms so slow venue wifi never stalls the trip brief.
     const [visaPack, stayPack, toursPack, liveCtx] = await Promise.all([
-      (async () => {
-        const t = performance.now();
-        const [audit, visaRes] = await Promise.all([
-          auditAgenticSite(PEERS.visa),
-          callPeerAction(PEERS.visa, "VisaDesk", "check_visa_readiness", {
-            passportCode,
-            destinationCode,
-            stayDays: nights,
-          }),
-        ]);
-        return { audit, visaRes, ms: Math.max(1, Math.round(performance.now() - t)) };
-      })(),
-      (async () => {
-        const t = performance.now();
-        const [audit, staySearch] = await Promise.all([
-          auditAgenticSite(PEERS.stay),
-          callPeerAction(PEERS.stay, "LocalStay", "search_direct_stays", {
-            destinationCode,
-            guests,
-          }),
-        ]);
-        return { audit, staySearch, ms: Math.max(1, Math.round(performance.now() - t)) };
-      })(),
-      (async () => {
-        const t = performance.now();
-        const [audit, toursRes] = await Promise.all([
-          auditAgenticSite(PEERS.tours),
-          callPeerAction(PEERS.tours, "LocalTours", "quote_direct_bundle", {
-            destinationCode,
-            guests,
-            includeTransfer: true,
-          }),
-        ]);
-        return { audit, toursRes, ms: Math.max(1, Math.round(performance.now() - t)) };
-      })(),
-      Promise.race([fetchLiveDestinationContext(destinationCode), pause(2200).then(() => null)]),
+      consent.origins.visa
+        ? (async () => {
+            const t = performance.now();
+            const [audit, visaRes] = await Promise.all([
+              auditAgenticSite(PEERS.visa),
+              callPeerAction(PEERS.visa, "VisaDesk", "check_visa_readiness", {
+                passportCode,
+                destinationCode,
+                stayDays: nights,
+              }),
+            ]);
+            return { allowed: true, audit, visaRes, ms: Math.max(1, Math.round(performance.now() - t)) };
+          })()
+        : Promise.resolve({ allowed: false, audit: { ok: true }, visaRes: { ok: false, reason: "Skipped (not approved in consent)." }, ms: 0 }),
+      consent.origins.stay
+        ? (async () => {
+            const t = performance.now();
+            const [audit, staySearch] = await Promise.all([
+              auditAgenticSite(PEERS.stay),
+              callPeerAction(PEERS.stay, "LocalStay", "search_direct_stays", {
+                destinationCode,
+                guests,
+              }),
+            ]);
+            return { allowed: true, audit, staySearch, ms: Math.max(1, Math.round(performance.now() - t)) };
+          })()
+        : Promise.resolve({ allowed: false, audit: { ok: true }, staySearch: { stays: [] }, ms: 0 }),
+      consent.origins.tours
+        ? (async () => {
+            const t = performance.now();
+            const [audit, toursRes] = await Promise.all([
+              auditAgenticSite(PEERS.tours),
+              callPeerAction(PEERS.tours, "LocalTours", "quote_direct_bundle", {
+                destinationCode,
+                guests,
+                includeTransfer: true,
+              }),
+            ]);
+            return { allowed: true, audit, toursRes, ms: Math.max(1, Math.round(performance.now() - t)) };
+          })()
+        : Promise.resolve({ allowed: false, audit: { ok: true }, toursRes: { ok: false, reason: "Skipped (not approved in consent)." }, ms: 0 }),
+      Promise.race([fetchLiveDestinationContext(destinationCode), pause(2400).then(() => null)]),
     ]);
 
     if (runId !== weaveRunId) return { ok: false, stale: true };
@@ -176,21 +251,21 @@ async function weaveTrip(overrideArgs = null) {
     const { audit: stayAudit, staySearch, ms: staySearchMs } = stayPack;
     const { audit: toursAudit, toursRes, ms: toursMs } = toursPack;
 
-    if (!visaAudit.ok) throw new Error("VisaDesk failed MVP 0.3 audit.");
-    if (!stayAudit.ok) throw new Error("LocalStay failed MVP 0.3 audit.");
-    if (!toursAudit.ok) throw new Error("LocalTours failed MVP 0.3 audit.");
+    if (visaPack.allowed && !visaAudit.ok) throw new Error("VisaDesk failed MVP 0.3 audit.");
+    if (stayPack.allowed && !stayAudit.ok) throw new Error("LocalStay failed MVP 0.3 audit.");
+    if (toursPack.allowed && !toursAudit.ok) throw new Error("LocalTours failed MVP 0.3 audit.");
 
-    logTrace(`postMessage -> ${PEERS.visa}bridge/action-bridge.html [check_visa_readiness] (${visaMs}ms)`);
-    logTrace(`postMessage -> ${PEERS.stay}bridge/action-bridge.html [search_direct_stays] (${staySearchMs}ms)`);
-    logTrace(`postMessage -> ${PEERS.tours}bridge/action-bridge.html [quote_direct_bundle] (${toursMs}ms)`);
+    if (visaPack.allowed) logTrace(`postMessage -> ${PEERS.visa}bridge/action-bridge.html [check_visa_readiness] (${visaMs}ms)`);
+    if (stayPack.allowed) logTrace(`postMessage -> ${PEERS.stay}bridge/action-bridge.html [search_direct_stays] (${staySearchMs}ms)`);
+    if (toursPack.allowed) logTrace(`postMessage -> ${PEERS.tours}bridge/action-bridge.html [quote_direct_bundle] (${toursMs}ms)`);
 
-    // 2. Negotiate direct quote on LocalStay origin (budget-aware across candidate stays)
+    // Negotiate direct quote on LocalStay origin (only if approved)
     const candidates = staySearch?.stays || [];
     let chosenStay = candidates[0];
-    let stayRes = { ok: false, reason: "No matching direct stays found." };
+    let stayRes = { ok: false, reason: stayPack.allowed ? "No matching direct stays found." : "Skipped (not approved in consent)." };
     let stayNegMs = 0;
 
-    if (candidates.length > 0) {
+    if (stayPack.allowed && candidates.length > 0) {
       const tNeg = performance.now();
       const quotes = [];
       for (const s of candidates) {
@@ -220,32 +295,55 @@ async function weaveTrip(overrideArgs = null) {
 
     const stayMs = staySearchMs + stayNegMs;
 
-    // Update constellation SVG with real round-trip bridge timings
-    document.getElementById("path-visa")?.classList.add("active");
-    document.getElementById("path-out1")?.classList.add("active");
-    document.getElementById("box-visa")?.setAttribute("stroke", "#bef264");
-    document.getElementById("lat-visa").textContent = `Bridge OK · ${visaMs}ms`;
+    // Update constellation SVG
+    if (visaPack.allowed) {
+      document.getElementById("path-visa")?.classList.add("active");
+      document.getElementById("path-out1")?.classList.add("active");
+      document.getElementById("box-visa")?.setAttribute("stroke", "#bef264");
+      document.getElementById("lat-visa").textContent = `Bridge OK · ${visaMs}ms`;
+    } else {
+      document.getElementById("lat-visa").textContent = "Not approved";
+    }
+    if (stayPack.allowed) {
+      document.getElementById("path-stay")?.classList.add("active");
+      document.getElementById("path-out2")?.classList.add("active");
+      document.getElementById("box-stay")?.setAttribute("stroke", "#fcd34d");
+      document.getElementById("lat-stay").textContent = `Bridge OK · ${stayMs}ms`;
+    } else {
+      document.getElementById("lat-stay").textContent = "Not approved";
+    }
+    if (toursPack.allowed) {
+      document.getElementById("path-tours")?.classList.add("active");
+      document.getElementById("path-out3")?.classList.add("active");
+      document.getElementById("box-tours")?.setAttribute("stroke", "#fda4af");
+      document.getElementById("lat-tours").textContent = `Bridge OK · ${toursMs}ms`;
+    } else {
+      document.getElementById("lat-tours").textContent = "Not approved";
+    }
 
-    document.getElementById("path-stay")?.classList.add("active");
-    document.getElementById("path-out2")?.classList.add("active");
-    document.getElementById("box-stay")?.setAttribute("stroke", "#fcd34d");
-    document.getElementById("lat-stay").textContent = `Bridge OK · ${stayMs}ms`;
-
-    document.getElementById("path-tours")?.classList.add("active");
-    document.getElementById("path-out3")?.classList.add("active");
-    document.getElementById("box-tours")?.setAttribute("stroke", "#fda4af");
-    document.getElementById("lat-tours").textContent = `Bridge OK · ${toursMs}ms`;
-
-    // SHA-256 over each peer's response exactly as received over its bridge, before any
-    // hub-side enrichment, so the same peer answer always yields the same digest.
+    // Compute verifiable SHA-256 digests on exact raw peer payloads BEFORE any hub display enrichment
     const [visaDigest, stayDigest, toursDigest] = await Promise.all([
-      computeOfferDigest(PEERS.visa, visaRes),
-      computeOfferDigest(PEERS.stay, stayRes),
-      computeOfferDigest(PEERS.tours, toursRes),
+      visaPack.allowed ? computeOfferDigest(PEERS.visa, "check_visa_readiness", visaRes) : Promise.resolve({ ok: false, fullHex: "", fingerprint: "skipped", rawJson: "" }),
+      stayPack.allowed ? computeOfferDigest(PEERS.stay, "negotiate_direct_quote", stayRes) : Promise.resolve({ ok: false, fullHex: "", fingerprint: "skipped", rawJson: "" }),
+      toursPack.allowed ? computeOfferDigest(PEERS.tours, "quote_direct_bundle", toursRes) : Promise.resolve({ ok: false, fullHex: "", fingerprint: "skipped", rawJson: "" }),
     ]);
     if (runId !== weaveRunId) return { ok: false, stale: true };
 
-    // Display-only enrichment: name generic cooperative fallbacks after the live capital city
+    // Build and persist verifiable Receipt JSON bundle for Copy & verify.html
+    const receiptList = [];
+    if (visaPack.allowed && visaDigest.ok) receiptList.push({ peerOrigin: PEERS.visa, action: "check_visa_readiness", sha256: visaDigest.fullHex, rawJson: visaDigest.rawJson });
+    if (stayPack.allowed && stayDigest.ok) receiptList.push({ peerOrigin: PEERS.stay, action: "negotiate_direct_quote", sha256: stayDigest.fullHex, rawJson: stayDigest.rawJson });
+    if (toursPack.allowed && toursDigest.ok) receiptList.push({ peerOrigin: PEERS.tours, action: "quote_direct_bundle", sha256: toursDigest.fullHex, rawJson: toursDigest.rawJson });
+    lastReceiptJson = JSON.stringify({
+      schema: "wayweave-receipt-v1",
+      generatedAt: new Date().toISOString(),
+      route: { passportCode, destinationCode, nights, guests, targetBudgetUsd },
+      consent: { approvedAt: consent.approvedAt, approvedOrigins: consent.approvedOrigins },
+      receipts: receiptList,
+    }, null, 2);
+    sessionStorage.setItem(RECEIPT_STORAGE_KEY, lastReceiptJson);
+
+    // Enrich generic cooperative fallback names with live capital city for display
     if (stayRes.ok && liveCtx?.capital && String(stayRes.stayId || "").startsWith("coop-")) {
       stayRes.city = liveCtx.capital;
       stayRes.stayName = `${liveCtx.capital} Heritage Guesthouse`;
@@ -264,13 +362,13 @@ async function weaveTrip(overrideArgs = null) {
     if (heroLoc) {
       const destLabel = visaRes.ok ? visaRes.destination : destinationCode;
       const weatherStr = liveCtx?.weather
-        ? ` · ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition}${liveCtx.weather.atCapital ? "" : " (country centre)"}`
+        ? ` · ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition}${liveCtx.weather.source === "centroid" ? " (country centre)" : ""}`
         : "";
       const cityLabel = liveCtx?.capital ? `${liveCtx.capital}, ${destLabel}` : destLabel;
       heroLoc.textContent = `${cityLabel.toUpperCase()}${weatherStr}`;
     }
 
-    // Render 3-Step Direct Negotiation Log (accurate to actual bridge calls)
+    // Render 3-Step Direct Negotiation Log
     const negCard = document.getElementById("neg-card");
     const negRounds = document.getElementById("neg-rounds");
     negCard.hidden = false;
@@ -293,7 +391,7 @@ async function weaveTrip(overrideArgs = null) {
       );
       addRound(
         "STEP 3: QUOTE RECEIPT (UNSIGNED PEER PAYLOAD DIGEST)",
-        `${stayRes.negotiationNote} Bonus: ${stayRes.includedBonus}. Hold: ${stayRes.holdCode} · SHA-256 of LocalStay response ${stayDigest.fingerprint}.`,
+        `${stayRes.negotiationNote} Bonus: ${stayRes.includedBonus}. Hold: ${stayRes.holdCode} · SHA-256 ${stayDigest.fullHex}.`,
         true
       );
     }
@@ -316,16 +414,18 @@ async function weaveTrip(overrideArgs = null) {
             : "VISA REQUIRED";
       }
       document.getElementById("visa-title").textContent = `${visaRes.visaStatus} (${visaRes.passport} to ${visaRes.destination})`;
-      document.getElementById("visa-meta").textContent = `Max stay: ${visaRes.maxStayDays}d · Lead time: ${visaRes.estimatedProcessingDays}d · Gov fee: $${visaRes.governmentFeeUsd}/pax · ${visaRes.leadTimeWarning} · Source: Reference Visa Rules (Verify with Embassy) · SHA-256 ${visaDigest.fingerprint}`;
+      document.getElementById("visa-meta").textContent = `Max stay: ${visaRes.maxStayDays}d · Lead time: ${visaRes.estimatedProcessingDays}d · Gov fee: $${visaRes.governmentFeeUsd}/pax · ${visaRes.leadTimeWarning} · Source: Reference Visa Rules (Verify with Embassy) · SHA-256 ${visaDigest.fullHex}`;
       document.getElementById("visa-docs").innerHTML = (visaRes.requiredDocuments || [])
         .map((d, idx) => `<li><span class="doc-num">0${idx + 1}</span><span>${esc(d)}</span></li>`)
         .join("");
     } else {
-      stampEl.textContent = "UNAVAILABLE";
-      stampEl.style.color = "#9f1239";
-      stampEl.style.borderColor = "#9f1239";
-      document.getElementById("visa-title").textContent = `Visa lookup unavailable (${passportCode} to ${destinationCode})`;
-      document.getElementById("visa-meta").textContent = visaRes.reason || "VisaDesk returned an error for this corridor.";
+      stampEl.textContent = visaPack.allowed ? "UNAVAILABLE" : "SKIPPED";
+      stampEl.style.color = "#786452";
+      stampEl.style.borderColor = "#786452";
+      document.getElementById("visa-title").textContent = visaPack.allowed
+        ? `Visa lookup unavailable (${passportCode} to ${destinationCode})`
+        : "VisaDesk skipped (consent not granted)";
+      document.getElementById("visa-meta").textContent = visaRes.reason || "VisaDesk was not queried.";
       document.getElementById("visa-docs").innerHTML = "";
     }
 
@@ -343,8 +443,9 @@ async function weaveTrip(overrideArgs = null) {
         <p class="quiet-meta">${esc(stayRes.negotiationNote)} Direct bonus: ${esc(stayRes.includedBonus)}. Official visa booking letter included.</p>
         <div class="hold-line">
           <span>HOLD ${esc(stayRes.holdCode)}</span>
-          <span>SHA-256 ${esc(stayDigest.fingerprint)}</span>
+          <span>RAW PAYLOAD SHA-256</span>
         </div>
+        <div class="full-hash">${esc(stayDigest.fullHex)}</div>
         <div class="provenance-note">Source: Direct Cooperative Simulation${stayLocal ? " · Live FX open.er-api.com" : ""}${liveCtx?.capital ? " · World Countries CDN" : ""}</div>
       `
       : `<span class="section-label earth">02 / Direct Boutique Stay</span><p>${esc(stayRes.reason)}</p>`;
@@ -363,8 +464,9 @@ async function weaveTrip(overrideArgs = null) {
         <p class="quiet-meta">${esc(toursRes.bundleNote)} Includes: ${toursRes.selectedItems.map((i) => esc(i.title)).join(" and ")}.</p>
         <div class="hold-line">
           <span>HOLD ${esc(toursRes.holdCode)}</span>
-          <span>SHA-256 ${esc(toursDigest.fingerprint)}</span>
+          <span>RAW PAYLOAD SHA-256</span>
         </div>
+        <div class="full-hash">${esc(toursDigest.fullHex)}</div>
         <div class="provenance-note">Source: Direct Guide Simulation${tourLocal ? " · Live FX open.er-api.com" : ""}${liveCtx?.capital ? " · World Countries CDN" : ""}</div>
       `
       : `<span class="section-label ruby">03 / Local Guides &amp; Transfers</span><p>${esc(toursRes.reason)}</p>`;
@@ -406,40 +508,41 @@ async function weaveTrip(overrideArgs = null) {
     document.getElementById("sum-total").textContent = `$${totalDirect.toLocaleString()}`;
     document.getElementById("sum-savings").textContent = `-$${totalSavings.toLocaleString()}`;
     document.getElementById("ledger-breakdown").textContent = `Stay $${stayTotal} + Tours $${toursTotal} + Visa $${visaTotal}${totalLocal ? ` (${totalLocal})` : ""}`;
-    document.getElementById("ledger-pct").textContent = `${pctSaved}% platform commission eliminated${liveCtx?.weather ? ` · ${liveCtx.weather.place} now: ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition} (Live Open-Meteo)` : ""}`;
+    const weatherPlace = liveCtx?.weather?.place || liveCtx?.capital || "";
+    document.getElementById("ledger-pct").textContent = `${pctSaved}% platform commission eliminated${liveCtx?.weather ? ` · ${weatherPlace} now: ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition} (Live Open-Meteo)` : ""}`;
 
     const psVisa = document.getElementById("ps-visa");
     if (psVisa) psVisa.innerHTML = visaRes.ok
       ? `Bridge replied in ${visaMs}ms: <strong>${esc(visaRes.visaStatus)}</strong> ($${Number(visaRes.governmentFeeUsd)} gov fee).`
-      : "Could not reach VisaDesk.";
+      : esc(visaRes.reason || "Could not reach VisaDesk.");
 
     const psStay = document.getElementById("ps-stay");
     if (psStay) psStay.innerHTML = stayRes.ok
       ? `Bridge replied in ${stayMs}ms: <strong>$${Number(stayRes.directNegotiatedTotalUsd)} direct</strong> (saved $${Number(stayRes.estimatedSavingsVsPlatformUsd)} vs OTA).`
-      : "No matching direct stay.";
+      : esc(stayRes.reason || "No matching direct stay.");
 
     const psTours = document.getElementById("ps-tours");
     if (psTours) psTours.innerHTML = toursRes.ok
       ? `Bridge replied in ${toursMs}ms: <strong>$${Number(toursRes.directBundleTotalUsd)} bundle</strong> (saved $${Number(toursRes.estimatedSavingsVsPlatformUsd)}).`
-      : "No matching local bundle.";
+      : esc(toursRes.reason || "No matching local bundle.");
 
     const printRoute = document.getElementById("print-route");
     const printMeta = document.getElementById("print-meta");
     if (printRoute) {
       const pName = visaRes.ok ? visaRes.passport : passportCode;
       const dName = visaRes.ok ? visaRes.destination : destinationCode;
-      printRoute.textContent = `${pName} (${passportCode}) to ${dName} · ${nights} Nights · ${guests} Travelers`;
+      printRoute.textContent = `${pName} (${passportCode}) to ${dName} · ${nights} Nights · ${guests} Travelers · Consent Approved (${consent.approvedOrigins.length}/3 origins)`;
     }
     if (printMeta) {
       printMeta.textContent = `Generated ${new Date().toLocaleDateString()} · Direct Total $${totalDirect.toLocaleString()} (Saved $${totalSavings.toLocaleString()})`;
     }
 
-    const verifiedDigests = [visaDigest.ok && visaRes.ok, stayDigest.ok && stayRes.ok, toursDigest.ok && toursRes.ok].filter(Boolean).length;
-    meshStatus.textContent = "3/3 Isolated Bridges Active · SHA-256 Digests";
-    document.getElementById("out-crypto").textContent = `${verifiedDigests}/3 SHA-256 Offer Digests`;
+    const activeCount = consent.approvedOrigins.length;
+    meshStatus.textContent = `${activeCount}/${activeCount} Approved Bridges Active · Verifiable SHA-256 Receipts`;
+    document.getElementById("out-crypto").textContent = `${receiptList.length}/${activeCount} SHA-256 Receipts`;
     document.getElementById("out-ext").textContent = connectedExternalPeers.length > 0
-      ? `3 Active Bridges + ${connectedExternalPeers.length} Audited`
-      : "3 Active Bridges";
+      ? `${activeCount} Active Bridges + ${connectedExternalPeers.length} Audited`
+      : `${activeCount} Active Bridges`;
 
     return { ok: true, totalDirect, totalSavings, visaRes, stayRes, toursRes };
   } catch (err) {
@@ -455,11 +558,46 @@ async function weaveTrip(overrideArgs = null) {
   }
 }
 
-document.getElementById("weave-btn").addEventListener("click", async () => {
+document.getElementById("consent-approve-btn")?.addEventListener("click", async () => {
+  const origins = {
+    visa: Boolean(document.getElementById("consent-visa")?.checked),
+    stay: Boolean(document.getElementById("consent-stay")?.checked),
+    tours: Boolean(document.getElementById("consent-tours")?.checked),
+  };
+  if (!origins.visa && !origins.stay && !origins.tours) {
+    document.getElementById("mesh-status").textContent = "Select at least one peer origin to approve";
+    return;
+  }
+  saveConsent(origins);
   await weaveTrip();
-  document.querySelector(".peer-strip")?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
+
+document.getElementById("consent-revoke-btn")?.addEventListener("click", revokeConsent);
+
+document.getElementById("weave-btn").addEventListener("click", async () => {
+  const res = await weaveTrip();
+  if (res?.ok) {
+    document.querySelector(".peer-strip")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+
 document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+document.getElementById("copy-receipt-btn")?.addEventListener("click", async () => {
+  const btn = document.getElementById("copy-receipt-btn");
+  if (!lastReceiptJson) {
+    btn.textContent = "Run Direct Trip first";
+    setTimeout(() => { btn.textContent = "Copy Receipt JSON"; }, 1800);
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(lastReceiptJson);
+    btn.textContent = "Receipt Copied";
+    setTimeout(() => { btn.textContent = "Copy Receipt JSON"; }, 2000);
+  } catch {
+    btn.textContent = "Open Verify Receipt";
+  }
+});
 
 // Protocol Inspector (Tab 3)
 async function runInspector(targetUrl) {
@@ -534,27 +672,23 @@ async function bootOfficialRuntime() {
   }
 }
 
-async function hydrateGlobalCorridors() {
-  try {
-    const res = await callPeerAction(PEERS.visa, "VisaDesk", "list_supported_corridors", {});
-    const pSel = document.getElementById("ww-passport");
-    const dSel = document.getElementById("ww-destination");
-    if (pSel && Array.isArray(res?.passports)) {
-      const curP = pSel.value || "ID";
-      pSel.innerHTML = res.passports.map((p) => `<option value="${esc(p.code)}">${esc(p.name)} (${esc(p.code)})</option>`).join("");
-      pSel.value = res.passports.some((p) => p.code === curP) ? curP : "ID";
-    }
-    if (dSel && Array.isArray(res?.destinations)) {
-      const curD = dSel.value || "JP";
-      dSel.innerHTML = res.destinations.map((d) => `<option value="${esc(d.code)}">${esc(d.name)}</option>`).join("");
-      dSel.value = res.destinations.some((d) => d.code === curD) ? curD : "JP";
-    }
-  } catch (err) {
-    console.warn("Could not hydrate global corridors from VisaDesk bridge:", err);
+// Hydrate all 197 countries locally — zero third-party requests before consent
+function hydrateLocalCorridors() {
+  const pSel = document.getElementById("ww-passport");
+  const dSel = document.getElementById("ww-destination");
+  if (pSel && Array.isArray(PASSPORTS)) {
+    const curP = pSel.value || "ID";
+    pSel.innerHTML = PASSPORTS.map((p) => `<option value="${esc(p.code)}">${esc(p.name)} (${esc(p.code)})</option>`).join("");
+    pSel.value = PASSPORTS.some((p) => p.code === curP) ? curP : "ID";
+  }
+  if (dSel && Array.isArray(DESTINATIONS)) {
+    const curD = dSel.value || "JP";
+    dSel.innerHTML = DESTINATIONS.map((d) => `<option value="${esc(d.code)}">${esc(d.name)}</option>`).join("");
+    dSel.value = DESTINATIONS.some((d) => d.code === curD) ? curD : "JP";
   }
 }
 
-for (const tbtn of document.querySelectorAll(".trip-preset-btn")) {
+for (const tbtn of document.querySelectorAll(".trip-preset-btn[data-p]")) {
   tbtn.addEventListener("click", async () => {
     const pSel = document.getElementById("ww-passport");
     const dSel = document.getElementById("ww-destination");
@@ -566,16 +700,23 @@ for (const tbtn of document.querySelectorAll(".trip-preset-btn")) {
     if (nInp) nInp.value = tbtn.dataset.n;
     if (gInp) gInp.value = tbtn.dataset.g;
     if (bInp) bInp.value = tbtn.dataset.b;
-    await weaveTrip({
+    const res = await weaveTrip({
       passportCode: tbtn.dataset.p,
       destinationCode: tbtn.dataset.d,
       nights: Number(tbtn.dataset.n),
       guests: Number(tbtn.dataset.g),
       targetBudgetUsd: Number(tbtn.dataset.b),
     });
-    document.querySelector(".peer-strip")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (res?.ok) {
+      document.querySelector(".peer-strip")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   });
 }
 
+hydrateLocalCorridors();
 bootOfficialRuntime();
-hydrateGlobalCorridors().then(() => weaveTrip());
+const existingConsent = getConsent();
+syncConsentUi(existingConsent);
+if (existingConsent && existingConsent.approvedOrigins?.length > 0) {
+  weaveTrip();
+}

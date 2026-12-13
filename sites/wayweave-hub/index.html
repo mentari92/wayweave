@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=20261212g" />
+    <link rel="stylesheet" href="./styles.css?v=20261214a" />
   </head>
   <body>
     <header class="masthead">
@@ -85,7 +85,7 @@
 
             <div class="hero-actions">
               <button id="weave-btn" class="primary-btn" type="button">Plan Direct Trip</button>
-              <span id="mesh-status" class="live-note">Connecting to 3 peer sites...</span>
+              <span id="mesh-status" class="live-note">Awaiting your consent before contacting 3 peer origins</span>
             </div>
 
             <div class="quick-presets" aria-label="Quick trip examples">
@@ -105,6 +105,39 @@
           </figure>
         </section>
 
+        <!-- WWAW MVP 0.3 SECTION 8: CONSENT BEFORE THIRD-PARTY CONTACT -->
+        <section id="consent-gate" class="consent-gate" aria-label="Cross-origin consent">
+          <div class="consent-head">
+            <div>
+              <span class="section-label fire" style="margin-bottom:4px;">WWAW MVP 0.3 · CONSENT BEFORE CONTACT</span>
+              <strong style="font-size:16px;">Approve which independent websites your browser may contact</strong>
+              <p class="quiet-meta" style="margin:4px 0 0;">Zero peer manifests or iframes are loaded before your approval. Data sent: ISO-2 country codes, nights, traveler count, and stay budget only (0 PII).</p>
+            </div>
+            <div class="consent-actions">
+              <button id="consent-approve-btn" class="primary-btn" type="button">Approve &amp; Run Direct Trip</button>
+            </div>
+          </div>
+          <div class="consent-grid">
+            <label class="consent-item">
+              <input id="consent-visa" type="checkbox" checked />
+              <span><strong>visadesk.mentarich.com</strong><br /><small>Action: <code>check_visa_readiness</code></small></span>
+            </label>
+            <label class="consent-item">
+              <input id="consent-stay" type="checkbox" checked />
+              <span><strong>localstay.mentarich.com</strong><br /><small>Actions: <code>search_direct_stays</code>, <code>negotiate_direct_quote</code></small></span>
+            </label>
+            <label class="consent-item">
+              <input id="consent-tours" type="checkbox" checked />
+              <span><strong>localtours.mentarich.com</strong><br /><small>Action: <code>quote_direct_bundle</code></small></span>
+            </label>
+          </div>
+        </section>
+
+        <div id="consent-bar" class="consent-bar" hidden>
+          <span id="consent-bar-text">Consent active</span>
+          <button id="consent-revoke-btn" class="trip-preset-btn" type="button">Revoke &amp; Edit Consent</button>
+        </div>
+
         <!-- PLAIN-LANGUAGE 3-STEP PEER STRIP -->
         <section class="peer-strip" aria-label="Live peer responses">
           <div class="peer-strip-head">How this trip is assembled live from 3 separate websites in your browser</div>
@@ -114,21 +147,21 @@
                 <span class="ps-title">1. Asked VisaDesk</span>
                 <a class="ps-link" href="https://visadesk.mentarich.com/" target="_blank" rel="noopener noreferrer">visadesk.mentarich.com ↗</a>
               </div>
-              <div id="ps-visa" class="ps-reply">Checking entry rules...</div>
+              <div id="ps-visa" class="ps-reply">Waiting for your consent approval above.</div>
             </div>
             <div class="peer-step">
               <div class="ps-top">
                 <span class="ps-title">2. Negotiated with LocalStay</span>
                 <a class="ps-link" href="https://localstay.mentarich.com/" target="_blank" rel="noopener noreferrer">localstay.mentarich.com ↗</a>
               </div>
-              <div id="ps-stay" class="ps-reply">Requesting direct rate...</div>
+              <div id="ps-stay" class="ps-reply">Waiting for your consent approval above.</div>
             </div>
             <div class="peer-step">
               <div class="ps-top">
                 <span class="ps-title">3. Quoted with LocalTours</span>
                 <a class="ps-link" href="https://localtours.mentarich.com/" target="_blank" rel="noopener noreferrer">localtours.mentarich.com ↗</a>
               </div>
-              <div id="ps-tours" class="ps-reply">Checking local bundle...</div>
+              <div id="ps-tours" class="ps-reply">Waiting for your consent approval above.</div>
             </div>
           </div>
         </section>
@@ -137,9 +170,9 @@
         <section class="spread spread-visa">
           <div>
             <span class="section-label wood">01 / Entry &amp; Visa Readiness · visadesk.mentarich.com</span>
-            <h2 id="visa-title" class="editorial-h2">Checking entry requirements...</h2>
-            <p id="visa-meta" class="quiet-meta">Zero personal identity fields leave your browser.</p>
-            <span id="visa-stamp" class="stamp-inline">CHECKING</span>
+            <h2 id="visa-title" class="editorial-h2">Approve consent above to query VisaDesk</h2>
+            <p id="visa-meta" class="quiet-meta">Zero third-party origins are contacted before your explicit approval.</p>
+            <span id="visa-stamp" class="stamp-inline">AWAITING CONSENT</span>
           </div>
           <div>
             <ul id="visa-docs" class="doc-list"></ul>
@@ -182,9 +215,13 @@
               <div id="ledger-pct" class="quiet-meta" style="margin:0;">Compared to typical booking sites</div>
             </div>
             <div class="ledger-item">
-              <span class="section-label">Visa Dossier</span>
-              <p class="quiet-meta" style="margin:6px 0 14px;">Print or save your verified entry checklist and direct hold codes as a clean PDF.</p>
-              <button id="print-btn" class="outline-btn" type="button">Print or Save PDF</button>
+              <span class="section-label">Visa Dossier &amp; Receipt</span>
+              <p class="quiet-meta" style="margin:6px 0 14px;">Print a 1-page A4 PDF or copy the raw SHA-256 receipt JSON to verify independently.</p>
+              <div class="receipt-actions">
+                <button id="print-btn" class="outline-btn" type="button">Print or Save PDF</button>
+                <button id="copy-receipt-btn" class="outline-btn" type="button">Copy Receipt JSON</button>
+                <a class="trip-preset-btn" href="./verify.html" target="_blank" rel="noopener noreferrer">Verify Receipt ↗</a>
+              </div>
             </div>
           </div>
 
@@ -311,6 +348,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./site.js?v=20261213a"></script>
+    <script type="module" src="./site.js?v=20261214a"></script>
   </body>
 </html>

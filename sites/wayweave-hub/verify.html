@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verify Receipt | WayWeave</title>
+    <link rel="icon" type="image/png" href="./img/wayweave-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css?v=20261214a" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <a class="wordmark" href="./" style="display:inline-flex;align-items:center;gap:10px;">
+          <img src="./img/wayweave-logo.png" alt="WayWeave logo" height="32" style="display:block;width:auto;" />
+          <span>WayWeave</span>
+        </a>
+        <nav class="nav-tabs">
+          <a class="tab-btn" href="./" style="text-decoration:none;">← Back to Direct Trip</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding:48px 24px 80px;">
+      <span class="section-label wood">INDEPENDENT RECEIPT VERIFIER · WEB CRYPTO SHA-256</span>
+      <h1 class="editorial-h2" style="font-size:38px;margin-bottom:10px;">Verify Peer Bridge Receipt</h1>
+      <p class="quiet-meta" style="max-width:720px;margin-bottom:24px;">
+        Paste a WayWeave Receipt JSON exported from the Direct Trip ledger. This page recomputes the exact SHA-256 digest of each raw peer bridge payload in your browser and checks it bit for bit against the recorded 64-character hex hash.
+      </p>
+
+      <textarea id="receipt-input" rows="10" style="width:100%;font-family:var(--mono);font-size:12px;padding:14px;border:1px solid var(--rule);background:#fffdf8;color:var(--ink);resize:vertical;" placeholder='Paste WayWeave receipt JSON here...'></textarea>
+
+      <div style="display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap;">
+        <button id="verify-btn" class="primary-btn" type="button">Recompute &amp; Verify SHA-256</button>
+        <button id="load-session-btn" class="outline-btn" type="button">Load Last Session Receipt</button>
+        <span id="verify-summary" class="live-note"></span>
+      </div>
+
+      <div id="verify-results" style="margin-top:28px;"></div>
+    </main>
+
+    <script type="module" src="./js/verify.js?v=20261214a"></script>
+  </body>
+</html>
