@@ -1,9 +1,9 @@
 // language: JavaScript (ES Module), file: sites/wayweave-hub/site.js, runtime: Browser
 import { auditAgenticSite } from "./js/validator.js?v=20261212i";
 import { PEER_ORIGINS } from "./js/config.js";
-import { computeOfferDigest } from "./js/crypto-trust.js?v=20261212i";
+import { computeOfferDigest } from "./js/crypto-trust.js?v=20261213a";
 import { registerWebMcpTools } from "./js/webmcp.js";
-import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js?v=20261212i";
+import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js?v=20261213a";
 import { ActionBridgeClient } from "./runtime/action-transport.js";
 
 const PEERS = { ...PEER_ORIGINS };
@@ -236,7 +236,16 @@ async function weaveTrip(overrideArgs = null) {
     document.getElementById("box-tours")?.setAttribute("stroke", "#fda4af");
     document.getElementById("lat-tours").textContent = `Bridge OK · ${toursMs}ms`;
 
-    // Enrich generic cooperative fallback names with live capital city BEFORE computing SHA-256 digests
+    // SHA-256 over each peer's response exactly as received over its bridge, before any
+    // hub-side enrichment, so the same peer answer always yields the same digest.
+    const [visaDigest, stayDigest, toursDigest] = await Promise.all([
+      computeOfferDigest(PEERS.visa, visaRes),
+      computeOfferDigest(PEERS.stay, stayRes),
+      computeOfferDigest(PEERS.tours, toursRes),
+    ]);
+    if (runId !== weaveRunId) return { ok: false, stale: true };
+
+    // Display-only enrichment: name generic cooperative fallbacks after the live capital city
     if (stayRes.ok && liveCtx?.capital && String(stayRes.stayId || "").startsWith("coop-")) {
       stayRes.city = liveCtx.capital;
       stayRes.stayName = `${liveCtx.capital} Heritage Guesthouse`;
@@ -250,19 +259,13 @@ async function weaveTrip(overrideArgs = null) {
       }));
     }
 
-    // Compute honest SHA-256 payload digests on the final displayed offers
-    const [visaDigest, stayDigest, toursDigest] = await Promise.all([
-      computeOfferDigest(PEERS.visa, visaRes),
-      computeOfferDigest(PEERS.stay, stayRes),
-      computeOfferDigest(PEERS.tours, toursRes),
-    ]);
-    if (runId !== weaveRunId) return { ok: false, stale: true };
-
     // Hero caption
     const heroLoc = document.getElementById("hero-location");
     if (heroLoc) {
       const destLabel = visaRes.ok ? visaRes.destination : destinationCode;
-      const weatherStr = liveCtx?.weather ? ` · ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition}` : "";
+      const weatherStr = liveCtx?.weather
+        ? ` · ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition}${liveCtx.weather.atCapital ? "" : " (country centre)"}`
+        : "";
       const cityLabel = liveCtx?.capital ? `${liveCtx.capital}, ${destLabel}` : destLabel;
       heroLoc.textContent = `${cityLabel.toUpperCase()}${weatherStr}`;
     }
@@ -289,8 +292,8 @@ async function weaveTrip(overrideArgs = null) {
         `Selected ${stayRes.stayName} (${stayRes.city}). Typical OTA rate is $${otaTotal}; LocalStay negotiated direct rate $${stayRes.directNegotiatedTotalUsd} (saving $${stayRes.estimatedSavingsVsPlatformUsd}).`
       );
       addRound(
-        "STEP 3: VERIFIED RECEIPT",
-        `${stayRes.negotiationNote} Bonus: ${stayRes.includedBonus}. Hold: ${stayRes.holdCode} · SHA-256 ${stayDigest.fingerprint}.`,
+        "STEP 3: QUOTE RECEIPT (UNSIGNED PEER PAYLOAD DIGEST)",
+        `${stayRes.negotiationNote} Bonus: ${stayRes.includedBonus}. Hold: ${stayRes.holdCode} · SHA-256 of LocalStay response ${stayDigest.fingerprint}.`,
         true
       );
     }
@@ -403,7 +406,7 @@ async function weaveTrip(overrideArgs = null) {
     document.getElementById("sum-total").textContent = `$${totalDirect.toLocaleString()}`;
     document.getElementById("sum-savings").textContent = `-$${totalSavings.toLocaleString()}`;
     document.getElementById("ledger-breakdown").textContent = `Stay $${stayTotal} + Tours $${toursTotal} + Visa $${visaTotal}${totalLocal ? ` (${totalLocal})` : ""}`;
-    document.getElementById("ledger-pct").textContent = `${pctSaved}% platform commission eliminated${liveCtx?.weather ? ` · ${liveCtx.capital} now: ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition} (Live Open-Meteo)` : ""}`;
+    document.getElementById("ledger-pct").textContent = `${pctSaved}% platform commission eliminated${liveCtx?.weather ? ` · ${liveCtx.weather.place} now: ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition} (Live Open-Meteo)` : ""}`;
 
     const psVisa = document.getElementById("ps-visa");
     if (psVisa) psVisa.innerHTML = visaRes.ok

@@ -1,6 +1,6 @@
 // language: JavaScript (ES Module), file: sites/local-stay/site.js, runtime: Browser
 import { STAYS, searchDirectStays, negotiateDirectQuote } from "./js/stay-data.js?v=20261212";
-import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js?v=20261212e";
+import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js?v=20261213a";
 
 const destSel = document.getElementById("stay-dest");
 const list = document.getElementById("stay-list");
@@ -61,7 +61,7 @@ async function runDirectNegotiation() {
     q.stayName = `${liveCtx.capital} Heritage Guesthouse`;
   }
   const localTotal = q.ok ? formatLocalPrice(q.directNegotiatedTotalUsd, liveCtx) : "";
-  const weatherNote = liveCtx?.weather ? ` · ${liveCtx.capital} now: ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition}` : "";
+  const weatherNote = liveCtx?.weather ? ` · ${liveCtx.weather.place} now: ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition}` : "";
   quoteOut.hidden = false;
   quoteOut.innerHTML = q.ok
     ? `<strong>${q.stayName} (${q.city})</strong>: <span style="color:#c2410c;font-weight:700;">$${q.directNegotiatedTotalUsd} direct</span>${localTotal ? ` (${localTotal})` : ""} for ${q.nights} nights (Save $${q.estimatedSavingsVsPlatformUsd} vs OTA)<br/>

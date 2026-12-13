@@ -2,11 +2,12 @@
 // Free, zero-key, CORS-enabled live public APIs:
 // 1. World Countries dataset via jsDelivr CDN (CORS *, real capital, currency, language, coordinates)
 // 2. open.er-api.com (CORS *, live USD exchange rates)
-// 3. Open-Meteo (CORS *, live current weather at destination)
+// 3. Open-Meteo (CORS *, capital geocoding + live current weather at the capital)
 
 let allCountriesPromise = null;
 const countryCache = new Map();
 let fxCache = null;
+const capitalCoordsCache = new Map();
 
 const WMO_LABELS = {
   0: "Clear sky",
@@ -82,8 +83,31 @@ async function getCountryMap() {
   return allCountriesPromise;
 }
 
+// world-countries `latlng` is the country centroid, not the capital, so geocode the capital
+// by name within the country. Falls back to the centroid, labelled as such, when geocoding fails.
+function getWeatherPoint(country) {
+  let pending = capitalCoordsCache.get(country.code);
+  if (!pending) {
+    const name = encodeURIComponent(country.capital);
+    pending = fetchJson(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${name}&count=1&countryCode=${country.code}`
+    ).then((geo) => {
+      const hit = geo?.results?.[0];
+      if (typeof hit?.latitude === "number" && typeof hit?.longitude === "number") {
+        return { lat: hit.latitude, lng: hit.longitude, place: country.capital, atCapital: true };
+      }
+      capitalCoordsCache.delete(country.code);
+      if (typeof country.lat !== "number" || typeof country.lng !== "number") return null;
+      return { lat: country.lat, lng: country.lng, place: `${country.commonName} (country centre)`, atCapital: false };
+    });
+    capitalCoordsCache.set(country.code, pending);
+  }
+  return pending;
+}
+
 /**
  * Fetch live real-world country profile, live exchange rate, and live capital weather.
+ * `weather.place` names where the reading was taken; `weather.atCapital` is false on centroid fallback.
  * @param {string} iso2
  */
 export async function fetchLiveDestinationContext(iso2) {
@@ -95,14 +119,17 @@ export async function fetchLiveDestinationContext(iso2) {
   if (!country) return null;
 
   let weather = null;
-  if (typeof country.lat === "number" && typeof country.lng === "number") {
+  const point = await getWeatherPoint(country);
+  if (point) {
     const w = await fetchJson(
-      `https://api.open-meteo.com/v1/forecast?latitude=${country.lat}&longitude=${country.lng}&current=temperature_2m,weather_code`
+      `https://api.open-meteo.com/v1/forecast?latitude=${point.lat}&longitude=${point.lng}&current=temperature_2m,weather_code`
     );
     if (w?.current) {
       weather = {
         tempC: Math.round(w.current.temperature_2m),
         condition: WMO_LABELS[w.current.weather_code] || "Current weather",
+        place: point.place,
+        atCapital: point.atCapital,
       };
     }
   }

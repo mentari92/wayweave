@@ -1,6 +1,6 @@
 // language: JavaScript (ES Module), file: sites/local-tours/site.js, runtime: Browser
 import { EXPERIENCES, quoteDirectBundle } from "./js/tours-data.js?v=20261212";
-import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js?v=20261212e";
+import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js?v=20261213a";
 
 const destSel = document.getElementById("tour-dest");
 const list = document.getElementById("tour-list");
@@ -42,7 +42,7 @@ async function runBundleQuote() {
     }));
   }
   const localTotal = b.ok ? formatLocalPrice(b.directBundleTotalUsd, liveCtx) : "";
-  const weatherNote = liveCtx?.weather ? ` · ${liveCtx.capital} now: ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition}` : "";
+  const weatherNote = liveCtx?.weather ? ` · ${liveCtx.weather.place} now: ${liveCtx.weather.tempC}°C ${liveCtx.weather.condition}` : "";
   bundleOut.hidden = false;
   bundleOut.innerHTML = b.ok
     ? `<strong>Direct Bundle (${b.guests} travelers)</strong>: <span style="color:#9f1239;font-weight:700;">$${b.directBundleTotalUsd} total</span>${localTotal ? ` (${localTotal})` : ""} (Save $${b.estimatedSavingsVsPlatformUsd} vs OTA)<br/>

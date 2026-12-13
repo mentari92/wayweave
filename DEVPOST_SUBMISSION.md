@@ -17,7 +17,7 @@ WayWeave was built to prove the thesis of the **Open Agentic Web (WWAW MVP Profi
 ## What It Does
 WayWeave is a **4 origin Open Agentic Web ecosystem** running completely in the browser:
 
-1. **WayWeave Hub (`wayweave.mentarich.com`):** The traveler's coordinator. Pick from **197 world passports and 197 destinations**, set nights, travelers, and stay budget, and watch your browser orchestrate three independent HTTPS origins in parallel via isolated `action-bridge.html` `MessageChannel` bridges alongside three free live public APIs (real capital city metadata via jsDelivr `world-countries`, live USD to local currency FX rates via `open.er-api.com`, and live capital weather via `Open-Meteo`).
+1. **WayWeave Hub (`wayweave.mentarich.com`):** The traveler's coordinator. Pick from **197 world passports and 197 destinations**, set nights, travelers, and stay budget, and watch your browser orchestrate three independent HTTPS origins in parallel via isolated `action-bridge.html` `MessageChannel` bridges alongside three free live public APIs (real capital city metadata via jsDelivr `world-countries`, live USD to local currency FX rates via `open.er-api.com`, and live weather at the geocoded capital via `Open-Meteo`).
 2. **VisaDesk (`visadesk.mentarich.com`):** Public entry compliance reference peer across 197 countries. Evaluates indicative visa status, maximum stay limits (flagging `STAY EXCEEDS LIMIT`), lead times, government fees, and document checklists using only ISO-2 country codes (`sly_data` zero PII boundary; travelers are prompted to verify with embassies).
 3. **LocalStay (`localstay.mentarich.com`):** Simulated independent boutique stay cooperative covering flagship curated stays plus global cooperative quotes. Runs budget-aware direct rate negotiation eliminating simulated OTA commissions and includes an indicative visa booking confirmation letter.
 4. **LocalTours (`localtours.mentarich.com`):** Simulated independent local guides and private airport transfer cooperative offering direct bundle pricing worldwide.
@@ -27,7 +27,7 @@ WayWeave is a **4 origin Open Agentic Web ecosystem** running completely in the 
 - **True Origin Isolation (WWAW MVP Profile 0.3):** Every peer executes inside its own HTTPS origin via Cognizant's `ActionBridgeClient` (`bridge/action-bridge.html` sandboxed iframe + `MessageChannel`). WayWeave Hub never imports executable JavaScript from peer origins, keeping Hub storage and BYOK API keys isolated under `script-src 'self'` CSP headers.
 - **Privacy Boundary:** In Direct Trip mode, zero personal identity data leaves the browser (only ISO-2 country codes). In BYOK Agent Chat mode, chat prompts are sent directly from the visitor's browser to the visitor's chosen LLM provider (Mozilla Otari, OpenRouter free tier, OpenAI, Anthropic, or local Ollama).
 - **WebMCP (W3C Community Group Draft) Readiness:** Alongside WWAW MVP 0.3, WayWeave registers coordination tools via `navigator.modelContext` when available.
-- **Browser Native Payload Digests:** Final assembled peer quotes and compliance verdicts are hashed in the browser with **Web Crypto API (`SHA-256`)**, displaying deterministic offer digests on screen and in the 1-page printable A4 Visa Dossier PDF.
+- **Browser Native Payload Digests:** Each peer's quote or compliance verdict is hashed in the browser with **Web Crypto API (`SHA-256`)** exactly as received over its bridge, before any display enrichment, so the same peer answer always yields the same digest on screen and in the 1-page printable A4 Visa Dossier PDF. Digests are unsigned integrity receipts, not peer signatures.
 - **Zero Cost Static Hosting:** Deployed across 4 independent Cloudflare Pages origins with hardened HTTP security headers (`HSTS`, `CSP`, `X-Frame-Options`, `Permissions-Policy`, `nosniff`) and open CORS headers (`_headers`).
 
 ## Challenges We Ran Into
@@ -46,7 +46,7 @@ WayWeave is a **4 origin Open Agentic Web ecosystem** running completely in the 
 
 ---
 
-## 2.5 Minute Demo Video Script (Timed Shot List)
+## Demo Video Draft Shot List (the published cut is 1:50 and follows Indonesia to Japan)
 
 - **0:00 to 0:20 (The Problem & Hook):**
   - *Screen:* Open `https://wayweave.mentarich.com/` (desktop 1440x900).

@@ -15,8 +15,9 @@ function toHex(buffer) {
 }
 
 /**
- * Compute a deterministic SHA-256 digest of the final displayed peer response payload.
- * Computed after all enrichment so the receipt matches what is shown and printed.
+ * Compute a deterministic SHA-256 digest of a peer response exactly as received over its bridge.
+ * Callers hash before any hub-side display enrichment. Unsigned: proves integrity of what the hub
+ * received and printed, not who produced it.
  * @param {string} peerOrigin
  * @param {object} payload
  */
