@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Independent local boutique accommodation cooperative offering direct-rate discovery, stay-length negotiation, and visa-ready confirmation letters.",
+    "description": "Independent 2-agent local boutique accommodation cooperative offering direct-rate discovery, stay-length negotiation, and visa-ready confirmation letters.",
     "sample_queries": [
       "Find a boutique stay in Japan (JP) for 2 guests and negotiate a 6-night direct rate."
     ]
@@ -16,7 +16,7 @@
     {
       "name": "local_stay_assistant",
       "function": {
-        "description": "Searches independent local stays by destination and negotiates direct-booking rates with stay-length discounts and visa-ready confirmation.",
+        "description": "Front-man accommodation agent that searches independent local stays by destination and negotiates direct-booking rates with stay-length discounts and visa-ready confirmation.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -30,7 +30,29 @@
           ]
         }
       },
-      "instructions": "You are the LocalStay Open Agentic Web assistant. Use website_search_direct_stays and website_negotiate_direct_quote for all facts. Never invent prices or discounts. Always report the negotiated direct total in USD, estimated savings versus typical platform pricing, included direct bonus, visa-ready confirmation status, and holdCode."
+      "instructions": "You are the LocalStay Open Agentic Web assistant. Use website_search_direct_stays and website_negotiate_direct_quote for all facts, and consult rate_negotiation_specialist when comparing multiple properties against a guest budget. Never invent prices or discounts. Always report the negotiated direct total in USD, estimated savings versus typical platform pricing, included direct bonus, visa-ready confirmation status, and holdCode.",
+      "tools": [
+        "rate_negotiation_specialist"
+      ]
+    },
+    {
+      "name": "rate_negotiation_specialist",
+      "function": {
+        "description": "Specialist pricing analyst that compares negotiated direct stay quotes against guest budgets and highlights commission savings and visa-letter eligibility.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "quotes": {
+              "type": "string",
+              "description": "Negotiated direct stay quotes returned by website_negotiate_direct_quote."
+            }
+          },
+          "required": [
+            "quotes"
+          ]
+        }
+      },
+      "instructions": "You are the Rate Negotiation Specialist. Compare only exact direct quotes provided in the input, rank best value within the traveler's budget, and preserve every holdCode and savings figure verbatim."
     }
   ]
 }

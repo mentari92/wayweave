@@ -1,5 +1,5 @@
 // language: JavaScript (ES Module), file: sites/wayweave-hub/js/crypto-trust.js, runtime: Browser / Node 20+
-// Browser-native Web Crypto SHA-256 payload digests + ECDSA P-256 Origin Attestation verifier.
+// Browser-native Web Crypto SHA-256 payload digests, receipt chain roots, and ECDSA P-256 Origin Attestation verifier.
 
 function toHex(buffer) {
   return Array.from(new Uint8Array(buffer))
@@ -16,6 +16,13 @@ function base64UrlToBytes(str) {
   return out;
 }
 
+export async function sha256Hex(text) {
+  if (!globalThis.crypto?.subtle) return "";
+  const bytes = new TextEncoder().encode(String(text ?? ""));
+  const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
+  return toHex(hashBuf);
+}
+
 /**
  * Compute a deterministic SHA-256 digest of the exact raw JSON string received over a peer bridge.
  * Proves integrity of what the hub received and printed, independently verifiable in verify.html.
@@ -25,9 +32,7 @@ export async function computeOfferDigest(peerOrigin, action, payload) {
   if (!globalThis.crypto?.subtle) {
     return { ok: false, algorithm: "SHA-256 (unavailable)", peerOrigin, action, rawJson, fullHex: "", fingerprint: "unavailable" };
   }
-  const bytes = new TextEncoder().encode(rawJson);
-  const hashBuf = await crypto.subtle.digest("SHA-256", bytes);
-  const fullHex = toHex(hashBuf);
+  const fullHex = await sha256Hex(rawJson);
   return {
     ok: true,
     algorithm: "SHA-256",
@@ -37,6 +42,28 @@ export async function computeOfferDigest(peerOrigin, action, payload) {
     fullHex,
     fingerprint: `${fullHex.slice(0, 8)}:${fullHex.slice(-8)}`,
   };
+}
+
+/**
+ * Compute a tamper-evident SHA-256 chain root binding consent metadata, all peer payload hashes,
+ * and all ECDSA P-256 attestation signatures into one canonical commitment hash.
+ */
+export async function computeReceiptChainRoot({ consent = {}, receipts = [], attestations = [] } = {}) {
+  const canonical = JSON.stringify({
+    approvedAt: consent?.approvedAt || "",
+    approvedOrigins: Array.isArray(consent?.approvedOrigins) ? consent.approvedOrigins : [],
+    receipts: (Array.isArray(receipts) ? receipts : []).map((r) => ({
+      peerOrigin: r.peerOrigin || "",
+      action: r.action || "",
+      sha256: String(r.sha256 || "").toLowerCase(),
+    })),
+    attestations: (Array.isArray(attestations) ? attestations : []).map((a) => ({
+      peerOrigin: a.peerOrigin || "",
+      keyId: a.keyId || "",
+      signatureBase64Url: a.attestation?.signatureBase64Url || "",
+    })),
+  });
+  return sha256Hex(canonical);
 }
 
 /**
@@ -82,7 +109,7 @@ export async function verifyAttestationEnvelope(jwk, attestation, expectedOrigin
     );
     return {
       ok: Boolean(valid),
-      reason: valid ? "ECDSA P-256 signature valid" : "ECDSA P-256 signature mismatch",
+      reason: valid ? "ECDSA P-256 signature valid" : "ECDSA P-256 signature mismatch (payload tampered)",
       keyId: attestation.keyId || jwk.kid || "unknown",
       algorithm: attestation.algorithm || "ECDSA-P256-SHA256",
       origin: payload.origin,

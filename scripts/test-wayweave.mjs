@@ -9,7 +9,7 @@ import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 
 import { registerWebMcpTools } from "../sites/wayweave-hub/js/webmcp.js";
-import { computeOfferDigest, verifyAttestationEnvelope } from "../sites/wayweave-hub/js/crypto-trust.js";
+import { computeOfferDigest, computeReceiptChainRoot, verifyAttestationEnvelope } from "../sites/wayweave-hub/js/crypto-trust.js";
 import { PASSPORTS, DESTINATIONS } from "../sites/wayweave-hub/js/countries-iso.js";
 import { startAllServers } from "./dev-server.mjs";
 
@@ -132,4 +132,56 @@ test("wayweave-validator CLI audits live HTTP origins and emits JSON report", as
   } finally {
     for (const s of servers) s.server.close();
   }
+});
+
+test("Receipt chain root deterministically binds consent, payloads, and ECDSA signatures and detects 1-byte tampering", async () => {
+  const bundle = {
+    consent: { approvedAt: "2026-12-22T00:00:00.000Z", approvedOrigins: ["https://visadesk.mentarich.com/"] },
+    receipts: [{ peerOrigin: "https://visadesk.mentarich.com/", action: "check_visa_readiness", sha256: "a".repeat(64) }],
+    attestations: [{ peerOrigin: "https://visadesk.mentarich.com/", keyId: "visadesk-p256-2026-12", attestation: { signatureBase64Url: "sig123" } }],
+  };
+  const root1 = await computeReceiptChainRoot(bundle);
+  const root2 = await computeReceiptChainRoot(bundle);
+  assert.match(root1, /^[0-9a-f]{64}$/);
+  assert.equal(root1, root2);
+
+  const tampered = {
+    ...bundle,
+    receipts: [{ ...bundle.receipts[0], sha256: "b" + "a".repeat(63) }],
+  };
+  const rootBad = await computeReceiptChainRoot(tampered);
+  assert.notEqual(root1, rootBad);
+});
+
+test("All 4 origins publish multi-agent Neuro SAN hierarchies with unique agent names", () => {
+  const hubNet = JSON.parse(fs.readFileSync(path.join(root, "sites/wayweave-hub/wayweave_coordinator.network.json"), "utf8"));
+  assert.ok(hubNet.tools.length >= 4, "WayWeave hub must publish 4-agent Neuro SAN hierarchy");
+  assert.equal(new Set(hubNet.tools.map((t) => t.name)).size, hubNet.tools.length);
+
+  for (const [site, file] of [
+    ["visa-desk", "visa_desk.network.json"],
+    ["local-stay", "local_stay.network.json"],
+    ["local-tours", "local_tours.network.json"],
+  ]) {
+    const net = JSON.parse(fs.readFileSync(path.join(root, "sites", site, file), "utf8"));
+    assert.ok(net.tools.length >= 2, `${site} must publish >= 2 Neuro SAN agents`);
+    assert.equal(new Set(net.tools.map((t) => t.name)).size, net.tools.length);
+  }
+});
+
+test("Community building blocks ship: <wayweave-trust-badge>, reusable GitHub Action, 1-byte tamper demo, and third-party peer presets", () => {
+  const badgeSrc = fs.readFileSync(path.join(root, "sites/wayweave-hub/embed/wayweave-trust-badge.js"), "utf8");
+  assert.match(badgeSrc, /customElements\.define\("wayweave-trust-badge"/);
+
+  const actionYml = fs.readFileSync(path.join(root, "action.yml"), "utf8");
+  assert.match(actionYml, /using:\s*"composite"/);
+  assert.match(actionYml, /wayweave-validator\/cli\.mjs/);
+
+  const verifyHtml = fs.readFileSync(path.join(root, "sites/wayweave-hub/verify.html"), "utf8");
+  assert.match(verifyHtml, /id="tamper-btn"/);
+  assert.match(verifyHtml, /<wayweave-trust-badge/);
+
+  const indexHtml = fs.readFileSync(path.join(root, "sites/wayweave-hub/index.html"), "utf8");
+  assert.match(indexHtml, /https:\/\/montbaga\.github\.io\/agent-customs\//);
+  assert.match(indexHtml, /https:\/\/ahmed-za55\.github\.io\/agentguard\//);
 });

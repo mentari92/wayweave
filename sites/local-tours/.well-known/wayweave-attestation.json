@@ -3,6 +3,6 @@
   "keyId": "localtours-p256-2026-12",
   "algorithm": "ECDSA-P256-SHA256",
   "jwkUrl": "./wayweave-jwk.json",
-  "payloadJson": "{\"schema\":\"wayweave-origin-attestation-v1\",\"origin\":\"https://localtours.mentarich.com/\",\"algorithm\":\"ECDSA-P256-SHA256\",\"keyId\":\"localtours-p256-2026-12\",\"signedAt\":\"2026-12-21T01:22:48.374Z\",\"artifacts\":{\"js/tours-data.js\":\"5be0ec56abb77af3f952818c884e79fc5da3c2d4a40f73d1b65b58ffc5fd370d\",\"site-actions.js\":\"eb00fa36347d15eedee25bd660026438d537cc625cf84738fb25a3c0632bbe95\",\"agent-manifest.json\":\"13d47ac58527458057ca4b497de8a8211d29f976add90aa9eee6ab6b7c708b15\"}}",
-  "signatureBase64Url": "ZdutF28EsJeZq4Uq4m-jK7-68wGQIicgqSpYwTb4APtnMl7B_CXGQVIUUT5332LZRm2sWuKpKAgMfaVxNJFkQA"
+  "payloadJson": "{\"schema\":\"wayweave-origin-attestation-v1\",\"origin\":\"https://localtours.mentarich.com/\",\"algorithm\":\"ECDSA-P256-SHA256\",\"keyId\":\"localtours-p256-2026-12\",\"signedAt\":\"2026-12-21T16:58:24.680Z\",\"artifacts\":{\"js/tours-data.js\":\"5be0ec56abb77af3f952818c884e79fc5da3c2d4a40f73d1b65b58ffc5fd370d\",\"site-actions.js\":\"eb00fa36347d15eedee25bd660026438d537cc625cf84738fb25a3c0632bbe95\",\"agent-manifest.json\":\"13d47ac58527458057ca4b497de8a8211d29f976add90aa9eee6ab6b7c708b15\"}}",
+  "signatureBase64Url": "wXfjpeZH9-CTYTQ74beEFakbxQYlDm7O8BFWeIrWoem6H85ySZui0CLtfkIvyQi_cxh-8GEKYIQ_fOXQV-Chcg"
 }

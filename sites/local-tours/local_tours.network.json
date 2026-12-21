@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Independent local guides and airport transfer cooperative offering direct-booked experiences and bundle quotes.",
+    "description": "Independent 2-agent local guides and airport transfer cooperative offering direct-booked experiences and bundle quotes.",
     "sample_queries": [
       "Quote a direct local tour and airport transfer bundle in Japan (JP) for 2 guests."
     ]
@@ -16,7 +16,7 @@
     {
       "name": "local_tours_assistant",
       "function": {
-        "description": "Lists independent local tours and airport transfers and calculates direct bundle quotes with savings versus platform pricing.",
+        "description": "Front-man guide coordinator that lists independent local tours and airport transfers and calculates direct bundle quotes with savings versus platform pricing.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -30,7 +30,29 @@
           ]
         }
       },
-      "instructions": "You are the LocalTours Open Agentic Web assistant. Use website_list_local_experiences and website_quote_direct_bundle for all facts. Never invent prices. Report included experiences, directBundleTotalUsd, estimatedSavingsVsPlatformUsd, bundleNote, and holdCode."
+      "instructions": "You are the LocalTours Open Agentic Web assistant. Use website_list_local_experiences and website_quote_direct_bundle for all facts, and delegate multi-day pacing recommendations to itinerary_bundler_specialist when helpful. Never invent prices. Report included experiences, directBundleTotalUsd, estimatedSavingsVsPlatformUsd, bundleNote, and holdCode.",
+      "tools": [
+        "itinerary_bundler_specialist"
+      ]
+    },
+    {
+      "name": "itinerary_bundler_specialist",
+      "function": {
+        "description": "Specialist planner that organizes quoted local tours and airport transfers into arrival-day and local-exploration slots.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "bundle": {
+              "type": "string",
+              "description": "Quoted local experience bundle returned by website_quote_direct_bundle."
+            }
+          },
+          "required": [
+            "bundle"
+          ]
+        }
+      },
+      "instructions": "You are the Itinerary Bundler Specialist. Arrange the exact quoted experiences and airport transfer into a clear arrival and local activity schedule without inventing prices or unquoted items."
     }
   ]
 }

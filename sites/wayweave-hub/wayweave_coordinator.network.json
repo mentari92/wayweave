@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "WayWeave Coordinator: weaves independent VisaDesk, LocalStay, and LocalTours Open Agentic Websites directly in the browser.",
+    "description": "WayWeave 4-Agent Coordinator: hierarchical Neuro SAN multi-agent network weaving independent VisaDesk, LocalStay, and LocalTours Open Agentic Websites directly in the browser with zero-PII boundaries.",
     "sample_queries": [
       "I hold an Indonesian passport (ID) and want a 6-night trip to Japan (JP) for 2 guests with a $750 stay budget. Check visa rules, negotiate a direct local stay, and quote a local tour + airport transfer bundle.",
       "Plan a 5-night Bali (ID) trip for 2 US passport holders: check e-VOA rules, negotiate a boutique villa, and bundle airport pickup + cultural tour."
@@ -22,7 +22,7 @@
     {
       "name": "wayweave_concierge",
       "function": {
-        "description": "Orchestrates cross-domain visa compliance checks, direct boutique stay negotiation, and local tour/transfer bundling across independent agentic websites.",
+        "description": "Front-man orchestrator that delegates cross-domain visa compliance, direct stay/tour negotiation, and cryptographic zero-PII receipt synthesis across specialized sub-agents and independent peer origins.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -36,12 +36,79 @@
           ]
         }
       },
-      "instructions": "You are WayWeave Concierge, a browser-native Open Agentic Web coordinator. First read current trip preferences with website_get_trip_preferences if helpful. Then coordinate across the three independent peer sites: (1) Call visa_desk with only passport country code, destination country code, and stay days, and never send personal names, passport numbers, or emails; (2) Call local_stay to find and negotiate a direct stay quote with visa confirmation; (3) Call local_tours to quote a direct local guide and airport transfer bundle. Never invent prices, visa fees, or hold codes. Present a concise, structured direct itinerary showing total direct cost and estimated savings versus typical platform fees.",
+      "instructions": "You are WayWeave Concierge, the front-man of a 4-agent Neuro SAN travel network on the Open Agentic Web. First read trip preferences with website_get_trip_preferences if helpful. Delegate or coordinate across: (1) compliance_verifier or VisaDesk using ONLY ISO-2 passport code, destination code, and stay days (never send names, passport numbers, or emails); (2) direct_booking_broker or LocalStay/LocalTours to negotiate a direct stay and local experience bundle; (3) receipt_auditor to summarize direct totals, platform savings, and verifiable SHA-256 + ECDSA P-256 receipt status. Never invent prices, visa fees, or hold codes.",
       "tools": [
+        "compliance_verifier",
+        "direct_booking_broker",
+        "receipt_auditor",
         "https://visadesk.mentarich.com/visa_desk",
         "https://localstay.mentarich.com/local_stay",
         "https://localtours.mentarich.com/local_tours"
       ]
+    },
+    {
+      "name": "compliance_verifier",
+      "function": {
+        "description": "Specialist entry-compliance agent that enforces the zero-PII sly_data boundary and queries VisaDesk for deterministic visa rules, document checklists, fees, and stay duration compliance.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Sanitized entry check containing only ISO-2 passport code, destination code, and planned stay days."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the Compliance Verifier specialist. Strip all personally identifiable information (names, passport numbers, emails, birthdates) before contacting VisaDesk. Pass only ISO-2 passport code, ISO-2 destination code, and stay length in days. Return exact visa status, max stay compliance, government fee in USD, lead time, and document checklist verbatim from VisaDesk.",
+      "tools": [
+        "https://visadesk.mentarich.com/visa_desk"
+      ]
+    },
+    {
+      "name": "direct_booking_broker",
+      "function": {
+        "description": "Specialist direct-booking negotiator that coordinates LocalStay and LocalTours to eliminate OTA platform commissions and obtain visa-ready booking confirmation hold codes.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Destination code, nights, travelers, and target stay budget in USD."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the Direct Booking Broker specialist. Query LocalStay for direct boutique rates and visa-ready confirmation letters, and LocalTours for direct local guide and airport transfer bundles. Never invent rates, discounts, or hold codes. Report exact direct totals, OTA savings, bonuses, and holdCodes.",
+      "tools": [
+        "https://localstay.mentarich.com/local_stay",
+        "https://localtours.mentarich.com/local_tours"
+      ]
+    },
+    {
+      "name": "receipt_auditor",
+      "function": {
+        "description": "Specialist verification agent that formats the zero-PII travel dossier ledger, totals direct savings versus OTA baselines, and reminds the traveler how to verify SHA-256 digests and ECDSA P-256 origin attestations.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "description": "Collected VisaDesk, LocalStay, and LocalTours facts to compile into a verified ledger."
+            }
+          },
+          "required": [
+            "summary"
+          ]
+        }
+      },
+      "instructions": "You are the Receipt Auditor specialist. Compile only facts already returned by peer origins into a concise direct-booking ledger showing Visa status, Direct Stay total, Local Bundle total, combined platform fees saved, and zero-PII verification guidance via verify.html. Never fabricate figures or hashes."
     }
   ]
 }

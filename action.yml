@@ -1,0 +1,25 @@
+name: "WayWeave Open Agentic Web Conformance Audit"
+description: "Audit one or more Open Agentic Website URLs against WWAW MVP Profile 0.3 (manifest, Neuro SAN network, CORS, runtime, and action bridge) using zero-dependency wayweave-validator."
+author: "Mentari Rahman / Mentarich LLC"
+inputs:
+  urls:
+    description: "Space-separated list of public Open Agentic Website URLs to audit."
+    required: true
+  json:
+    description: "Emit machine-readable JSON output ('true' or 'false')."
+    required: false
+    default: "false"
+runs:
+  using: "composite"
+  steps:
+    - name: Run wayweave-validator CLI
+      shell: bash
+      run: |
+        FLAGS=""
+        if [ "${{ inputs.json }}" = "true" ]; then
+          FLAGS="--json"
+        fi
+        for url in ${{ inputs.urls }}; do
+          echo "Auditing $url ..."
+          node "${{ github.action_path }}/packages/wayweave-validator/cli.mjs" "$url" $FLAGS
+        done

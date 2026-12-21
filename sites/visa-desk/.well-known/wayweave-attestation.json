@@ -3,6 +3,6 @@
   "keyId": "visadesk-p256-2026-12",
   "algorithm": "ECDSA-P256-SHA256",
   "jwkUrl": "./wayweave-jwk.json",
-  "payloadJson": "{\"schema\":\"wayweave-origin-attestation-v1\",\"origin\":\"https://visadesk.mentarich.com/\",\"algorithm\":\"ECDSA-P256-SHA256\",\"keyId\":\"visadesk-p256-2026-12\",\"signedAt\":\"2026-12-21T01:22:48.360Z\",\"artifacts\":{\"js/visa-data.js\":\"f05f1d3afcb80c84f58d8db73221464d3b91cc54d41583b293ca73c9ced4d883\",\"site-actions.js\":\"aa4fedaacdf1cde824bce214945485256ef3dcb574ed9a0a733b4b0bade5d160\",\"agent-manifest.json\":\"4cfd1233d5717a17a6415c3c6feaee81ce21feba6894737d4289dd0d33cc39e2\"}}",
-  "signatureBase64Url": "grmcQzyXghBS73az9gjjrhj4cHirMAfjYe6yGiAhePGzivKDewf2BmIAVliYsH-zZrAdluYyra2wvhbi6i7hcQ"
+  "payloadJson": "{\"schema\":\"wayweave-origin-attestation-v1\",\"origin\":\"https://visadesk.mentarich.com/\",\"algorithm\":\"ECDSA-P256-SHA256\",\"keyId\":\"visadesk-p256-2026-12\",\"signedAt\":\"2026-12-21T16:58:24.670Z\",\"artifacts\":{\"js/visa-data.js\":\"f05f1d3afcb80c84f58d8db73221464d3b91cc54d41583b293ca73c9ced4d883\",\"site-actions.js\":\"aa4fedaacdf1cde824bce214945485256ef3dcb574ed9a0a733b4b0bade5d160\",\"agent-manifest.json\":\"4cfd1233d5717a17a6415c3c6feaee81ce21feba6894737d4289dd0d33cc39e2\"}}",
+  "signatureBase64Url": "Gg5tW0_4SsDsypl1Gw9pMaDBOIqqGYDIzNGfun7FRKKsMl5FiqBYKsG3akE6P-GGhjjq6iBb-WGd1RdRrF6qmg"
 }

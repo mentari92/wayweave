@@ -1,7 +1,7 @@
 // language: JavaScript (ES Module), file: sites/wayweave-hub/site.js, runtime: Browser
 import { auditAgenticSite } from "./js/validator.js?v=20261212i";
 import { PEER_ORIGINS } from "./js/config.js";
-import { computeOfferDigest, fetchAndVerifyOriginAttestation } from "./js/crypto-trust.js?v=20261221b";
+import { computeOfferDigest, computeReceiptChainRoot, fetchAndVerifyOriginAttestation } from "./js/crypto-trust.js?v=20261222a";
 import { registerWebMcpTools } from "./js/webmcp.js?v=20261221a";
 import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js?v=20261213a";
 import { PASSPORTS, DESTINATIONS } from "./js/countries-iso.js";
@@ -358,11 +358,14 @@ async function weaveTrip(overrideArgs = null) {
     if (visaPack.allowed && visaDigest.ok) receiptList.push({ peerOrigin: PEERS.visa, action: "check_visa_readiness", sha256: visaDigest.fullHex, rawJson: visaDigest.rawJson });
     if (stayPack.allowed && stayDigest.ok) receiptList.push({ peerOrigin: PEERS.stay, action: "negotiate_direct_quote", sha256: stayDigest.fullHex, rawJson: stayDigest.rawJson });
     if (toursPack.allowed && toursDigest.ok) receiptList.push({ peerOrigin: PEERS.tours, action: "quote_direct_bundle", sha256: toursDigest.fullHex, rawJson: toursDigest.rawJson });
+    const consentObj = { approvedAt: consent.approvedAt, approvedOrigins: consent.approvedOrigins };
+    const chainRootSha256 = await computeReceiptChainRoot({ consent: consentObj, receipts: receiptList, attestations });
     lastReceiptJson = JSON.stringify({
       schema: "wayweave-receipt-v1",
       generatedAt: new Date().toISOString(),
+      chainRootSha256,
       route: { passportCode, destinationCode, nights, guests, targetBudgetUsd },
-      consent: { approvedAt: consent.approvedAt, approvedOrigins: consent.approvedOrigins },
+      consent: consentObj,
       attestations,
       receipts: receiptList,
     }, null, 2);
@@ -798,20 +801,25 @@ document.getElementById("ext-invoke-btn")?.addEventListener("click", async () =>
     const requestId = `ww-ext-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     const result = await extBridgeState.client.request("execute", { name: action.name, args, requestId });
     const digest = await computeOfferDigest(extBridgeState.siteUrl, action.name, result);
+    const extConsent = { approvedAt: new Date().toISOString(), approvedOrigins: [extBridgeState.siteUrl] };
+    const extAtts = extBridgeState.attestation
+      ? [{
+          peerOrigin: extBridgeState.attestation.peerOrigin,
+          keyId: extBridgeState.attestation.keyId,
+          algorithm: extBridgeState.attestation.algorithm,
+          jwk: extBridgeState.attestation.jwk,
+          attestation: extBridgeState.attestation.attestation,
+        }]
+      : [];
+    const extReceipts = [{ peerOrigin: extBridgeState.siteUrl, action: action.name, sha256: digest.fullHex, rawJson: digest.rawJson }];
+    const chainRootSha256 = await computeReceiptChainRoot({ consent: extConsent, receipts: extReceipts, attestations: extAtts });
     const receiptBundle = {
       schema: "wayweave-receipt-v1",
       generatedAt: new Date().toISOString(),
-      consent: { approvedAt: new Date().toISOString(), approvedOrigins: [extBridgeState.siteUrl] },
-      attestations: extBridgeState.attestation
-        ? [{
-            peerOrigin: extBridgeState.attestation.peerOrigin,
-            keyId: extBridgeState.attestation.keyId,
-            algorithm: extBridgeState.attestation.algorithm,
-            jwk: extBridgeState.attestation.jwk,
-            attestation: extBridgeState.attestation.attestation,
-          }]
-        : [],
-      receipts: [{ peerOrigin: extBridgeState.siteUrl, action: action.name, sha256: digest.fullHex, rawJson: digest.rawJson }],
+      chainRootSha256,
+      consent: extConsent,
+      attestations: extAtts,
+      receipts: extReceipts,
     };
     extBridgeState.lastReceipt = JSON.stringify(receiptBundle, null, 2);
     sessionStorage.setItem(RECEIPT_STORAGE_KEY, extBridgeState.lastReceipt);

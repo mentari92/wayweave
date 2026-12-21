@@ -40,10 +40,17 @@ net.link_labels = {
   [`${tours}/local_tours`]: "LocalTours (Local Guides & Transfers)",
 };
 net.tools[0].tools = [
+  "compliance_verifier",
+  "direct_booking_broker",
+  "receipt_auditor",
   `${visa}/visa_desk`,
   `${stay}/local_stay`,
   `${tours}/local_tours`,
 ];
+const compAgent = net.tools.find((t) => t.name === "compliance_verifier");
+if (compAgent) compAgent.tools = [`${visa}/visa_desk`];
+const brokerAgent = net.tools.find((t) => t.name === "direct_booking_broker");
+if (brokerAgent) brokerAgent.tools = [`${stay}/local_stay`, `${tours}/local_tours`];
 fs.writeFileSync(netPath, JSON.stringify(net, null, 2) + "\n");
 
 // 3. Update links.json
