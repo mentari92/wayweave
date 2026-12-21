@@ -5,7 +5,8 @@
   <p>
     <a href="https://wayweave.mentarich.com/"><strong>Live Hub Demo</strong></a> &nbsp;·&nbsp;
     <a href="https://wayweave.mentarich.com/verify.html"><strong>Receipt Verifier</strong></a> &nbsp;·&nbsp;
-    <a href="https://youtu.be/UZK8r5_tzf8"><strong>Watch 1:50 Demo Video</strong></a> &nbsp;·&nbsp;
+    <a href="https://youtu.be/Zvlib_SVFsA"><strong>Watch 1:58 Demo Video</strong></a> &nbsp;·&nbsp;
+    <a href="https://github.com/cognizant-ai-labs/agentic-web/pull/311"><strong>Upstream PR #311</strong></a> &nbsp;·&nbsp;
     <a href="https://visadesk.mentarich.com/">VisaDesk</a> &nbsp;·&nbsp;
     <a href="https://localstay.mentarich.com/">LocalStay</a> &nbsp;·&nbsp;
     <a href="https://localtours.mentarich.com/">LocalTours</a>

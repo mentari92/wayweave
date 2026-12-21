@@ -4,7 +4,8 @@
 **Tagline:** Verify entry rules directly across 197 countries with zero middlemen, zero PII, explicit consent before contact, and verifiable SHA-256 Visa Dossier receipts.  
 **Live Hub URL:** https://wayweave.mentarich.com/  
 **Live Receipt Verifier:** https://wayweave.mentarich.com/verify.html  
-**Demo Video:** https://youtu.be/UZK8r5_tzf8  
+**Demo Video:** https://youtu.be/Zvlib_SVFsA  
+**Official `cognizant-ai-labs/agentic-web` Directory PR:** https://github.com/cognizant-ai-labs/agentic-web/pull/311  
 **Live Peer 1 (VisaDesk — Core Entry Compliance):** https://visadesk.mentarich.com/  
 **Live Peer 2 (LocalStay — Sample Local Provider):** https://localstay.mentarich.com/  
 **Live Peer 3 (LocalTours — Sample Local Provider):** https://localtours.mentarich.com/  
@@ -38,7 +39,8 @@ WayWeave is a **4-origin Open Agentic Web ecosystem** running completely in the 
 - Making SHA-256 receipts genuinely verifiable by judges required hashing the exact raw bridge JSON before hub enrichment and shipping a standalone verifier (`verify.html`) to recompute the 64-hex hash.
 
 ## Accomplishments That We Are Proud Of
-- All 4 independent HTTPS origins pass `wayweave-validator` MVP Profile 0.3 conformance checks with **0 failures and 0 warnings**, running Cognizant's official unmodified `runtime/`.
+- All 4 independent HTTPS origins pass Cognizant's official Stage 1 conformance checker (`node conformance/check_site.mjs`, published files + live headless Chrome page check) AND `wayweave-validator` MVP Profile 0.3 checks with **0 failures and 0 warnings**, running Cognizant's official unmodified `runtime/`.
+- Registered all 4 origins upstream in `cognizant-ai-labs/agentic-web` (`docs/agentic_websites.md`, PR #311).
 - Enforces explicit Consent-Before-Contact, true origin isolation, and independently verifiable 64-hex SHA-256 receipts with zero central server and $0 infrastructure cost.
 - Ships an MIT-licensed, zero-dependency conformance auditor (`packages/wayweave-validator`) for the Open Agentic Web community.
 
