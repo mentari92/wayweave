@@ -1,0 +1,13 @@
+{
+  "kty": "EC",
+  "x": "oxJZwj-PegquZnpGSmy0NveWZpfM2xPtwCiOuWoKdXQ",
+  "y": "k7yr46oUp-SIFlJT61DWDTk82-wsMAo-S6JBR7l_WP8",
+  "crv": "P-256",
+  "kid": "localstay-p256-2026-12",
+  "alg": "ES256",
+  "use": "sig",
+  "key_ops": [
+    "verify"
+  ],
+  "ext": true
+}

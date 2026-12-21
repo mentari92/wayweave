@@ -1,0 +1,8 @@
+{
+  "schema": "wayweave-origin-attestation-envelope-v1",
+  "keyId": "localstay-p256-2026-12",
+  "algorithm": "ECDSA-P256-SHA256",
+  "jwkUrl": "./wayweave-jwk.json",
+  "payloadJson": "{\"schema\":\"wayweave-origin-attestation-v1\",\"origin\":\"https://localstay.mentarich.com/\",\"algorithm\":\"ECDSA-P256-SHA256\",\"keyId\":\"localstay-p256-2026-12\",\"signedAt\":\"2026-12-21T01:22:48.372Z\",\"artifacts\":{\"js/stay-data.js\":\"d670d991b4a73a3aac916676789993d3ae92f7bb90a0051b38ecd4439a5878cf\",\"site-actions.js\":\"12d9a8c6cd64ad4f2999b8b3bfa83e99a4ebb5b1391e300ffca2bf2c7f5435f7\",\"agent-manifest.json\":\"f9a95ccc0eebf3b8d3d310b4741c9e9d11c0d1746855b967248a82825c93b40f\"}}",
+  "signatureBase64Url": "erHH9QUfsHdGp-IgwOagCIbgdCV7PPB4KTfwSFoKmjgDHzVx5I1ikAjT5tGEbiOnoQZhENZJg2XDSM0HmJ_Nfw"
+}

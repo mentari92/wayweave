@@ -1,0 +1,19 @@
+name: WayWeave CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run WayWeave unit & integrity tests
+        run: npm test
+      - name: Run WWAW MVP Profile 0.3 conformance audit (all 4 origins)
+        run: npm run verify

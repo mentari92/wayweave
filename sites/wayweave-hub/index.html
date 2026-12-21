@@ -186,7 +186,7 @@
           </div>
           <div id="stay-body">
             <span class="section-label earth">02 / Direct Boutique Stay · localstay.mentarich.com</span>
-            <h2 class="editorial-h2">Negotiating direct rate...</h2>
+            <h2 class="editorial-h2">Approve consent above to query LocalStay</h2>
           </div>
         </section>
 
@@ -194,7 +194,7 @@
         <section class="spread spread-feature reverse">
           <div id="tours-body">
             <span class="section-label ruby">03 / Local Guides &amp; Transfers · localtours.mentarich.com</span>
-            <h2 class="editorial-h2">Quoting local bundle...</h2>
+            <h2 class="editorial-h2">Approve consent above to query LocalTours</h2>
           </div>
           <div class="feature-media">
             <img src="./img/kyoto-walk.jpg" alt="Morning light through Kyoto vermilion torii gates" />
@@ -281,7 +281,7 @@
                 <rect id="box-out" x="885" y="46" width="196" height="78" rx="4" fill="#2b1910" stroke="#c2410c" stroke-width="1.5" />
                 <text x="901" y="72" fill="#fffdf8" font-family="Newsreader, serif" font-size="15">Verified Dossier</text>
                 <text id="out-crypto" x="901" y="92" fill="#bef264" font-family="JetBrains Mono, monospace" font-size="10">SHA-256 Digests</text>
-                <text id="out-ext" x="901" y="109" fill="#c7b6a6" font-family="JetBrains Mono, monospace" font-size="9.5">3 Peers Connected</text>
+                <text id="out-ext" x="901" y="109" fill="#c7b6a6" font-family="JetBrains Mono, monospace" font-size="9.5">0 Active Bridges</text>
               </g>
             </svg>
 
@@ -334,6 +334,31 @@
 
         <div id="inspect-summary" style="font-size:14px;font-weight:600;"></div>
         <ul id="inspect-checks" class="check-list"></ul>
+
+        <!-- OPEN ECOSYSTEM: LIVE EXTERNAL PEER ACTION-BRIDGE EXPLORER -->
+        <div id="ext-bridge-panel" class="consent-gate" style="margin-top:24px;" hidden>
+          <div class="consent-head">
+            <div>
+              <span class="section-label fire" style="margin-bottom:4px;">OPEN AGENT BRIDGE · LIVE EXTERNAL PEER CALLER</span>
+              <strong id="ext-peer-title" style="font-size:16px;">External Open Agentic Website</strong>
+              <p id="ext-peer-meta" class="quiet-meta" style="margin:4px 0 0;">Zero bridge iframe loads until you click Approve below.</p>
+            </div>
+            <div class="consent-actions">
+              <button id="ext-connect-btn" class="primary-btn" type="button">Approve &amp; Discover Live Actions</button>
+            </div>
+          </div>
+
+          <div id="ext-caller-body" style="margin-top:16px;" hidden>
+            <div class="inspector-row" style="margin-bottom:10px;">
+              <select id="ext-action-select" style="min-width:240px;padding:10px 12px;border:1px solid var(--rule);background:#fffdf8;color:var(--ink);font-family:var(--mono);font-size:12.5px;"></select>
+              <button id="ext-invoke-btn" class="primary-btn" type="button">Invoke via Cross-Origin Bridge</button>
+              <button id="ext-copy-btn" class="outline-btn" type="button" hidden>Copy Receipt JSON</button>
+            </div>
+            <div id="ext-action-meta" class="quiet-meta" style="margin:0 0 10px;"></div>
+            <textarea id="ext-args-input" rows="4" style="width:100%;font-family:var(--mono);font-size:12px;padding:10px;border:1px solid var(--rule);background:#fffdf8;color:var(--ink);resize:vertical;" placeholder="{}"></textarea>
+            <pre id="ext-output" style="margin-top:12px;padding:12px;background:#1e1610;color:#f5ede4;font-family:var(--mono);font-size:11.5px;overflow:auto;max-height:320px;" hidden></pre>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -348,6 +373,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./site.js?v=20261214a"></script>
+    <script type="module" src="./site.js?v=20261221b"></script>
   </body>
 </html>

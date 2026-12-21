@@ -4,6 +4,7 @@
 **Tagline:** Verify entry rules directly across 197 countries with zero middlemen, zero PII, explicit consent before contact, and verifiable SHA-256 Visa Dossier receipts.  
 **Live Hub URL:** https://wayweave.mentarich.com/  
 **Live Receipt Verifier:** https://wayweave.mentarich.com/verify.html  
+**Demo Video:** https://youtu.be/UZK8r5_tzf8  
 **Live Peer 1 (VisaDesk — Core Entry Compliance):** https://visadesk.mentarich.com/  
 **Live Peer 2 (LocalStay — Sample Local Provider):** https://localstay.mentarich.com/  
 **Live Peer 3 (LocalTours — Sample Local Provider):** https://localtours.mentarich.com/  
@@ -22,12 +23,12 @@ WayWeave is a **4-origin Open Agentic Web ecosystem** running completely in the 
 2. **VisaDesk (`visadesk.mentarich.com` — Core Authority Peer):** Evaluates indicative entry rules across 197 countries using only ISO-2 country codes (`sly_data` zero PII boundary): visa status, max-stay duration arithmetic (flagging `STAY EXCEEDS LIMIT` when planned nights exceed the legal waiver cap), processing lead times, government fees, and required document checklists (travelers are prompted to verify with embassies).
 3. **LocalStay (`localstay.mentarich.com` — Sample Local Provider):** Supporting simulated boutique stay cooperative demonstrating how independent local accommodations plug into the same open protocol with budget-aware rate lookup and indicative visa booking letters.
 4. **LocalTours (`localtours.mentarich.com` — Sample Local Provider):** Supporting simulated local guides and airport transfer cooperative demonstrating direct local bundle quotes over the same protocol.
-5. **Reusable Building Block (`packages/wayweave-validator`):** An MIT-licensed, zero-dependency ES module (Node 18+ and browser) that audits any public URL against WWAW MVP Profile 0.3 manifest rules, CORS headers, Neuro SAN network definitions, runtime availability, and action bridges. Live in the **Protocol Inspector** tab.
+5. **Open External Peer Caller & Reusable CLI (`packages/wayweave-validator`):** An MIT-licensed, zero-dependency ES module and CLI (`node packages/wayweave-validator/cli.mjs <url> [--json]`) that audits any public Open Agentic Website URL against WWAW MVP Profile 0.3. Inside the **Protocol Inspector** tab, visitors can audit any external WWAW URL, approve explicit per-origin consent, discover its live action catalog via `action-bridge.html`, and invoke actions with verifiable SHA-256 receipts.
 
 ## How We Built It
 - **Consent Before Contact (WWAW MVP 0.3 §8):** No third-party manifest or bridge iframe loads on page open. The consent card lists each peer origin, exact action names, and the zero-PII ISO-2 data boundary before any outbound call, and records the approval in the wire trace and PDF.
 - **True Origin Isolation:** Every peer executes inside its own HTTPS origin via Cognizant's `ActionBridgeClient` (`bridge/action-bridge.html` sandboxed iframe + `MessageChannel`). WayWeave Hub never imports executable JavaScript from peer origins, keeping Hub storage and BYOK API keys isolated under `script-src 'self'` CSP headers across all 4 origins.
-- **Verifiable Raw-Payload SHA-256 Receipts (`verify.html`):** Each peer's raw JSON response string is hashed in the browser with Web Crypto `SHA-256` before any hub display enrichment. Full 64-hex digests appear on screen and in print, can be copied as Receipt JSON, and can be independently recomputed bit-for-bit at `https://wayweave.mentarich.com/verify.html`.
+- **Verifiable Raw-Payload SHA-256 Receipts + Build-Time ECDSA P-256 Origin Attestations (`verify.html`):** Each peer's raw JSON response string is hashed in the browser with Web Crypto `SHA-256` before hub display enrichment, and each peer origin publishes an offline-signed ECDSA P-256 attestation (`/.well-known/wayweave-attestation.json`) paired with its public JWK (`/.well-known/wayweave-jwk.json`, private keys never shipped to browsers). Both payload SHA-256 hashes and ECDSA P-256 origin signatures are verified live in the browser and independently at `https://wayweave.mentarich.com/verify.html`.
 - **Privacy Boundary:** In Direct Trip mode, zero personal identity data leaves the browser (only ISO-2 country codes). In BYOK Agent Chat mode, chat prompts go directly from the visitor's browser to the visitor's chosen LLM provider (Mozilla Otari, OpenRouter free tier, OpenAI, Anthropic, or local Ollama).
 - **Zero-Cost Static Hosting:** Deployed across 4 independent Cloudflare Pages origins with hardened HTTP security headers (`HSTS`, `CSP`, `X-Frame-Options`, `Permissions-Policy`, `nosniff`, `/runtime/sandbox-worker.js` CSP, and open CORS `*`).
 
@@ -43,5 +44,5 @@ WayWeave is a **4-origin Open Agentic Web ecosystem** running completely in the 
 
 ## What Is Next for WayWeave
 - Connecting `VisaDesk` directly to official government/embassy open-data feeds as authorities adopt WWAW manifests.
-- Publishing offline-signed JWK public keys in peer manifests for verifiable cross-origin cryptographic signatures on static inventory.
+- Publishing `wayweave-validator` to npm and as a reusable GitHub Action for automated WWAW MVP 0.3 CI checks.
 - Contributing a remote deployed-site checker and `/bridge/*` CSP hardening spec delta upstream to `cognizant-ai-labs/agentic-web`.

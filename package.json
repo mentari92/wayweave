@@ -6,7 +6,10 @@
   "description": "WayWeave — Visa-Ready Direct Travel on the Open Agentic Web (MVP Profile 0.3)",
   "scripts": {
     "sync": "node scripts/sync-runtime.mjs",
+    "sign": "node scripts/sign-origins.mjs",
     "dev": "node scripts/sync-runtime.mjs && node scripts/dev-server.mjs",
+    "test": "node --test scripts/test-wayweave.mjs",
+    "validate": "node packages/wayweave-validator/cli.mjs",
     "verify": "node scripts/sync-runtime.mjs && node scripts/verify-conformance.mjs"
   }
 }

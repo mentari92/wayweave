@@ -1,0 +1,13 @@
+{
+  "kty": "EC",
+  "x": "rUCE3HP-Vaa_7ZN3c0FdpSWz5eKdYjV2q2HxWA5xFOE",
+  "y": "wMskfUKcub_38wEm8sMprsJpVIF06q-EWp9F59Zgx1Y",
+  "crv": "P-256",
+  "kid": "localtours-p256-2026-12",
+  "alg": "ES256",
+  "use": "sig",
+  "key_ops": [
+    "verify"
+  ],
+  "ext": true
+}

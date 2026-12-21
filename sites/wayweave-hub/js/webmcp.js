@@ -15,12 +15,24 @@ export function registerWebMcpTools({ onWeave, onAudit }) {
   try {
     mc.registerTool({
       name: "wayweave_weave_trip",
-      description: "Run cross-origin visa readiness, 3-round direct local stay negotiation, and local tour bundling across WayWeave peer sites.",
+      description: "Run cross-origin 197-country entry compliance, direct local stay negotiation, and local tour bundling across approved WayWeave peer sites with verifiable SHA-256 receipts.",
       inputSchema: {
         type: "object",
         properties: {
-          passportCode: { type: "string", enum: ["ID", "US", "GB", "SG", "AU", "DE", "IN"] },
-          destinationCode: { type: "string", enum: ["JP", "ID", "SG", "PT", "KR"] },
+          passportCode: {
+            type: "string",
+            pattern: "^[A-Z]{2}$",
+            minLength: 2,
+            maxLength: 2,
+            description: "ISO 3166-1 alpha-2 passport country code (197 countries supported, e.g. ID, US, GB, DE, NG).",
+          },
+          destinationCode: {
+            type: "string",
+            pattern: "^[A-Z]{2}$",
+            minLength: 2,
+            maxLength: 2,
+            description: "ISO 3166-1 alpha-2 destination country code (197 countries supported, e.g. JP, ID, FR, EG, PT).",
+          },
           nights: { type: "integer", minimum: 1, maximum: 30 },
           guests: { type: "integer", minimum: 1, maximum: 6 },
           targetBudgetUsd: { type: "number", minimum: 50, maximum: 10000 },

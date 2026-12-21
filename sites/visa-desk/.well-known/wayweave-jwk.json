@@ -1,0 +1,13 @@
+{
+  "kty": "EC",
+  "x": "G6aVNUqFOrxYAcO144kOmN9OdlOyKvPuUK9lUvvSxO8",
+  "y": "ZXxdOVhxTX7SL9MyfNiYZOStaZGwv-MH2U6pbgvTQBk",
+  "crv": "P-256",
+  "kid": "visadesk-p256-2026-12",
+  "alg": "ES256",
+  "use": "sig",
+  "key_ops": [
+    "verify"
+  ],
+  "ext": true
+}

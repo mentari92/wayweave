@@ -1,8 +1,8 @@
 // language: JavaScript (ES Module), file: sites/wayweave-hub/site.js, runtime: Browser
 import { auditAgenticSite } from "./js/validator.js?v=20261212i";
 import { PEER_ORIGINS } from "./js/config.js";
-import { computeOfferDigest } from "./js/crypto-trust.js?v=20261214a";
-import { registerWebMcpTools } from "./js/webmcp.js";
+import { computeOfferDigest, fetchAndVerifyOriginAttestation } from "./js/crypto-trust.js?v=20261221b";
+import { registerWebMcpTools } from "./js/webmcp.js?v=20261221a";
 import { fetchLiveDestinationContext, formatLocalPrice } from "./js/live-data.js?v=20261213a";
 import { PASSPORTS, DESTINATIONS } from "./js/countries-iso.js";
 import { ActionBridgeClient } from "./runtime/action-transport.js";
@@ -59,6 +59,12 @@ function revokeConsent() {
   syncConsentUi(null);
   const meshStatus = document.getElementById("mesh-status");
   if (meshStatus) meshStatus.textContent = "Consent revoked · 0 active peer bridges";
+  const outExt = document.getElementById("out-ext");
+  if (outExt) {
+    outExt.textContent = connectedExternalPeers.length > 0
+      ? `0 Active Bridges + ${connectedExternalPeers.length} Audited`
+      : "0 Active Bridges";
+  }
 }
 
 function syncConsentUi(state) {
@@ -322,12 +328,30 @@ async function weaveTrip(overrideArgs = null) {
     }
 
     // Compute verifiable SHA-256 digests on exact raw peer payloads BEFORE any hub display enrichment
-    const [visaDigest, stayDigest, toursDigest] = await Promise.all([
+    // and verify each consented peer's build-time ECDSA P-256 origin attestation via Web Crypto
+    const [visaDigest, stayDigest, toursDigest, visaAtt, stayAtt, toursAtt] = await Promise.all([
       visaPack.allowed ? computeOfferDigest(PEERS.visa, "check_visa_readiness", visaRes) : Promise.resolve({ ok: false, fullHex: "", fingerprint: "skipped", rawJson: "" }),
       stayPack.allowed ? computeOfferDigest(PEERS.stay, "negotiate_direct_quote", stayRes) : Promise.resolve({ ok: false, fullHex: "", fingerprint: "skipped", rawJson: "" }),
       toursPack.allowed ? computeOfferDigest(PEERS.tours, "quote_direct_bundle", toursRes) : Promise.resolve({ ok: false, fullHex: "", fingerprint: "skipped", rawJson: "" }),
+      visaPack.allowed ? fetchAndVerifyOriginAttestation(PEERS.visa) : Promise.resolve({ ok: false, available: false }),
+      stayPack.allowed ? fetchAndVerifyOriginAttestation(PEERS.stay) : Promise.resolve({ ok: false, available: false }),
+      toursPack.allowed ? fetchAndVerifyOriginAttestation(PEERS.tours) : Promise.resolve({ ok: false, available: false }),
     ]);
     if (runId !== weaveRunId) return { ok: false, stale: true };
+
+    const attestations = [];
+    for (const att of [visaAtt, stayAtt, toursAtt]) {
+      if (att.available && att.ok) {
+        logTrace(`WebCrypto ECDSA P-256 VERIFIED (${att.keyId}) -> ${att.peerOrigin}`);
+        attestations.push({
+          peerOrigin: att.peerOrigin,
+          keyId: att.keyId,
+          algorithm: att.algorithm,
+          jwk: att.jwk,
+          attestation: att.attestation,
+        });
+      }
+    }
 
     // Build and persist verifiable Receipt JSON bundle for Copy & verify.html
     const receiptList = [];
@@ -339,6 +363,7 @@ async function weaveTrip(overrideArgs = null) {
       generatedAt: new Date().toISOString(),
       route: { passportCode, destinationCode, nights, guests, targetBudgetUsd },
       consent: { approvedAt: consent.approvedAt, approvedOrigins: consent.approvedOrigins },
+      attestations,
       receipts: receiptList,
     }, null, 2);
     sessionStorage.setItem(RECEIPT_STORAGE_KEY, lastReceiptJson);
@@ -538,8 +563,11 @@ async function weaveTrip(overrideArgs = null) {
     }
 
     const activeCount = consent.approvedOrigins.length;
-    meshStatus.textContent = `${activeCount}/${activeCount} Approved Bridges Active · Verifiable SHA-256 Receipts`;
-    document.getElementById("out-crypto").textContent = `${receiptList.length}/${activeCount} SHA-256 Receipts`;
+    const ecdsaLabel = attestations.length > 0 ? ` · ${attestations.length} ECDSA P-256 Verified` : "";
+    meshStatus.textContent = `${activeCount}/${activeCount} Approved Bridges Active${ecdsaLabel}`;
+    document.getElementById("out-crypto").textContent = attestations.length > 0
+      ? `${receiptList.length} SHA-256 + ${attestations.length} ECDSA`
+      : `${receiptList.length}/${activeCount} SHA-256 Receipts`;
     document.getElementById("out-ext").textContent = connectedExternalPeers.length > 0
       ? `${activeCount} Active Bridges + ${connectedExternalPeers.length} Audited`
       : `${activeCount} Active Bridges`;
@@ -599,33 +627,112 @@ document.getElementById("copy-receipt-btn")?.addEventListener("click", async () 
   }
 });
 
-// Protocol Inspector (Tab 3)
+// Protocol Inspector & Open External Peer Action-Bridge Caller (Tab 3)
+let extBridgeState = {
+  siteUrl: "",
+  bridgeUrl: "",
+  brand: "",
+  catalog: [],
+  client: null,
+  attestation: null,
+  lastReceipt: "",
+};
+
+function defaultArgsForSchema(schema) {
+  const props = schema?.properties || {};
+  const sample = {};
+  for (const [k, def] of Object.entries(props)) {
+    if (def.enum?.length) sample[k] = def.enum[0];
+    else if (k === "passportCode") sample[k] = "ID";
+    else if (k === "destinationCode") sample[k] = "JP";
+    else if (def.type === "integer" || def.type === "number") sample[k] = def.minimum ?? 1;
+    else if (def.type === "boolean") sample[k] = true;
+    else if (def.type === "string") sample[k] = "";
+  }
+  return JSON.stringify(sample, null, 2);
+}
+
+function renderExtActionSelection() {
+  const sel = document.getElementById("ext-action-select");
+  const meta = document.getElementById("ext-action-meta");
+  const argsInput = document.getElementById("ext-args-input");
+  if (!sel || !meta || !argsInput) return;
+  const chosen = extBridgeState.catalog.find((a) => a.name === sel.value) || extBridgeState.catalog[0];
+  if (!chosen) return;
+  meta.textContent = `${chosen.description || "Action"} · Effect: ${chosen.effect || "read"}`;
+  argsInput.value = defaultArgsForSchema(chosen.inputSchema);
+}
+
+function resetExternalBridgePanel() {
+  try { extBridgeState.client?.dispose(); } catch {}
+  extBridgeState = { siteUrl: "", bridgeUrl: "", brand: "", catalog: [], client: null, attestation: null, lastReceipt: "" };
+  const panel = document.getElementById("ext-bridge-panel");
+  const body = document.getElementById("ext-caller-body");
+  const out = document.getElementById("ext-output");
+  const copyBtn = document.getElementById("ext-copy-btn");
+  if (panel) panel.hidden = true;
+  if (body) body.hidden = true;
+  if (out) { out.hidden = true; out.textContent = ""; }
+  if (copyBtn) copyBtn.hidden = true;
+}
+
 async function runInspector(targetUrl) {
   const summary = document.getElementById("inspect-summary");
   const list = document.getElementById("inspect-checks");
   summary.textContent = `Auditing ${targetUrl}...`;
   summary.style.color = "";
   list.innerHTML = "";
+  resetExternalBridgePanel();
   try {
-    const report = await auditAgenticSite(targetUrl);
-    const passCount = report.checks.filter((c) => c.status === "pass").length;
-    const failCount = report.checks.filter((c) => c.status === "fail").length;
+    const [report, att] = await Promise.all([
+      auditAgenticSite(targetUrl),
+      fetchAndVerifyOriginAttestation(targetUrl),
+    ]);
+    const checks = [...report.checks];
+    if (att.available) {
+      checks.push({
+        id: "ecdsa_origin_attestation",
+        status: att.ok ? "pass" : "fail",
+        message: att.ok
+          ? `ECDSA P-256 origin attestation verified (${att.keyId}, signed ${att.signedAt})`
+          : `ECDSA P-256 attestation failed: ${att.reason}`,
+      });
+    }
+    const passCount = checks.filter((c) => c.status === "pass").length;
+    const failCount = checks.filter((c) => c.status === "fail").length;
 
     if (report.ok) {
       const isBuiltIn = [PEERS.visa, PEERS.stay, PEERS.tours, window.location.origin + "/"].includes(report.siteUrl);
       if (!isBuiltIn && !connectedExternalPeers.includes(report.siteUrl)) {
         connectedExternalPeers.push(report.siteUrl);
         window.__WAYWEAVE_PEERS__.push({ role: report.manifest?.brand || "Audited Peer", url: report.siteUrl });
-        document.getElementById("out-ext").textContent = `3 Active Bridges + ${connectedExternalPeers.length} Audited`;
+        const activeCount = getConsent()?.approvedOrigins?.length ?? 0;
+        document.getElementById("out-ext").textContent = `${activeCount} Active Bridges + ${connectedExternalPeers.length} Audited`;
       }
       summary.textContent = `PASS: ${report.siteUrl} passed wayweave-validator (${passCount} checks passed)`;
       summary.style.color = "#3f6212";
+
+      if (report.manifest?.actions?.bridge) {
+        const bridgeUrl = new URL(report.manifest.actions.bridge, report.siteUrl).href;
+        extBridgeState.siteUrl = report.siteUrl;
+        extBridgeState.bridgeUrl = bridgeUrl;
+        extBridgeState.brand = report.manifest.brand || new URL(report.siteUrl).host;
+        extBridgeState.attestation = att.available && att.ok ? att : null;
+        const panel = document.getElementById("ext-bridge-panel");
+        const title = document.getElementById("ext-peer-title");
+        const meta = document.getElementById("ext-peer-meta");
+        if (title) title.textContent = `${extBridgeState.brand} (${new URL(report.siteUrl).host})`;
+        if (meta) {
+          meta.textContent = `Bridge: ${bridgeUrl}${att.ok ? ` · ECDSA P-256 verified (${att.keyId})` : ""} · Zero bridge iframe loads until you approve.`;
+        }
+        if (panel) panel.hidden = false;
+      }
     } else {
       summary.textContent = `FAIL: ${report.siteUrl} has ${failCount} blocking issue(s)`;
       summary.style.color = "#be123c";
     }
 
-    list.innerHTML = report.checks
+    list.innerHTML = checks
       .map((c) => `<li><span class="badge-${esc(c.status)}">[${esc(String(c.status || "").toUpperCase())}]</span> <span><strong>${esc(c.id)}</strong>: ${esc(c.message)}</span></li>`)
       .join("");
     return report;
@@ -635,6 +742,95 @@ async function runInspector(targetUrl) {
     return { ok: false, error: err.message };
   }
 }
+
+document.getElementById("ext-connect-btn")?.addEventListener("click", async () => {
+  if (!extBridgeState.bridgeUrl) return;
+  const meta = document.getElementById("ext-peer-meta");
+  const body = document.getElementById("ext-caller-body");
+  const sel = document.getElementById("ext-action-select");
+  if (meta) meta.textContent = `Connecting to ${extBridgeState.bridgeUrl} via MessageChannel...`;
+  try {
+    try { extBridgeState.client?.dispose(); } catch {}
+    const client = new ActionBridgeClient(extBridgeState.bridgeUrl, extBridgeState.brand);
+    await client.connect(false);
+    const catalog = await client.request("catalog");
+    if (!Array.isArray(catalog) || catalog.length === 0) {
+      client.dispose();
+      if (meta) meta.textContent = "Connected, but this peer exposed 0 actions to our caller origin.";
+      return;
+    }
+    extBridgeState.client = client;
+    extBridgeState.catalog = catalog;
+    if (sel) {
+      sel.innerHTML = catalog.map((a) => `<option value="${esc(a.name)}">${esc(a.name)} (${esc(a.effect || "read")})</option>`).join("");
+    }
+    renderExtActionSelection();
+    if (body) body.hidden = false;
+    if (meta) meta.textContent = `Consent approved · Discovered ${catalog.length} live action(s) from ${extBridgeState.siteUrl}.`;
+  } catch (err) {
+    if (meta) meta.textContent = `Bridge connection failed: ${err.message}`;
+  }
+});
+
+document.getElementById("ext-action-select")?.addEventListener("change", renderExtActionSelection);
+
+document.getElementById("ext-invoke-btn")?.addEventListener("click", async () => {
+  const sel = document.getElementById("ext-action-select");
+  const argsInput = document.getElementById("ext-args-input");
+  const out = document.getElementById("ext-output");
+  const copyBtn = document.getElementById("ext-copy-btn");
+  if (!sel || !argsInput || !out || !extBridgeState.client) return;
+  const action = extBridgeState.catalog.find((a) => a.name === sel.value);
+  if (!action) return;
+
+  let args = {};
+  try {
+    args = JSON.parse(argsInput.value.trim() || "{}");
+  } catch (err) {
+    out.hidden = false;
+    out.textContent = `Invalid JSON arguments: ${err.message}`;
+    return;
+  }
+
+  out.hidden = false;
+  out.textContent = `Invoking ${action.name} across origin ${extBridgeState.siteUrl}...`;
+  try {
+    const requestId = `ww-ext-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const result = await extBridgeState.client.request("execute", { name: action.name, args, requestId });
+    const digest = await computeOfferDigest(extBridgeState.siteUrl, action.name, result);
+    const receiptBundle = {
+      schema: "wayweave-receipt-v1",
+      generatedAt: new Date().toISOString(),
+      consent: { approvedAt: new Date().toISOString(), approvedOrigins: [extBridgeState.siteUrl] },
+      attestations: extBridgeState.attestation
+        ? [{
+            peerOrigin: extBridgeState.attestation.peerOrigin,
+            keyId: extBridgeState.attestation.keyId,
+            algorithm: extBridgeState.attestation.algorithm,
+            jwk: extBridgeState.attestation.jwk,
+            attestation: extBridgeState.attestation.attestation,
+          }]
+        : [],
+      receipts: [{ peerOrigin: extBridgeState.siteUrl, action: action.name, sha256: digest.fullHex, rawJson: digest.rawJson }],
+    };
+    extBridgeState.lastReceipt = JSON.stringify(receiptBundle, null, 2);
+    sessionStorage.setItem(RECEIPT_STORAGE_KEY, extBridgeState.lastReceipt);
+    if (copyBtn) copyBtn.hidden = false;
+    out.textContent = `SHA-256: ${digest.fullHex}\n\n${JSON.stringify(result, null, 2)}`;
+  } catch (err) {
+    out.textContent = `Action execution failed: ${err.message}`;
+  }
+});
+
+document.getElementById("ext-copy-btn")?.addEventListener("click", async () => {
+  const btn = document.getElementById("ext-copy-btn");
+  if (!extBridgeState.lastReceipt || !btn) return;
+  try {
+    await navigator.clipboard.writeText(extBridgeState.lastReceipt);
+    btn.textContent = "Receipt Copied";
+    setTimeout(() => { btn.textContent = "Copy Receipt JSON"; }, 2000);
+  } catch {}
+});
 
 document.getElementById("inspect-btn").addEventListener("click", () => {
   const url = document.getElementById("inspect-url").value.trim();
