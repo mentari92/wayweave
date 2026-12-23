@@ -5,6 +5,7 @@
 **Live Hub URL:** https://wayweave.mentarich.com/  
 **Live Receipt Verifier:** https://wayweave.mentarich.com/verify.html  
 **Demo Video:** https://youtu.be/9MhEEtvJTcc  
+**Published npm Package (1-Line CLI):** https://www.npmjs.com/package/wayweave-validator (`npx wayweave-validator https://wayweave.mentarich.com/`)  
 **Official `cognizant-ai-labs/agentic-web` Directory Listing (PR #311 Merged):** https://github.com/cognizant-ai-labs/agentic-web/pull/311  
 **Live Peer 1 (VisaDesk — Core Entry Compliance):** https://visadesk.mentarich.com/  
 **Live Peer 2 (LocalStay — Sample Local Provider):** https://localstay.mentarich.com/  
@@ -24,7 +25,7 @@ WayWeave is a **4-origin Open Agentic Web ecosystem** running completely in the 
 2. **VisaDesk (`visadesk.mentarich.com` — Core Authority Peer):** Evaluates indicative entry rules across 197 countries using only ISO-2 country codes (`sly_data` zero PII boundary): visa status, max-stay duration arithmetic (flagging `STAY EXCEEDS LIMIT` when planned nights exceed the legal waiver cap), processing lead times, government fees, and required document checklists (travelers are prompted to verify with embassies).
 3. **LocalStay (`localstay.mentarich.com` — Sample Local Provider):** Supporting simulated boutique stay cooperative demonstrating how independent local accommodations plug into the same open protocol with budget-aware rate lookup and indicative visa booking letters.
 4. **LocalTours (`localtours.mentarich.com` — Sample Local Provider):** Supporting simulated local guides and airport transfer cooperative demonstrating direct local bundle quotes over the same protocol.
-5. **Open External Peer Caller, `<wayweave-trust-badge>` & Reusable GitHub Action (`packages/wayweave-validator` + `action.yml`):** An MIT-licensed, zero-dependency ES module, CLI (`node packages/wayweave-validator/cli.mjs <url> [--json]`), reusable composite GitHub Action (`uses: mentari92/wayweave@main`), and 1-line drop-in `<wayweave-trust-badge>` Web Component (`https://wayweave.mentarich.com/embed/wayweave-trust-badge.js`). Inside the **Protocol Inspector** tab, visitors can audit any external WWAW URL — with 1-click presets for live third-party sites from Cognizant's directory (**Agent Customs**, **AgentGuard**, **Pricing Beacon**, **Deadline Desk**) — approve explicit per-origin consent, discover its live action catalog via `action-bridge.html`, and invoke actions with verifiable SHA-256 + Chain Root receipts.
+5. **Published npm CLI (`npx wayweave-validator`), Open External Peer Caller, `<wayweave-trust-badge>` & Reusable GitHub Action (`packages/wayweave-validator` + `action.yml`):** An MIT-licensed, zero-dependency package published live on npm (`npx wayweave-validator <url> [--json]`), reusable composite GitHub Action (`uses: mentari92/wayweave@main`), and 1-line drop-in `<wayweave-trust-badge>` Web Component (`https://wayweave.mentarich.com/embed/wayweave-trust-badge.js`). Inside the **Protocol Inspector** tab, visitors can audit any external WWAW URL — with 1-click presets for live third-party sites from Cognizant's directory (**Agent Customs**, **AgentGuard**, **Pricing Beacon**, **Deadline Desk**) — approve explicit per-origin consent, discover its live action catalog via `action-bridge.html`, and invoke actions with verifiable SHA-256 + Chain Root receipts.
 
 ## How We Built It
 - **Consent Before Contact (WWAW MVP 0.3 §8):** No third-party manifest or bridge iframe loads on page open. The consent card lists each peer origin, exact action names, and the zero-PII ISO-2 data boundary before any outbound call, and records the approval in the wire trace and PDF.
@@ -43,9 +44,9 @@ WayWeave is a **4-origin Open Agentic Web ecosystem** running completely in the 
 - All 4 independent HTTPS origins pass Cognizant's official Stage 1 conformance checker (`node conformance/check_site.mjs`, published files + live headless Chrome page check) AND `wayweave-validator` MVP Profile 0.3 checks with **0 failures and 0 warnings**, running Cognizant's official unmodified `runtime/`.
 - Registered and **merged** all 4 origins upstream into Cognizant's official `cognizant-ai-labs/agentic-web` directory (`docs/agentic_websites.md`, PR #311 MERGED).
 - Enforces explicit Consent-Before-Contact, true origin isolation, and independently verifiable 64-hex SHA-256 receipts with zero central server and $0 infrastructure cost.
-- Ships three MIT-licensed, zero-dependency community building blocks for the Open Agentic Web: `packages/wayweave-validator` (ES module + CLI), `<wayweave-trust-badge>` (1-line drop-in Web Component), and `action.yml` (reusable GitHub Action).
+- Ships three MIT-licensed, zero-dependency community building blocks for the Open Agentic Web: `wayweave-validator` live on npm (`npx wayweave-validator <url>`), `<wayweave-trust-badge>` (1-line drop-in Web Component), and `action.yml` (reusable GitHub Action).
 
 ## What Is Next for WayWeave
 - Connecting `VisaDesk` directly to official government/embassy open-data feeds as authorities adopt WWAW manifests.
-- Publishing `wayweave-validator` to npm and as a reusable GitHub Action for automated WWAW MVP 0.3 CI checks.
+- Expanding `wayweave-validator` on npm with WWAW MVP 0.4+ conformance rules and multi-peer graph visualization.
 - Contributing a remote deployed-site checker and `/bridge/*` CSP hardening spec delta upstream to `cognizant-ai-labs/agentic-web`.

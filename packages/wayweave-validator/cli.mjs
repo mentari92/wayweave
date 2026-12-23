@@ -4,11 +4,23 @@
 import { auditAgenticSite } from "./index.js";
 
 const args = process.argv.slice(2);
+if (args.includes("--version") || args.includes("-v")) {
+  console.log("wayweave-validator 1.0.0");
+  process.exit(0);
+}
+if (args.includes("--help") || args.includes("-h")) {
+  console.log("Usage: npx wayweave-validator <url> [url...] [--json]\n");
+  console.log("Audits one or more public Open Agentic Website URLs against WWAW MVP Profile 0.3.");
+  console.log("  --json     Emit machine-readable JSON report");
+  console.log("  --version  Print package version");
+  process.exit(0);
+}
+
 const asJson = args.includes("--json");
 const urls = args.filter((a) => !a.startsWith("-"));
 
 if (urls.length === 0) {
-  console.error("Usage: node packages/wayweave-validator/cli.mjs <url> [url...] [--json]");
+  console.error("Usage: npx wayweave-validator <url> [url...] [--json]");
   process.exit(2);
 }
 

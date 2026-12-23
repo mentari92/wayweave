@@ -1,0 +1,44 @@
+{
+  "name": "wayweave-validator",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI and ES module validator for Open Agentic Websites (WWAW MVP Profile 0.3, Neuro SAN networks, CORS, action bridges, and ECDSA P-256 origin attestations).",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "bin": {
+    "wayweave-validator": "cli.mjs"
+  },
+  "files": [
+    "index.js",
+    "cli.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "open-agentic-web",
+    "wwaw",
+    "agentic-web",
+    "neuro-san",
+    "validator",
+    "conformance",
+    "ecdsa",
+    "wayweave",
+    "cli"
+  ],
+  "author": "Mentari Rahman (Mentarich LLC)",
+  "license": "MIT",
+  "homepage": "https://wayweave.mentarich.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mentari92/wayweave.git",
+    "directory": "packages/wayweave-validator"
+  },
+  "bugs": {
+    "url": "https://github.com/mentari92/wayweave/issues"
+  }
+}

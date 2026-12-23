@@ -6,6 +6,7 @@
     <a href="https://wayweave.mentarich.com/"><strong>Live Hub Demo</strong></a> &nbsp;·&nbsp;
     <a href="https://wayweave.mentarich.com/verify.html"><strong>Receipt Verifier</strong></a> &nbsp;·&nbsp;
     <a href="https://youtu.be/9MhEEtvJTcc"><strong>Watch 1:58 Demo Video</strong></a> &nbsp;·&nbsp;
+    <a href="https://www.npmjs.com/package/wayweave-validator"><strong>npm: wayweave-validator</strong></a> &nbsp;·&nbsp;
     <a href="https://github.com/cognizant-ai-labs/agentic-web/pull/311"><strong>Official Cognizant Listing (PR #311 Merged)</strong></a> &nbsp;·&nbsp;
     <a href="https://visadesk.mentarich.com/">VisaDesk</a> &nbsp;·&nbsp;
     <a href="https://localstay.mentarich.com/">LocalStay</a> &nbsp;·&nbsp;
